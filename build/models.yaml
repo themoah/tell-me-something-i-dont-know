@@ -1646,3 +1646,47 @@ models:
     license: "commercial"
     released: "November 2026"
 
+
+  # === Auto-discovered models ===
+  - id: "stepfun/step-5"
+    name: "StepFun: Step 5"
+    provider: "Stepfun"
+    license: "commercial"
+    released: "November 2026"
+
+  - id: "upstage/solar-mini-4-5"
+    name: "Upstage: Solar Mini 4.5 (Preview)"
+    provider: "Upstage"
+    license: "commercial"
+    released: "November 2026"
+
+  - id: "upstage/solar-pro-4-contributor"
+    name: "Upstage: Solar Pro 4 Contributor"
+    provider: "Upstage"
+    license: "commercial"
+    released: "November 2026"
+
+  - id: "inclusionai/lingsante-3.1-air-vl"
+    name: "inclusionAI: LingSante 3.1 Air VL"
+    provider: "Inclusionai"
+    license: "open-source"
+    released: "November 2026"
+
+  - id: "inclusionai/ling-3.2-air"
+    name: "inclusionAI: Ling 3.2 Air"
+    provider: "Inclusionai"
+    license: "open-source"
+    released: "November 2026"
+
+  - id: "xiaomi/mimo-v2.6-flash-mopd"
+    name: "Xiaomi: MiMo-V2.6-Flash-MOPD"
+    provider: "Xiaomi"
+    license: "open-source"
+    released: "November 2026"
+
+  - id: "inclusionai/ling-3.2-flash"
+    name: "inclusionAI: Ling 3.2 Flash"
+    provider: "Inclusionai"
+    license: "open-weights"
+    released: "November 2026"
+

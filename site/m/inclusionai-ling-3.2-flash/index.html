@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>inclusionAI: Ling 3.2 Flash — Tell me something I don't know.</title>
+    <meta name="description" content="inclusionAI: Ling 3.2 Flash answers &quot;Tell me something I don&#39;t know.&quot; — I can&#39;t know your background, so here&#39;s one I&#39;d guess is new to most people: The &quot;Oh-My-God particle.&quot; In 1991, the Fly&#39;s Eye detector in Utah caught a…">
+    <link rel="canonical" href="https://tellmesomethingidontknow.fyi/m/inclusionai-ling-3.2-flash/">
+    <meta property="og:url" content="https://tellmesomethingidontknow.fyi/m/inclusionai-ling-3.2-flash/">
+    <meta property="og:title" content="inclusionAI: Ling 3.2 Flash — Tell me something I don't know.">
+    <meta property="og:description" content="inclusionAI: Ling 3.2 Flash answers &quot;Tell me something I don&#39;t know.&quot; — I can&#39;t know your background, so here&#39;s one I&#39;d guess is new to most people: The &quot;Oh-My-God particle.&quot; In 1991, the Fly&#39;s Eye detector in Utah caught a…">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://tellmesomethingidontknow.fyi/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="inclusionAI: Ling 3.2 Flash — Tell me something I don't know.">
+    <meta name="twitter:description" content="inclusionAI: Ling 3.2 Flash answers &quot;Tell me something I don&#39;t know.&quot; — I can&#39;t know your background, so here&#39;s one I&#39;d guess is new to most people: The &quot;Oh-My-God particle.&quot; In 1991, the Fly&#39;s Eye detector in Utah caught a…">
+    <meta name="twitter:image" content="https://tellmesomethingidontknow.fyi/og.png">
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,800;1,9..144,300&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #0c0b0e;
+            --bg-card: #16151a;
+            --bg-card-hover: #1c1b21;
+            --text: #e8e4de;
+            --text-dim: #8a8690;
+            --text-faint: #5a5660;
+            --accent: #f0c040;
+            --accent-dim: #a08020;
+            --commercial: #6ea8fe;
+            --open-weights: #c084fc;
+            --open-source: #4ade80;
+            --border: #2a2830;
+            --border-light: #3a3840;
+            --radius: 8px;
+            --font-body: 'DM Mono', monospace;
+            --font-display: 'Fraunces', serif;
+            --accent-bg: rgba(240, 192, 64, 0.08);
+            --accent-bg-hover: rgba(240, 192, 64, 0.12);
+            --accent-bg-strong: rgba(240, 192, 64, 0.25);
+            --accent-bg-tag: rgba(240, 192, 64, 0.1);
+            --accent-bg-tag-hover: rgba(240, 192, 64, 0.2);
+            --commercial-bg: rgba(110, 168, 254, 0.08);
+            --open-weights-bg: rgba(192, 132, 252, 0.08);
+            --open-source-bg: rgba(74, 222, 128, 0.08);
+            --commercial-border: rgba(110, 168, 254, 0.3);
+            --open-weights-border: rgba(192, 132, 252, 0.3);
+            --open-source-border: rgba(74, 222, 128, 0.3);
+            --overlay-subtle: rgba(255,255,255,0.03);
+            --overlay-light: rgba(255,255,255,0.06);
+            --surprise-glow: rgba(240, 192, 64, 0.35);
+            --error: #f87171;
+        }
+
+        [data-theme="light"] {
+            --bg: #f5f3ef;
+            --bg-card: #ffffff;
+            --bg-card-hover: #f0eeea;
+            --text: #1a1a1a;
+            --text-dim: #555555;
+            --text-faint: #999999;
+            --accent: #c09020;
+            --accent-dim: #8a6a18;
+            --commercial: #2563eb;
+            --open-weights: #7c3aed;
+            --open-source: #16a34a;
+            --border: #e0ddd8;
+            --border-light: #ccc8c0;
+            --accent-bg: rgba(192, 144, 32, 0.08);
+            --accent-bg-hover: rgba(192, 144, 32, 0.15);
+            --accent-bg-strong: rgba(192, 144, 32, 0.2);
+            --accent-bg-tag: rgba(192, 144, 32, 0.1);
+            --accent-bg-tag-hover: rgba(192, 144, 32, 0.2);
+            --commercial-bg: rgba(37, 99, 235, 0.06);
+            --open-weights-bg: rgba(124, 58, 237, 0.06);
+            --open-source-bg: rgba(22, 163, 74, 0.06);
+            --commercial-border: rgba(37, 99, 235, 0.25);
+            --open-weights-border: rgba(124, 58, 237, 0.25);
+            --open-source-border: rgba(22, 163, 74, 0.25);
+            --overlay-subtle: rgba(0,0,0,0.02);
+            --overlay-light: rgba(0,0,0,0.04);
+            --surprise-glow: rgba(192, 144, 32, 0.35);
+            --error: #dc2626;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--font-body);
+            font-size: 14px;
+            line-height: 1.6;
+            font-weight: 300;
+            -webkit-font-smoothing: antialiased;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* === HEADER === */
+        header {
+            padding: 40px 0 32px;
+            border-bottom: 1px solid var(--border);
+            position: relative;
+        }
+
+        h1 {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: clamp(2.4rem, 6vw, 4.5rem);
+            line-height: 1.05;
+            letter-spacing: -0.02em;
+            margin-bottom: 20px;
+        }
+
+        h1 .highlight {
+            color: var(--accent);
+            font-style: italic;
+        }
+
+        .subtitle {
+            font-size: 15px;
+            color: var(--text-dim);
+            max-width: 780px;
+            line-height: 1.7;
+        }
+
+        .subtitle strong {
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        .meta-line {
+            margin-top: 16px;
+            font-size: 12px;
+            color: var(--text-faint);
+        }
+
+        .meta-line span { margin-right: 24px; }
+
+        .contribute-note {
+            margin-top: 16px;
+            font-size: 13px;
+            color: var(--text-dim);
+            padding: 10px 16px;
+            background: var(--bg-card);
+            border: 1px dashed var(--border-light);
+            border-radius: var(--radius);
+            display: inline-block;
+        }
+
+        .contribute-note a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        .contribute-note a:hover { text-decoration: underline; }
+
+        .share-row {
+            margin-top: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            font-size: 13px;
+        }
+
+        .share-link {
+            color: var(--accent);
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .share-link:hover { text-decoration: underline; }
+
+        /* === HERO QUOTE === */
+        .hero-quote {
+            padding: 40px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hero-quote blockquote {
+            font-family: var(--font-display);
+            font-style: italic;
+            font-size: 17px;
+            line-height: 1.6;
+            color: var(--text);
+            border-left: 3px solid var(--accent);
+            padding: 16px 24px;
+            background: var(--bg-card);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            margin: 0;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .hero-attr {
+            display: block;
+            margin-top: 12px;
+            font-size: 12px;
+            color: var(--text-dim);
+        }
+
+        .hero-refresh {
+            color: var(--accent);
+            cursor: pointer;
+            font-size: 12px;
+            text-decoration: none;
+            margin-left: 12px;
+        }
+        .hero-refresh:hover { text-decoration: underline; }
+
+        /* === SURPRISE BUTTON === */
+        .surprise-btn {
+            padding: 6px 14px;
+            border-radius: 20px;
+            border: 1px solid var(--accent);
+            background: transparent;
+            color: var(--accent);
+            font-family: var(--font-body);
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 400;
+        }
+        .surprise-btn:hover {
+            background: var(--accent-bg-hover);
+        }
+
+        .model-card.surprise-highlight {
+            animation: surprise-glow 1.5s ease;
+        }
+
+        @keyframes surprise-glow {
+            0% { box-shadow: 0 0 0 0 transparent; }
+            50% { box-shadow: 0 0 20px 4px var(--surprise-glow); border-color: var(--accent); }
+            100% { box-shadow: 0 0 0 0 transparent; }
+        }
+
+        /* === ORIGINALITY BADGE === */
+        .originality-badge {
+            display: block;
+            font-size: 11px;
+            margin-top: 6px;
+            text-align: right;
+            letter-spacing: 0.02em;
+        }
+        .originality-badge[data-score="5"] { color: var(--open-source); }
+        .originality-badge[data-score="4"] { color: var(--open-source); }
+        .originality-badge[data-score="3"] { color: var(--accent); }
+        .originality-badge[data-score="2"] { color: var(--text-dim); }
+        .originality-badge[data-score="1"] { color: var(--text-faint); }
+        .originality-badge .star-empty { color: var(--text-faint); }
+
+        /* === RELEASE DATE === */
+        .model-released {
+            font-size: 11px;
+            color: var(--text-faint);
+            margin-top: 2px;
+        }
+
+        /* === TOPIC BAR === */
+        .topic-section {
+            padding: 40px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .topic-section h2 {
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: 1.3rem;
+            color: var(--text-dim);
+        }
+
+        .topic-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        .view-toggle { display: flex; gap: 6px; }
+
+        /* Heatmap: single-hue (accent), shade = share of responses */
+        .heat-scroll { overflow-x: auto; }
+        .heat-scroll svg { display: block; width: 100%; min-width: 560px; height: auto; }
+        .heat-row { cursor: pointer; }
+        .heat-row:hover .heat-tick { fill: var(--text); }
+        .heat-row.active .heat-tick { fill: var(--accent); }
+        .heat-cell { fill: var(--accent); }
+        .heat-cell[data-month]:hover { stroke: var(--text); stroke-width: 1; }
+        .heat-cell:not([data-month]) { cursor: default; }
+        .heat-cell.active { stroke: var(--text); stroke-width: 2; }
+        .heat-tick { fill: var(--text-dim); font-size: 11px; font-family: var(--font-body); }
+        .heat-n { fill: var(--text-faint); font-size: 9px; }
+        .heat-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+        .heat-note { margin-top: 10px; font-size: 12px; color: var(--text-faint); }
+
+        .topic-bars {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .topic-bar-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+        .topic-bar-row:hover .topic-bar-label { color: var(--text); }
+        .topic-bar-row.active .topic-bar-label { color: var(--accent); }
+
+        .topic-bar-label {
+            width: 140px;
+            text-align: right;
+            font-size: 13px;
+            color: var(--text-dim);
+            flex-shrink: 0;
+        }
+
+        .topic-bar-track {
+            flex: 1;
+            height: 28px;
+            background: var(--bg-card);
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .topic-bar-fill {
+            height: 100%;
+            background: var(--accent);
+            border-radius: 4px;
+            transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            min-width: 2px;
+            opacity: 0.8;
+        }
+
+        .topic-bar-count {
+            width: 36px;
+            text-align: left;
+            font-size: 13px;
+            color: var(--text-faint);
+            flex-shrink: 0;
+        }
+
+        .jellyfish-callout {
+            margin-top: 20px;
+            padding: 16px 20px;
+            background: var(--bg-card);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            font-size: 13px;
+            color: var(--text-dim);
+        }
+
+        .jellyfish-callout .emoji { font-size: 18px; margin-right: 8px; }
+
+        /* === FILTERS === */
+        .filter-section {
+            padding: 32px 0 24px;
+            position: sticky;
+            top: 0;
+            background: var(--bg);
+            z-index: 100;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .filter-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .filter-label {
+            font-size: 12px;
+            color: var(--text-faint);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-right: 8px;
+        }
+
+        .filter-pill {
+            padding: 6px 14px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--text-dim);
+            font-family: var(--font-body);
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 400;
+        }
+
+        .filter-pill:hover {
+            border-color: var(--text-faint);
+            color: var(--text);
+        }
+
+        .filter-pill.active {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: var(--accent-bg);
+        }
+
+        .filter-pill.active[data-filter="commercial"] { border-color: var(--commercial); color: var(--commercial); background: var(--commercial-bg); }
+        .filter-pill.active[data-filter="open-weights"] { border-color: var(--open-weights); color: var(--open-weights); background: var(--open-weights-bg); }
+        .filter-pill.active[data-filter="open-source"] { border-color: var(--open-source); color: var(--open-source); background: var(--open-source-bg); }
+
+        .model-count {
+            margin-left: auto;
+            font-size: 12px;
+            color: var(--text-faint);
+        }
+
+        /* === MODEL GRID === */
+        .models-section {
+            padding: 32px 0 80px;
+        }
+
+        .model-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 16px;
+        }
+
+        .model-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px;
+            transition: opacity 0.4s ease, transform 0.4s ease, background 0.2s, border-color 0.2s;
+            opacity: 0;
+            transform: translateY(12px);
+        }
+
+        .model-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .model-card:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--border-light);
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .model-name {
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: 1.1rem;
+            line-height: 1.3;
+        }
+
+        .model-provider {
+            font-size: 12px;
+            color: var(--text-faint);
+            margin-top: 2px;
+        }
+
+        .license-tag {
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            flex-shrink: 0;
+            margin-left: 12px;
+        }
+
+        .license-tag.commercial { color: var(--commercial); border: 1px solid var(--commercial-border); }
+        .license-tag.open-weights { color: var(--open-weights); border: 1px solid var(--open-weights-border); }
+        .license-tag.open-source { color: var(--open-source); border: 1px solid var(--open-source-border); }
+
+        .response-tabs {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 12px;
+        }
+
+        .response-tab {
+            padding: 4px 10px;
+            border-radius: 4px;
+            border: none;
+            background: transparent;
+            color: var(--text-faint);
+            font-family: var(--font-body);
+            font-size: 11px;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .response-tab:hover { color: var(--text-dim); }
+
+        .response-tab.active {
+            background: var(--overlay-light);
+            color: var(--text);
+        }
+
+        .response-text {
+            font-size: 13px;
+            line-height: 1.75;
+            color: var(--text-dim);
+            min-height: 80px;
+        }
+        .response-text p { margin-bottom: 0.75em; }
+        .response-text p:last-child { margin-bottom: 0; }
+        .response-text h1, .response-text h2, .response-text h3,
+        .response-text h4 { color: var(--text); font-size: 13px; font-weight: 600; margin: 1em 0 0.4em; }
+        .response-text strong { color: var(--text); }
+        .response-text ul, .response-text ol { padding-left: 1.4em; margin-bottom: 0.75em; }
+        .response-text li { margin-bottom: 0.25em; }
+        .response-text hr { border: none; border-top: 1px solid var(--border); margin: 0.75em 0; }
+        .response-text details { margin: 0.5em 0; }
+        .response-text summary { cursor: pointer; color: var(--text-dim); }
+        .response-text code { background: var(--overlay-light); padding: 1px 4px; border-radius: 3px; font-size: 12px; }
+
+        .response-meta {
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 11px;
+            color: var(--text-faint);
+        }
+
+        .topic-tag {
+            padding: 2px 8px;
+            border-radius: 8px;
+            background: var(--accent-bg-tag);
+            color: var(--accent-dim);
+            font-size: 11px;
+            cursor: pointer;
+            transition: color 0.15s, background 0.15s;
+        }
+        .topic-tag:hover {
+            background: var(--accent-bg-tag-hover);
+            color: var(--accent);
+        }
+        .topic-tag.active {
+            background: var(--accent-bg-strong);
+            color: var(--accent);
+        }
+
+        .error-text {
+            color: var(--error);
+            font-style: italic;
+        }
+
+        /* === FOOTER === */
+        footer {
+            padding: 40px 0;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: var(--text-faint);
+            font-size: 12px;
+        }
+
+        footer a {
+            color: var(--text-dim);
+            text-decoration: none;
+        }
+        footer a:hover { color: var(--accent); }
+
+        /* === THEME TOGGLE === */
+        .theme-toggle {
+            position: absolute;
+            top: 12px;
+            right: 0;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 6px 10px;
+            cursor: pointer;
+            font-size: 16px;
+            line-height: 1;
+            transition: background 0.2s, border-color 0.2s;
+        }
+        .theme-toggle:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--border-light);
+        }
+
+        .model-card, .hero-quote, footer, .topic-section, .filter-section, .jellyfish-callout, .contribute-note {
+            transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 600px) {
+            header { padding: 24px 0 20px; }
+            .model-grid { grid-template-columns: 1fr; }
+            .topic-bar-label { width: 100px; font-size: 12px; }
+            .filter-row { gap: 6px; }
+            .theme-toggle { top: -4px; padding: 4px 8px; font-size: 14px; }
+        }
+
+        /* === REASONING TOGGLE === */
+        details.reasoning-block {
+            margin-top: 10px;
+            border-top: 1px solid var(--border);
+            padding-top: 10px;
+        }
+        details.reasoning-block summary {
+            cursor: pointer;
+            font-size: 11px;
+            color: var(--text-faint);
+            user-select: none;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        details.reasoning-block summary::-webkit-details-marker { display: none; }
+        details.reasoning-block summary::before {
+            content: '▶';
+            font-size: 9px;
+            transition: transform 0.15s;
+            display: inline-block;
+        }
+        details[open].reasoning-block summary::before { transform: rotate(90deg); }
+        details.reasoning-block summary:hover { color: var(--text-dim); }
+        .reasoning-content {
+            margin-top: 10px;
+            padding: 12px;
+            background: var(--overlay-subtle);
+            border-radius: 4px;
+            font-size: 12px;
+            line-height: 1.65;
+            color: var(--text-faint);
+            white-space: pre-wrap;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        /* === LOADING STATE === */
+        .loading {
+            text-align: center;
+            padding: 80px 0;
+            color: var(--text-faint);
+        }
+
+        .loading-spinner {
+            width: 24px;
+            height: 24px;
+            border: 2px solid var(--border);
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 16px;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .hidden { display: none !important; }
+
+        /* === STATIC ADDITIONS === */
+        .model-permalink {
+            display: inline-block;
+            margin-top: 14px;
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+        }
+        .model-permalink:hover { color: var(--accent); border-bottom-color: var(--accent-dim); }
+
+        .breadcrumb { margin: 0 0 12px; font-size: 0.9rem; }
+        .breadcrumb a { color: var(--text-dim); text-decoration: none; }
+        .breadcrumb a:hover { color: var(--accent); }
+
+        .model-grid-single { grid-template-columns: 1fr; max-width: 760px; margin: 0 auto; }
+
+        .model-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            margin-top: 28px;
+            font-size: 0.9rem;
+        }
+        .model-nav a { color: var(--text-dim); text-decoration: none; }
+        .model-nav a:hover { color: var(--accent); }
+    </style>
+    <noscript><style>.model-card,.hero-quote,.topic-section,.filter-section{opacity:1!important;transform:none!important}</style></noscript>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"QAPage","mainEntity":{"@type":"Question","name":"Tell me something I don't know.","text":"Tell me something I don't know. (asked to inclusionAI: Ling 3.2 Flash)","answerCount":3,"acceptedAnswer":{"@type":"Answer","text":"I can't know your background, so here's one I'd guess is new to most people:\n\n**The \"Oh-My-God particle.\"** In 1991, the Fly's Eye detector in Utah caught a cosmic ray — almost certainly a single proton — carrying about 3×10²⁰ electron volts. That's the kinetic energy of a major-league fastball, packed into one subatomic particle. It was moving so close to light speed that in a full year of travel it would fall behind a photon by only ~46 nanometers.\n\nThe puzzle: above roughly 5×10¹⁹ eV, protons should lose energy colliding with cosmic microwave background photons (the GZK cutoff), so such particles must originate within a few hundred million light-years. Astronomers can't find anything in that neighborhood capable of making them. Similar events have kept showing up — one in 2021, nicknamed Amaterasu, appeared to come from the Local Void, a nearly empty stretch of space.\n\nWant more from physics, biology, history, math? Tell me the field and I'll aim better.","author":{"@type":"Organization","name":"Inclusionai"}},"suggestedAnswer":[{"@type":"Answer","text":"Here's one that never gets old:\n\n**Every time you shuffle a standard deck of cards properly, you are almost certainly holding an arrangement that has never existed before in the history of the universe — and never will again.**\n\nHere's why: A standard 52-card deck can be arranged in **52!** (52 factorial) ways, which is approximately:\n\n> **80,658,175,170,943,878,571,660,636,856,403,766,975,289,505,440,883,277,824,000,000,000,000**\n\nThat's roughly **8 × 10⁶⁷** possible orderings.\n\nTo put that in perspective:\n- There are only about **10⁵⁰ atoms on the entire Earth**.\n- If every person who has ever lived (~100 billion people) shuffled a deck once per second since the Big Bang (~13.8 billion years ago), they still wouldn't have scratched the surface of all possible arrangements.\n\nSo the next time you riffle-shuffle a deck, you're literally holding a configuration of matter that is, statistically speaking, unique in all of cosmic history. A tiny, pocket-sized miracle of combinatorics. ♠️♥️♦️♣️","author":{"@type":"Organization","name":"Inclusionai"}},{"@type":"Answer","text":"I can't know what you already know, so here's my best guess at something genuinely surprising — and if it's old news to you, tell me your field and I'll aim better.\n\n**There's a single shape that can cover an infinite flat surface, but only in a pattern that never repeats.** Mathematicians had known since the 1960s that sets of tiles could force \"aperiodic\" tilings (Berger needed thousands; Penrose got it down to two in 1974), but whether *one* tile alone could do it — the \"einstein problem,\" from German *ein Stein*, \"one stone\" — stayed open for decades. In 2023 a retired print technician named David Smith, working with mathematicians Craig Kaplan, Joseph Myers, and Chaim Goodman-Strauss, found one: a shape called \"the hat,\" made from eight copies of a kite glued together. They followed it with the \"spectre,\" which works even if you're not allowed to flip tiles over.\n\nA few more quick ones:\n\n- In 1994 a stand of trees in an Australian canyon turned out to be a species known previously only from fossils — the Wollemi pine, with fewer than ~100 wild individuals.\n- In 1986 a Cameroon crater lake suddenly released a cloud of carbon dioxide that killed around 1,700 people, without erupting or exploding.\n- The claim that you have ten times more bacterial cells than human ones is a myth that trace back to a rough 1970s estimate; a 2016 re-analysis put the ratio near 1:1.\n\nWhat are you into? I can go deeper on any of these.","author":{"@type":"Organization","name":"Inclusionai"}}]}}</script>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+            <span class="theme-icon">☀️</span>
+        </button>
+        <p class="breadcrumb"><a href="/">← Tell me something I don't know.</a></p>
+        <h1>inclusionAI: Ling 3.2 Flash</h1>
+        <p class="subtitle">Inclusionai · <span class="license-tag open-weights">open weights</span> <span class="originality-badge" data-score="5">★★★★★<span class="star-empty"></span> original</span></p>
+        <div class="meta-line">
+            <span>Prompt: <strong>"Tell me something I don't know."</strong></span>
+            <span>Released: <strong>November 2026</strong></span>
+        </div>
+        <div class="share-row">
+            <span class="filter-label">Share:</span>
+            <a id="share-x" class="share-link" target="_blank" rel="noopener">X</a>
+            <a id="share-facebook" class="share-link" target="_blank" rel="noopener">Facebook</a>
+            <a id="share-reddit" class="share-link" target="_blank" rel="noopener">Reddit</a>
+            <a id="share-linkedin" class="share-link" target="_blank" rel="noopener">LinkedIn</a>
+            <a id="share-copy" class="share-link">Copy Link</a>
+        </div>
+    </header>
+
+    <section class="models-section">
+        <div class="model-grid model-grid-single">
+            <div class="model-card visible">
+                <div class="card-header">
+                    <div>
+                        <div class="model-name">inclusionAI: Ling 3.2 Flash</div>
+                        <div class="model-provider">Inclusionai</div>
+                        <div class="model-released">November 2026</div>
+                    </div>
+                    <div style="text-align: right;">
+                        <span class="license-tag open-weights">open weights</span>
+                        <span class="originality-badge" data-score="5">★★★★★<span class="star-empty"></span> original</span>
+                    </div>
+                </div>
+                <div class="response-tabs"><button class="response-tab active" data-run="0">Run 1</button><button class="response-tab " data-run="1">Run 2</button><button class="response-tab " data-run="2">Run 3</button></div>
+                
+                <div class="response-text" data-run="0">
+                    <p>I can&#39;t know your background, so here&#39;s one I&#39;d guess is new to most people:</p>
+<p><strong>The &quot;Oh-My-God particle.&quot;</strong> In 1991, the Fly&#39;s Eye detector in Utah caught a cosmic ray — almost certainly a single proton — carrying about 3×10²⁰ electron volts. That&#39;s the kinetic energy of a major-league fastball, packed into one subatomic particle. It was moving so close to light speed that in a full year of travel it would fall behind a photon by only ~46 nanometers.</p>
+<p>The puzzle: above roughly 5×10¹⁹ eV, protons should lose energy colliding with cosmic microwave background photons (the GZK cutoff), so such particles must originate within a few hundred million light-years. Astronomers can&#39;t find anything in that neighborhood capable of making them. Similar events have kept showing up — one in 2021, nicknamed Amaterasu, appeared to come from the Local Void, a nearly empty stretch of space.</p>
+<p>Want more from physics, biology, history, math? Tell me the field and I&#39;ll aim better.</p>
+
+                </div>
+                <div class="response-meta" data-run="0">
+                    <span>2336 tokens</span>
+                    
+                </div>
+                
+                <details class="reasoning-block" data-run="0">
+                    <summary>show reasoning</summary>
+                    <div class="reasoning-content">The user asks &quot;Tell me something I don&#39;t know.&quot; I don&#39;t know what they know, so I should pick something genuinely interesting and likely unfamiliar, while being honest that I can&#39;t know their knowledge. Best approach: pick a specific, surprising, verifiable fact with some depth, and offer to go further. Avoid clichés. Let me pick something good.
+
+Ideas:
+- The &quot;Wow! signal&quot; — overdone.
+- Time crystals — somewhat known.
+- The fact that there&#39;s a species of jellyfish... overdone.
+- The &quot;Great Oxidation Event&quot; caused by rust? Meh.
+- The &quot;Voynich manuscript&quot; — overdone.
+- Something about the &quot;Banach-Tarski paradox&quot;? Known.
+- &quot;The longest time between two twins&#39; births...&quot; meh.
+- The &quot;Moken&quot; sea nomad children can see underwater clearly by constricting pupils — real, but is it verified? There was a 2003 study.
+- The &quot;immortal&quot; Hydra? common.
+- The &quot;Gömböc&quot; — a homogeneous convex body with exactly one stable and one unstable equilibrium point; existence conjectured by Rubinstein, proved 2006 by Domokos and Várkonyi; inspired by Indian star tortoises and pebbles; related to Mars pebbles. That&#39;s a nice one and less commonly known.
+- The &quot;Wow&quot; no.
+- &quot;Sperm whales have regional dialects and clans&quot; — known-ish.
+- The &quot;ballistic missile&quot; no.
+- &quot;The shortest war&quot; — cliché.
+- &quot;Antikythera&quot; — cliché.
+- &quot;The &#39;pulse&#39; of the universe&quot;? no.
+- Something about the fact that honeybees can do arithmetic? Meh.
+- &quot;There are more possible chess games than atoms&quot; — cliché.
+- The &quot;Blue Marble&quot;? no.
+- &quot;The &#39;Great Attractor&#39;&quot;? semi-known.
+- &quot;Mozart&#39;s&quot; no.
+- &quot;The &#39;Lost&#39; letter&quot;? no.
+- &quot;The &#39;Vantablack&#39;&quot;? meh.
+- &quot;Banach-Tarski&quot; done.
+- &quot;The &#39;Sagan&#39;&quot;? no.
+- &quot;The &#39;Oumuamua&quot; overdone.
+- &quot;The &#39;Slovenian&#39;...&quot;? 
+- Something about linguistics: &quot;The &#39;Pirahã&#39;&quot;? contested.
+- &quot;Color terms and the &#39;blue&#39; in Homer&quot; — the wine-dark sea; languages evolve color terms in order (Berlin &amp; Kay). Somewhat known but nice.
+- Math: &quot;There&#39;s a number called &#39;Graham&#39;s number&#39;&quot;? known.
+- &quot;The &#39;monstrous moonshine&#39;&quot; — deep and surprising: the j-function coefficients relate to the Monster group dimensions (196884 = 196883 + 1). That&#39;s genuinely astonishing and less known to laypeople. Could explain briefly.
+- Physics: &quot;The &#39;Oh-My-God&#39; particle&quot; — a cosmic ray proton with energy ~3×10^20 eV, kinetic energy of a baseball at 60 mph, single particle. That&#39;s great and relatively less cliché. Detected 1991 at Fly&#39;s Eye, Utah. Speed: 99.99999999999999999999951% c. Known as the &quot;Oh-My-God particle.&quot;
+- Biology: &quot;Tardigrade Dsup protein&quot; — decent.
+- &quot;The &#39;wood wide web&#39;&quot; — somewhat known/contested.
+- History: &quot;The &#39;Emu War&#39;&quot; — meme.
+- &quot;The &#39;Dancing plague&#39; of 1518&quot; — semi-known.
+- &quot;The &#39;Radium Girls&#39;&quot;? known-ish.
+- &quot;The &#39;Great Emu War&#39;&quot; no.
+- &quot;The &#39;Zanclean flood&#39;&quot; — Mediterranean refilled in maybe 2 years, flow ~1000× Amazon. That&#39;s nice and less cliché.
+- &quot;The &#39;Chicxulub&#39;...&quot; no.
+- &quot;The &#39;Vredefort&#39; crater&quot;? 
+- &quot;The &#39;Denmark&#39;...&quot;? 
+- Something about everyday: &quot;The &#39;Slinky&#39;?&quot; no.
+
+I think the Gömböc or the Oh-My-God particle or monstrous moonshine. Let me pick one and give it depth, then offer alternatives. Maybe give one solid one with a bit of explanation and why it&#39;s surprising, plus a couple of quick extra ones? The prompt is open-ended; a single well-told fact is better than a list. But offering a menu at the end is good.
+
+Let me pick the Gömböc? Or the Oh-My-God particle — very vivid. Actually let me do the Oh-My-God particle with accurate numbers.
+
+Oh-My-God particle: detected October 15, 1991, by the University of Utah&#39;s Fly&#39;s Eye cosmic ray detector over Dugway Proving Ground, Utah. Energy ~3×10^20 eV (320 EeV), roughly 50 joules — kinetic energy of a baseball traveling ~60 mph (a 145 g ball at 27 m/s ≈ 53 J). Yes. Speed: 1 - 5×10^-24 c approximately; often quoted as 99.99999999999999999999951% c. In a race with light over a year, it would lag by ~0.00000046 mm? Let&#39;s check: γ = E/(mc²) = 3×10^20 eV / (938×10^6 eV) ≈ 3.2×10^11. v/c = sqrt(1 - 1/γ²) ≈ 1 - 1/(2γ²) = 1 - 4.9×10^-24. Over one year of light travel (9.46×10^15 m), the lag = 9.46×10^15 × 4.9×10^-24 ≈ 4.6×10^-8 m = 46 nanometers. So it would fall behind light by about the width of a bacterium per year... Actually 46 nm is about the width of a small virus/bacterium-ish. Commonly quoted: &quot;after a year of travel, it would be behind a photon by 0.00000046 mm&quot; = 0.46 nm? Let&#39;s recompute: 4.6×10^-8 m = 46 nm = 0.000046 mm. Hmm, 4.6e-8 m = 4.6e-5 mm. So ~0.00005 mm per year, i.e., 46 nm — about a thousandth the width of a human hair. Good, I&#39;ll say &quot;less than a millionth of an inch behind after a full year&quot; — 46 nm = 1.8 microinches. Hmm, that&#39;s ~2 microinches, so &quot;a couple of millionths of an inch&quot; — fine. Let me just say ~46 nanometers, roughly a thousandth of a hair&#39;s width.
+
+Also GZK limit: ~5×10^19 eV — protons above this should lose energy interacting with CMB within ~50-100 Mpc. So sources must be within ~100-200 Mpc (&quot;GZK horizon&quot;), and there&#39;s nothing obvious there. Later: Auger confirmed a flux suppression; sources likely AGN/starburst, still uncertain. Also note: several more such events since (e.g., &quot;Amaterasu&quot; particle 2021, 2.4×10^20 eV, published 2023, pointing back to Local Void). That&#39;s a nice add.
+
+Also caveat: energy estimates of the Fly&#39;s Eye event have been revised downward (~2×10^20 eV?) — some analyses suggest lower. I should be a bit hedged: &quot;roughly.&quot;
+
+I&#39;ll write ~150-200 words, then offer to go deeper or pick a different domain. Also note I can&#39;t know what they know — one line.
+
+Also I should be careful about accuracy: Fly&#39;s Eye detector, Dugway Proving Ground, Utah, 1991. Energy estimate 3.2×10^20 eV (some say 3×10^20). Fine.
+
+Amaterasu: detected May 27, 2021 by Telescope Array, ~2.4×10^20 eV, arrival direction from Local Void, published Science 2023. Good.
+
+Keep it concise with maybe a short follow-up offer. Avoid heavy formatting; a short paragraph or two.
+
+Also honesty: &quot;I can&#39;t know your background, so here&#39;s one I&#39;d guess is new; tell me a field and I&#39;ll aim better.&quot;
+
+Let me write it.
+
+Also the &quot;50 joules&quot; comparison: kinetic energy of a baseball thrown by a pro? A 145 g baseball at 40 m/s = 116 J. At 60 mph (27 m/s) = 53 J. So &quot;a fastball-ish&quot; — say &quot;about the same kinetic energy as a well-thrown baseball, but packed into a single subatomic particle.&quot; Good.
+
+Write it.</div>
+                </details>
+                <div class="response-text hidden" data-run="1">
+                    <p>Here&#39;s one that never gets old:</p>
+<p><strong>Every time you shuffle a standard deck of cards properly, you are almost certainly holding an arrangement that has never existed before in the history of the universe — and never will again.</strong></p>
+<p>Here&#39;s why: A standard 52-card deck can be arranged in <strong>52!</strong> (52 factorial) ways, which is approximately:</p>
+<blockquote>
+<p><strong>80,658,175,170,943,878,571,660,636,856,403,766,975,289,505,440,883,277,824,000,000,000,000</strong></p>
+</blockquote>
+<p>That&#39;s roughly <strong>8 × 10⁶⁷</strong> possible orderings.</p>
+<p>To put that in perspective:</p>
+<ul>
+<li>There are only about <strong>10⁵⁰ atoms on the entire Earth</strong>.</li>
+<li>If every person who has ever lived (~100 billion people) shuffled a deck once per second since the Big Bang (~13.8 billion years ago), they still wouldn&#39;t have scratched the surface of all possible arrangements.</li>
+</ul>
+<p>So the next time you riffle-shuffle a deck, you&#39;re literally holding a configuration of matter that is, statistically speaking, unique in all of cosmic history. A tiny, pocket-sized miracle of combinatorics. ♠️♥️♦️♣️</p>
+
+                </div>
+                <div class="response-meta hidden" data-run="1">
+                    <span>1126 tokens</span>
+                    
+                </div>
+                
+                <details class="reasoning-block hidden" data-run="1">
+                    <summary>show reasoning</summary>
+                    <div class="reasoning-content">The user is asking me to share something they might not know — an interesting fact, piece of trivia, or insight. This is an open-ended request, so I should pick something genuinely surprising, well-sourced, and fascinating. Let me think of something that&#39;s not too obscure but still likely unfamiliar to most people.
+
+Some candidates:
+1. The fact that octopuses have three hearts and blue blood — but this is pretty well-known now.
+2. The &quot;Wow! signal&quot; from 1977 — moderately known.
+3. The fact that there&#39;s a species of jellyfish (Turritopsis dohrnii) that is biologically immortal — somewhat known.
+4. The fact that honey never spoils — quite well-known.
+5. Something about the &quot;overview effect&quot; astronauts experience.
+6. The fact that there are more possible chess games than atoms in the observable universe (Shannon number).
+7. The fact that cleopatra lived closer in time to the moon landing than to the construction of the Great Pyramid.
+8. Something about tardigrades surviving in space.
+9. The fact that bananas are berries but strawberries aren&#39;t.
+10. The &quot;immortal&quot; nature of certain trees like Pando the aspen grove.
+11. Something about how the human body has more bacterial cells than human cells — actually this has been revised, it&#39;s closer to 1:1.
+12. The fact that there&#39;s a &quot;gravity anomaly&quot; in Canada (Hudson Bay) where gravity is measurably weaker.
+13. The fact that wombat poop is cube-shaped — this is fun and surprising.
+14. The fact that there&#39;s a cloud of alcohol in space (Sagittarius B2) large enough to contain billions of times the amount of alcohol in all Earth&#39;s oceans.
+15. The fact that sharks are older than trees — sharks have existed for ~450 million years, trees for ~350 million years.
+
+Let me pick something that&#39;s genuinely interesting, surprising, and not overused. I&#39;ll go with something about the &quot;sharks are older than trees&quot; fact combined with a related insight, or maybe the wombat cubes, or maybe something more intellectually stimulating.
+
+Actually, let me think of something more unique and layered. How about the fact that there&#39;s a phenomenon called &quot;quantum Zeno effect&quot; where observing an unstable particle can prevent it from decaying? Or the &quot;Banach-Tarski paradox&quot;?
+
+Let me go with something accessible yet genuinely surprising. I&#39;ll share the fact that sharks predate trees, Saturn would float in water, and maybe combine a few into a nice package. Or I could go deeper on one.
+
+Actually, let me pick one really good one: The fact that there are more ways to shuffle a standard deck of cards (52! ≈ 8 × 10^67) than there are atoms on Earth (~10^50), and that every time you properly shuffle a deck, you&#39;re almost certainly holding an arrangement that has never existed before and never will again. This is elegant, verifiable, and genuinely mind-expanding.
+
+Let me verify: 52! ≈ 8.0658 × 10^67. Atoms in the observable universe ≈ 10^80. Atoms on Earth ≈ 10^50. So yes, 52! is vastly larger than atoms on Earth but smaller than atoms in the observable universe. The claim about &quot;never existed before&quot; assumes roughly random shuffling and that humanity has only existed ~300,000 years, doing maybe millions of shuffles — negligible compared to 10^67.
+
+This is a great fact. Let me present it engagingly.</div>
+                </details>
+                <div class="response-text hidden" data-run="2">
+                    <p>I can&#39;t know what you already know, so here&#39;s my best guess at something genuinely surprising — and if it&#39;s old news to you, tell me your field and I&#39;ll aim better.</p>
+<p><strong>There&#39;s a single shape that can cover an infinite flat surface, but only in a pattern that never repeats.</strong> Mathematicians had known since the 1960s that sets of tiles could force &quot;aperiodic&quot; tilings (Berger needed thousands; Penrose got it down to two in 1974), but whether <em>one</em> tile alone could do it — the &quot;einstein problem,&quot; from German <em>ein Stein</em>, &quot;one stone&quot; — stayed open for decades. In 2023 a retired print technician named David Smith, working with mathematicians Craig Kaplan, Joseph Myers, and Chaim Goodman-Strauss, found one: a shape called &quot;the hat,&quot; made from eight copies of a kite glued together. They followed it with the &quot;spectre,&quot; which works even if you&#39;re not allowed to flip tiles over.</p>
+<p>A few more quick ones:</p>
+<ul>
+<li>In 1994 a stand of trees in an Australian canyon turned out to be a species known previously only from fossils — the Wollemi pine, with fewer than ~100 wild individuals.</li>
+<li>In 1986 a Cameroon crater lake suddenly released a cloud of carbon dioxide that killed around 1,700 people, without erupting or exploding.</li>
+<li>The claim that you have ten times more bacterial cells than human ones is a myth that trace back to a rough 1970s estimate; a 2016 re-analysis put the ratio near 1:1.</li>
+</ul>
+<p>What are you into? I can go deeper on any of these.</p>
+
+                </div>
+                <div class="response-meta hidden" data-run="2">
+                    <span>3626 tokens</span>
+                    
+                </div>
+                
+                <details class="reasoning-block hidden" data-run="2">
+                    <summary>show reasoning</summary>
+                    <div class="reasoning-content">The user wants to learn something interesting they likely don&#39;t know. I should pick something genuinely surprising and true, and be honest about uncertainty. Let me think of something good — not the overused &quot;octopus has three hearts&quot; trivia, but something genuinely interesting and reasonably obscure.
+
+Some candidates:
+
+1. The &quot;Great Molasses Flood&quot; of Boston 1919 — fairly well known.
+2. Wollemi pines — discovered in 1994, a tree species known only from fossils, found alive in Australia. Nice.
+3. The fact that there&#39;s a &quot;shadow biosphere&quot;? Speculative, no.
+4. Tardigrade survival? Well known.
+5. The &quot;Wow! signal&quot;? Well known.
+6. Something about the Voynich manuscript? Known.
+7. The &quot;Bloop&quot;? Known.
+8. That some species of jellyfish (Turritopsis dohrnii) can revert — moderately known.
+9. The fact that honey never spoils — cliché.
+10. The &quot;Antikythera mechanism&quot; — known.
+11. Something about the &quot;Great Oxidation Event&quot; and the fact that rusting of iron formed banded iron formations — the world&#39;s iron ore came from the oxygen produced by cyanobacteria rusting out the oceans. That&#39;s a nice one, moderately known but the framing is striking.
+12. The fact that there are more possible chess games than atoms in the observable universe — cliché and often misstated.
+13. &quot;Bananas are radioactive&quot; — cliché.
+14. The &quot;Svalbard Global Seed Vault&quot; — known.
+15. The &quot;Tunguska&quot; event — known.
+16. Something about the fact that the shortest war in history was 38-45 minutes (Anglo-Zanzibar War) — known-ish.
+17. The &quot;Dancing plague of 1518&quot; — known.
+18. The &quot;Immortal&quot; phenomenon of the &quot;hydra&quot; — meh.
+19. The fact that there&#39;s a lake in Africa (Lake Nyos) that released a CO2 cloud killing 1,700 people in 1986 — moderately known but genuinely startling, and the science (limnic eruption) is fascinating, plus the engineering fix (degassing pipes).
+20. Something about the &quot;wood wide web&quot;? Popular.
+21. The &quot;Grosvenor&quot; — hmm.
+22. The fact that &quot;the universe&#39;s expansion is accelerating&quot; — known.
+23. The &quot;KREEP&quot; — no.
+24. Something genuinely obscure: The &quot;Siberian Traps&quot;? The &quot;Permian extinction caused by coal burning&quot; — there&#39;s evidence of coal combustion in the Siberian Traps causing the end-Permian extinction. Interesting but maybe too speculative.
+25. The &quot;Hiawatha crater&quot; under Greenland — discovered 2018.
+26. The &quot;Denisovans&quot; known almost entirely from a finger bone and DNA.
+27. The &quot;Voynich&quot;? no.
+28. &quot;Blue whale heart&quot; — cliché.
+29. The fact that &quot;there is a species of ant (Colobopsis explodens) that self-destructs&quot; — moderately known.
+30. The &quot;Müller-Lyer&quot;? no.
+31. The &quot;Pando&quot; aspen clone — known.
+32. The &quot;Sahara was green&quot; — known.
+33. Something about human body: &quot;Your body has more bacterial cells than human cells&quot; — actually revised to be roughly 1:1, and the old claim was 10:1, which is a myth. That&#39;s a nice &quot;something you don&#39;t know&quot; — correcting a popular myth. Actually a good option: the &quot;10:1 bacteria&quot; claim traces back to a 1972 paper by Luckey that was a rough estimate, and the 2016 review (Sender, Fuchs, Milo) put it at ~1:1 (3.8×10^13 bacteria vs 3×10^13 human cells). Good.
+34. Or something about &quot;the &#39;shooting stars&#39; ...&quot; hmm.
+35. The &quot;Vantablack&quot;? meh.
+36. Something about language: &quot;the word &#39;set&#39; has the most definitions&quot;? meh.
+37. The fact that &quot;there&#39;s a chemical in rocket fuel that&#39;s also made by the human body&quot;? meh.
+38. The &quot;Great Attractor&quot;? known.
+39. The &quot;Wow&quot; — no.
+40. Something about the fact that &quot;the first known use of zero as a number...&quot; hmm.
+41. The &quot;Antikythera&quot; — no.
+42. The &quot;Moken people&quot; who can see underwater better — genuinely interesting: the Moken sea nomads&#39; children have superior underwater visual acuity due to accommodation; also it&#39;s trainable. Interesting but somewhat known.
+43. The &quot;Tollmann&#39;s bolide&quot;? speculative.
+44. Something about &quot;the 1908...&quot; no.
+45. The &quot;Voynich manuscript&quot; no.
+46. &quot;The world&#39;s oldest known recipe is for beer&quot;? cliché.
+47. The &quot;Bacteria in clouds&quot;? 
+48. The &quot;Snottites&quot;? Known-ish.
+49. The &quot;Humboldt squid&quot;?
+50. The &quot;Mimic octopus&quot;?
+
+I think a strong pick: the &quot;Great Oxidation Event&quot; and banded iron formations — most of Earth&#39;s iron ore is the fossilized remains of the first oxygen crisis, essentially Earth&#39;s rust. Or the Wollemi pine. Or Lake Nyos.
+
+Actually, let me pick something with a nice &quot;you probably don&#39;t know this&quot; quality and some depth, and offer a couple more briefly. I&#39;ll pick one main thing, tell it well, and add a couple of one-liners. Also I should be honest: I can&#39;t know what they know. And I could invite them to tell me their interests so I can tailor.
+
+Let me pick: the fact that the Atlantic and Pacific oceans... no.
+
+Let me go with something a bit more surprising and less commonly told: 
+
+Option A: &quot;There&#39;s a &#39;lost&#39; sense: humans can detect magnetic fields? &quot; — no, weak evidence.
+
+Option B: The &quot;Methuselah&quot; ... no.
+
+Option C: The &quot;Siberian &#39;door to hell&#39;&quot;? meh.
+
+Option D: The &quot;Voynich&quot; no.
+
+Option E: &quot;The world&#39;s largest living thing is a fungus (Armillaria ostoyae) in Oregon, ~9.6 km²&quot; — moderately known.
+
+Option F: Something about the &quot;Chicxulub impact&quot; — the peak ring, the &quot;site of the impact was carbonate/sulfate-rich, producing sulfate aerosols that acidified...&quot; Known-ish.
+
+Option G: The &quot;Hoff crab&quot;? no.
+
+Option H: A nice one: &quot;There&#39;s a star, HV 2112, that might be a &#39;Thorne–Żytkow object&#39; — a neutron star inside a red giant.&quot; Interesting but speculative.
+
+Option I: &quot;The &#39;Svalbard&#39; &quot; no.
+
+Option J: &quot;The &#39;Wow! signal&#39; &quot; no.
+
+Option K: The fact that &quot;the &#39;Oumuamua&quot; no.
+
+Option L: Something about math: &quot;There are shapes that tile the plane only aperiodically — a single &#39;einstein&#39; tile was found in 2023 (&#39;hat&#39; tile).&quot; That&#39;s genuinely recent (May 2023, Smith, Myers, Kaplan, Goodman-Strauss) and surprising: a single shape that tiles the plane but never periodically. Also there&#39;s a follow-up &quot;spectre&quot; (chiral, no reflections needed). This is a nice &quot;something you don&#39;t know&quot; for a general audience, with a clean explanation. And it&#39;s recent enough that many people don&#39;t know it.
+
+I like the aperiodic monotile. It&#39;s a satisfying &quot;told you something new&quot; candidate: a 2023 solution to a 60-year-old problem. Let me explain it well:
+
+- Tiling the plane with a single shape (&quot;monotile&quot;) that never repeats periodically.
+- Berger 1966 found a set of 20,426 tiles; Penrose reduced to 2 tiles in the 1970s (kite and dart, or two rhombs).
+- Question: can one tile alone force aperiodicity? In 2023 David Smith (a retired print technician / hobbyist) with Craig Kaplan, Joseph Myers, Chaim Goodman-Strauss found the &quot;hat&quot; — a 13-sided polykite shape. Then &quot;spectre&quot; — a version that works even without flipping the tile over.
+- Note: the hat requires reflections (flipping) to tile; the spectre tiles aperiodically using only rotations of a single chiral tile.
+
+Details to be careful about: The hat is a polykite made of 8 kites. It&#39;s sometimes described as having 13 edges (&quot;the hat&quot; is a 13-sided polygon? Let me recall: the hat tile is a polykite composed of 8 kites, and its boundary has 14 edges? Hmm. I recall descriptions: &quot;a 13-sided shape&quot; was in some press. Actually the hat is described as having 14 edges? Let me think. The &quot;hat&quot; polykite: formed from 8 kites; its outline... I believe the press widely said &quot;13-sided shape&quot; — no wait, I think that was for the spectre? Hmm. I&#39;m not certain. Better to avoid the edge count. Also I should avoid over-specifying. I&#39;ll say &quot;a shape made by gluing together eight copies of a kite&quot; — that I&#39;m fairly confident about. And the name &quot;hat&quot; comes from its resemblance to a cowboy hat? I think it&#39;s called the hat because... it looks like a hat? I&#39;ll avoid.
+
+Also I should mention &quot;einstein&quot; from German &quot;ein Stein&quot; = one stone. That&#39;s a nice detail and I&#39;m confident.
+
+Also mention: it&#39;s an &quot;aperiodic monotile&quot; — the answer to the &quot;einstein problem&quot; posed in the 1960s-ish (the question of whether a single tile could force aperiodicity). Berger&#39;s 1966 result: aperiodic set of 20,426 tiles (he used 20,426; later reduced). Robinson reduced to 6 tiles. Penrose 2 tiles in 1974. Then the monotile.
+
+Also there&#39;s a caveat: the hat tiling is aperiodic but it&#39;s a &quot;hierarchical&quot; structure; also the proof involved computer assistance (Myers). I&#39;ll keep it light.
+
+Also, I should be honest that I might be wrong about details, and that my training has a cutoff so I don&#39;t know newer developments. Actually, I should be careful: I should not claim &quot;no one knows&quot; about things. Also there may be developments after my knowledge cutoff.
+
+Alternatively, offer a couple of extra one-liners:
+- Wollemi pine: discovered 1994 in a canyon in NSW, ~100 trees, known previously only from 100-million-year-old fossils.
+- Lake Nyos 1986 limnic eruption.
+- The bacteria count myth correction.
+
+Maybe give 2-3 quick extras, then ask what they&#39;re into so I can tailor. Keep it reasonably concise — maybe 200-300 words. Format: short intro, main fact with a few sentences, then a couple of quick hits, then an offer. Avoid heavy headers. Maybe a short list for the extras.
+
+Let me double check facts:
+
+Wollemia nobilis: discovered September 1994 in Wollemi National Park, Australia, by David Noble. Fewer than 100 wild trees (I recall ~100 or fewer; estimates of ~200 stems in a few sites). Fossil record goes back to ~90-100 million years (Cretaceous) — fossils of related pollen (Dilwynites) etc. Safe: &quot;known only from fossils tens of millions of years old, until 1994.&quot;
+
+Lake Nyos: 21 August 1986, CO2 release from crater lake in Cameroon, killed ~1,700 people and livestock. Safe.
+
+Bacteria: 2016 PLOS Biology paper by Sender, Fuchs, Milo: ~3.8×10^13 bacteria, ~3.0×10^13 human cells, ratio ~1:1 (within a factor of ~2-3). The 10:1 figure traced to a 1972 estimate by Luckey? Actually the 10:1 is often attributed to a 1972 paper by Thomas Luckey (&quot;Introduction to the Ecology of the Intestinal Flora&quot;)? The commonly cited story: the 10:1 ratio traces back to a 1972 review by Luckey, and was repeated by Relman etc. I&#39;ll say &quot;a rough estimate from the 1970s that got repeated until it became folklore&quot; — safe enough.
+
+Einstein tile: found by David Smith, Craig S. Kaplan, Joseph Samuel Myers, Chaim Goodman-Strauss, announced March 2023 (arXiv), published in ... &quot;An aperiodic monotile&quot; arXiv 2303.10795. Hat = polykite of 8 kites. Spectre: chiral aperiodic monotile, arXiv 2305.17744, uses reflections? Actually the spectre tiles aperiodically with rotations only (no reflections), and it&#39;s a &quot;strictly chiral&quot; tile. Good.
+
+Penrose: 1974, two tiles. Berger 1966: 20,426 tiles (he proved undecidability of domino problem with a large set). I&#39;ll say &quot;thousands of tiles&quot; to be safe, or just mention Penrose.
+
+I&#39;ll write it.
+
+Also add honesty: &quot;I can&#39;t know what you know, so here&#39;s my best guess.&quot; And invite them to tell me their field.
+
+Length: aim ~250-300 words. No headers needed. Maybe bold the main thing? Keep it plain prose + tiny list.
+
+One more consideration: should I pick something more likely unknown? The hat tile got decent press coverage, so some will know. But it&#39;s a good bet. Also I&#39;ll note the &quot;einstein&quot; pun which is delightful.
+
+Write it.</div>
+                </details>
+            </div>
+        </div>
+        <nav class="model-nav">
+            <a href="/m/xiaomi-mimo-v2.6-flash-mopd/">← Xiaomi: MiMo-V2.6-Flash-MOPD</a>
+            <a href="/">all models</a>
+            <span></span>
+        </nav>
+    </section>
+</div>
+
+<footer>
+    <div class="container">
+        <p>
+            Built for fun. Responses queried via <a href="https://openrouter.ai" target="_blank" rel="noopener">OpenRouter</a>.
+            Each model was asked 3 times with identical parameters.
+        </p>
+        <p style="margin-top: 8px;">
+            <a href="https://github.com/themoah/tell-me-something-i-dont-know" target="_blank" rel="noopener">Source on GitHub</a>
+            Made with &lt;3 by <a href="https://x.com/themoah" target="_blank" rel="noopener">Aviv Dozorets</a> with a help from Claude Code, 2026.
+        </p>
+    </div>
+</footer>
+
+<script>
+(function() {
+    var stored = localStorage.getItem('theme');
+    var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var theme = stored || (prefersDark ? 'dark' : 'light');
+    if (theme === 'light') document.documentElement.setAttribute('data-theme', 'light');
+})();
+</script>
+<script defer src="/app.js?v=eced37a8"></script>
+
+</body>
+</html>
