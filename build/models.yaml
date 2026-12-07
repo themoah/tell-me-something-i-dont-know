@@ -1690,3 +1690,53 @@ models:
     license: "open-weights"
     released: "November 2026"
 
+
+  # === Auto-discovered models ===
+  - id: "stealth/tinsel-alpha"
+    name: "Tinsel Alpha"
+    provider: "Stealth"
+    license: "commercial"
+    released: "December 2026"
+
+  - id: "minimax/minimax-m4"
+    name: "MiniMax: MiniMax M4"
+    provider: "Minimax"
+    license: "commercial"
+    released: "December 2026"
+
+  - id: "scaledown/toolcall:free"
+    name: "ScaleDown: Toolcall (free)"
+    provider: "Scaledown"
+    license: "commercial"
+    released: "December 2026"
+
+  - id: "qwen/qwen4-35b-a3b"
+    name: "Qwen: Qwen4 35B A3B"
+    provider: "Alibaba"
+    license: "open-source"
+    released: "December 2026"
+
+  - id: "recursive/flint-v1.1:free"
+    name: "Recursive: Flint 1.1 (free)"
+    provider: "Recursive"
+    license: "open-source"
+    released: "December 2026"
+
+  - id: "baidu/ernie-5.5-flash-preview"
+    name: "Baidu: ERNIE-5.5-Flash-Preview"
+    provider: "Baidu"
+    license: "open-source"
+    released: "November 2026"
+
+  - id: "z-ai/glm-5.4"
+    name: "Z.ai: GLM 5.4"
+    provider: "Z Ai"
+    license: "open-weights"
+    released: "December 2026"
+
+  - id: "amazon/ergo-1.0"
+    name: "Amazon Ergo"
+    provider: "Amazon"
+    license: "open-weights"
+    released: "December 2026"
+

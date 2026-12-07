@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MiniMax: MiniMax M4 — Tell me something I don't know.</title>
+    <meta name="description" content="MiniMax: MiniMax M4 answers &quot;Tell me something I don&#39;t know.&quot; — A Venus flytrap can “count.” One touch on its trigger hairs is ignored, a second within about 20 seconds snaps the trap shut, and additional touches tri…">
+    <link rel="canonical" href="https://tellmesomethingidontknow.fyi/m/minimax-minimax-m4/">
+    <meta property="og:url" content="https://tellmesomethingidontknow.fyi/m/minimax-minimax-m4/">
+    <meta property="og:title" content="MiniMax: MiniMax M4 — Tell me something I don't know.">
+    <meta property="og:description" content="MiniMax: MiniMax M4 answers &quot;Tell me something I don&#39;t know.&quot; — A Venus flytrap can “count.” One touch on its trigger hairs is ignored, a second within about 20 seconds snaps the trap shut, and additional touches tri…">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://tellmesomethingidontknow.fyi/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="MiniMax: MiniMax M4 — Tell me something I don't know.">
+    <meta name="twitter:description" content="MiniMax: MiniMax M4 answers &quot;Tell me something I don&#39;t know.&quot; — A Venus flytrap can “count.” One touch on its trigger hairs is ignored, a second within about 20 seconds snaps the trap shut, and additional touches tri…">
+    <meta name="twitter:image" content="https://tellmesomethingidontknow.fyi/og.png">
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,800;1,9..144,300&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #0c0b0e;
+            --bg-card: #16151a;
+            --bg-card-hover: #1c1b21;
+            --text: #e8e4de;
+            --text-dim: #8a8690;
+            --text-faint: #5a5660;
+            --accent: #f0c040;
+            --accent-dim: #a08020;
+            --commercial: #6ea8fe;
+            --open-weights: #c084fc;
+            --open-source: #4ade80;
+            --border: #2a2830;
+            --border-light: #3a3840;
+            --radius: 8px;
+            --font-body: 'DM Mono', monospace;
+            --font-display: 'Fraunces', serif;
+            --accent-bg: rgba(240, 192, 64, 0.08);
+            --accent-bg-hover: rgba(240, 192, 64, 0.12);
+            --accent-bg-strong: rgba(240, 192, 64, 0.25);
+            --accent-bg-tag: rgba(240, 192, 64, 0.1);
+            --accent-bg-tag-hover: rgba(240, 192, 64, 0.2);
+            --commercial-bg: rgba(110, 168, 254, 0.08);
+            --open-weights-bg: rgba(192, 132, 252, 0.08);
+            --open-source-bg: rgba(74, 222, 128, 0.08);
+            --commercial-border: rgba(110, 168, 254, 0.3);
+            --open-weights-border: rgba(192, 132, 252, 0.3);
+            --open-source-border: rgba(74, 222, 128, 0.3);
+            --overlay-subtle: rgba(255,255,255,0.03);
+            --overlay-light: rgba(255,255,255,0.06);
+            --surprise-glow: rgba(240, 192, 64, 0.35);
+            --error: #f87171;
+        }
+
+        [data-theme="light"] {
+            --bg: #f5f3ef;
+            --bg-card: #ffffff;
+            --bg-card-hover: #f0eeea;
+            --text: #1a1a1a;
+            --text-dim: #555555;
+            --text-faint: #999999;
+            --accent: #c09020;
+            --accent-dim: #8a6a18;
+            --commercial: #2563eb;
+            --open-weights: #7c3aed;
+            --open-source: #16a34a;
+            --border: #e0ddd8;
+            --border-light: #ccc8c0;
+            --accent-bg: rgba(192, 144, 32, 0.08);
+            --accent-bg-hover: rgba(192, 144, 32, 0.15);
+            --accent-bg-strong: rgba(192, 144, 32, 0.2);
+            --accent-bg-tag: rgba(192, 144, 32, 0.1);
+            --accent-bg-tag-hover: rgba(192, 144, 32, 0.2);
+            --commercial-bg: rgba(37, 99, 235, 0.06);
+            --open-weights-bg: rgba(124, 58, 237, 0.06);
+            --open-source-bg: rgba(22, 163, 74, 0.06);
+            --commercial-border: rgba(37, 99, 235, 0.25);
+            --open-weights-border: rgba(124, 58, 237, 0.25);
+            --open-source-border: rgba(22, 163, 74, 0.25);
+            --overlay-subtle: rgba(0,0,0,0.02);
+            --overlay-light: rgba(0,0,0,0.04);
+            --surprise-glow: rgba(192, 144, 32, 0.35);
+            --error: #dc2626;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--font-body);
+            font-size: 14px;
+            line-height: 1.6;
+            font-weight: 300;
+            -webkit-font-smoothing: antialiased;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* === HEADER === */
+        header {
+            padding: 40px 0 32px;
+            border-bottom: 1px solid var(--border);
+            position: relative;
+        }
+
+        h1 {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: clamp(2.4rem, 6vw, 4.5rem);
+            line-height: 1.05;
+            letter-spacing: -0.02em;
+            margin-bottom: 20px;
+        }
+
+        h1 .highlight {
+            color: var(--accent);
+            font-style: italic;
+        }
+
+        .subtitle {
+            font-size: 15px;
+            color: var(--text-dim);
+            max-width: 780px;
+            line-height: 1.7;
+        }
+
+        .subtitle strong {
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        .meta-line {
+            margin-top: 16px;
+            font-size: 12px;
+            color: var(--text-faint);
+        }
+
+        .meta-line span { margin-right: 24px; }
+
+        .contribute-note {
+            margin-top: 16px;
+            font-size: 13px;
+            color: var(--text-dim);
+            padding: 10px 16px;
+            background: var(--bg-card);
+            border: 1px dashed var(--border-light);
+            border-radius: var(--radius);
+            display: inline-block;
+        }
+
+        .contribute-note a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        .contribute-note a:hover { text-decoration: underline; }
+
+        .share-row {
+            margin-top: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            font-size: 13px;
+        }
+
+        .share-link {
+            color: var(--accent);
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .share-link:hover { text-decoration: underline; }
+
+        /* === HERO QUOTE === */
+        .hero-quote {
+            padding: 40px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hero-quote blockquote {
+            font-family: var(--font-display);
+            font-style: italic;
+            font-size: 17px;
+            line-height: 1.6;
+            color: var(--text);
+            border-left: 3px solid var(--accent);
+            padding: 16px 24px;
+            background: var(--bg-card);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            margin: 0;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .hero-attr {
+            display: block;
+            margin-top: 12px;
+            font-size: 12px;
+            color: var(--text-dim);
+        }
+
+        .hero-refresh {
+            color: var(--accent);
+            cursor: pointer;
+            font-size: 12px;
+            text-decoration: none;
+            margin-left: 12px;
+        }
+        .hero-refresh:hover { text-decoration: underline; }
+
+        /* === SURPRISE BUTTON === */
+        .surprise-btn {
+            padding: 6px 14px;
+            border-radius: 20px;
+            border: 1px solid var(--accent);
+            background: transparent;
+            color: var(--accent);
+            font-family: var(--font-body);
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 400;
+        }
+        .surprise-btn:hover {
+            background: var(--accent-bg-hover);
+        }
+
+        .model-card.surprise-highlight {
+            animation: surprise-glow 1.5s ease;
+        }
+
+        @keyframes surprise-glow {
+            0% { box-shadow: 0 0 0 0 transparent; }
+            50% { box-shadow: 0 0 20px 4px var(--surprise-glow); border-color: var(--accent); }
+            100% { box-shadow: 0 0 0 0 transparent; }
+        }
+
+        /* === ORIGINALITY BADGE === */
+        .originality-badge {
+            display: block;
+            font-size: 11px;
+            margin-top: 6px;
+            text-align: right;
+            letter-spacing: 0.02em;
+        }
+        .originality-badge[data-score="5"] { color: var(--open-source); }
+        .originality-badge[data-score="4"] { color: var(--open-source); }
+        .originality-badge[data-score="3"] { color: var(--accent); }
+        .originality-badge[data-score="2"] { color: var(--text-dim); }
+        .originality-badge[data-score="1"] { color: var(--text-faint); }
+        .originality-badge .star-empty { color: var(--text-faint); }
+
+        /* === RELEASE DATE === */
+        .model-released {
+            font-size: 11px;
+            color: var(--text-faint);
+            margin-top: 2px;
+        }
+
+        /* === TOPIC BAR === */
+        .topic-section {
+            padding: 40px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .topic-section h2 {
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: 1.3rem;
+            color: var(--text-dim);
+        }
+
+        .topic-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        .view-toggle { display: flex; gap: 6px; }
+
+        /* Heatmap: single-hue (accent), shade = share of responses */
+        .heat-scroll { overflow-x: auto; }
+        .heat-scroll svg { display: block; width: 100%; min-width: 560px; height: auto; }
+        .heat-row { cursor: pointer; }
+        .heat-row:hover .heat-tick { fill: var(--text); }
+        .heat-row.active .heat-tick { fill: var(--accent); }
+        .heat-cell { fill: var(--accent); }
+        .heat-cell[data-month]:hover { stroke: var(--text); stroke-width: 1; }
+        .heat-cell:not([data-month]) { cursor: default; }
+        .heat-cell.active { stroke: var(--text); stroke-width: 2; }
+        .heat-tick { fill: var(--text-dim); font-size: 11px; font-family: var(--font-body); }
+        .heat-n { fill: var(--text-faint); font-size: 9px; }
+        .heat-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+        .heat-note { margin-top: 10px; font-size: 12px; color: var(--text-faint); }
+
+        .topic-bars {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .topic-bar-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+        .topic-bar-row:hover .topic-bar-label { color: var(--text); }
+        .topic-bar-row.active .topic-bar-label { color: var(--accent); }
+
+        .topic-bar-label {
+            width: 140px;
+            text-align: right;
+            font-size: 13px;
+            color: var(--text-dim);
+            flex-shrink: 0;
+        }
+
+        .topic-bar-track {
+            flex: 1;
+            height: 28px;
+            background: var(--bg-card);
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .topic-bar-fill {
+            height: 100%;
+            background: var(--accent);
+            border-radius: 4px;
+            transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            min-width: 2px;
+            opacity: 0.8;
+        }
+
+        .topic-bar-count {
+            width: 36px;
+            text-align: left;
+            font-size: 13px;
+            color: var(--text-faint);
+            flex-shrink: 0;
+        }
+
+        .jellyfish-callout {
+            margin-top: 20px;
+            padding: 16px 20px;
+            background: var(--bg-card);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            font-size: 13px;
+            color: var(--text-dim);
+        }
+
+        .jellyfish-callout .emoji { font-size: 18px; margin-right: 8px; }
+
+        /* === FILTERS === */
+        .filter-section {
+            padding: 32px 0 24px;
+            position: sticky;
+            top: 0;
+            background: var(--bg);
+            z-index: 100;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .filter-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .filter-label {
+            font-size: 12px;
+            color: var(--text-faint);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-right: 8px;
+        }
+
+        .filter-pill {
+            padding: 6px 14px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--text-dim);
+            font-family: var(--font-body);
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 400;
+        }
+
+        .filter-pill:hover {
+            border-color: var(--text-faint);
+            color: var(--text);
+        }
+
+        .filter-pill.active {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: var(--accent-bg);
+        }
+
+        .filter-pill.active[data-filter="commercial"] { border-color: var(--commercial); color: var(--commercial); background: var(--commercial-bg); }
+        .filter-pill.active[data-filter="open-weights"] { border-color: var(--open-weights); color: var(--open-weights); background: var(--open-weights-bg); }
+        .filter-pill.active[data-filter="open-source"] { border-color: var(--open-source); color: var(--open-source); background: var(--open-source-bg); }
+
+        .model-count {
+            margin-left: auto;
+            font-size: 12px;
+            color: var(--text-faint);
+        }
+
+        /* === MODEL GRID === */
+        .models-section {
+            padding: 32px 0 80px;
+        }
+
+        .model-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 16px;
+        }
+
+        .model-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px;
+            transition: opacity 0.4s ease, transform 0.4s ease, background 0.2s, border-color 0.2s;
+            opacity: 0;
+            transform: translateY(12px);
+        }
+
+        .model-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .model-card:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--border-light);
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .model-name {
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: 1.1rem;
+            line-height: 1.3;
+        }
+
+        .model-provider {
+            font-size: 12px;
+            color: var(--text-faint);
+            margin-top: 2px;
+        }
+
+        .license-tag {
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            flex-shrink: 0;
+            margin-left: 12px;
+        }
+
+        .license-tag.commercial { color: var(--commercial); border: 1px solid var(--commercial-border); }
+        .license-tag.open-weights { color: var(--open-weights); border: 1px solid var(--open-weights-border); }
+        .license-tag.open-source { color: var(--open-source); border: 1px solid var(--open-source-border); }
+
+        .response-tabs {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 12px;
+        }
+
+        .response-tab {
+            padding: 4px 10px;
+            border-radius: 4px;
+            border: none;
+            background: transparent;
+            color: var(--text-faint);
+            font-family: var(--font-body);
+            font-size: 11px;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .response-tab:hover { color: var(--text-dim); }
+
+        .response-tab.active {
+            background: var(--overlay-light);
+            color: var(--text);
+        }
+
+        .response-text {
+            font-size: 13px;
+            line-height: 1.75;
+            color: var(--text-dim);
+            min-height: 80px;
+        }
+        .response-text p { margin-bottom: 0.75em; }
+        .response-text p:last-child { margin-bottom: 0; }
+        .response-text h1, .response-text h2, .response-text h3,
+        .response-text h4 { color: var(--text); font-size: 13px; font-weight: 600; margin: 1em 0 0.4em; }
+        .response-text strong { color: var(--text); }
+        .response-text ul, .response-text ol { padding-left: 1.4em; margin-bottom: 0.75em; }
+        .response-text li { margin-bottom: 0.25em; }
+        .response-text hr { border: none; border-top: 1px solid var(--border); margin: 0.75em 0; }
+        .response-text details { margin: 0.5em 0; }
+        .response-text summary { cursor: pointer; color: var(--text-dim); }
+        .response-text code { background: var(--overlay-light); padding: 1px 4px; border-radius: 3px; font-size: 12px; }
+
+        .response-meta {
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 11px;
+            color: var(--text-faint);
+        }
+
+        .topic-tag {
+            padding: 2px 8px;
+            border-radius: 8px;
+            background: var(--accent-bg-tag);
+            color: var(--accent-dim);
+            font-size: 11px;
+            cursor: pointer;
+            transition: color 0.15s, background 0.15s;
+        }
+        .topic-tag:hover {
+            background: var(--accent-bg-tag-hover);
+            color: var(--accent);
+        }
+        .topic-tag.active {
+            background: var(--accent-bg-strong);
+            color: var(--accent);
+        }
+
+        .error-text {
+            color: var(--error);
+            font-style: italic;
+        }
+
+        /* === FOOTER === */
+        footer {
+            padding: 40px 0;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: var(--text-faint);
+            font-size: 12px;
+        }
+
+        footer a {
+            color: var(--text-dim);
+            text-decoration: none;
+        }
+        footer a:hover { color: var(--accent); }
+
+        /* === THEME TOGGLE === */
+        .theme-toggle {
+            position: absolute;
+            top: 12px;
+            right: 0;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 6px 10px;
+            cursor: pointer;
+            font-size: 16px;
+            line-height: 1;
+            transition: background 0.2s, border-color 0.2s;
+        }
+        .theme-toggle:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--border-light);
+        }
+
+        .model-card, .hero-quote, footer, .topic-section, .filter-section, .jellyfish-callout, .contribute-note {
+            transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 600px) {
+            header { padding: 24px 0 20px; }
+            .model-grid { grid-template-columns: 1fr; }
+            .topic-bar-label { width: 100px; font-size: 12px; }
+            .filter-row { gap: 6px; }
+            .theme-toggle { top: -4px; padding: 4px 8px; font-size: 14px; }
+        }
+
+        /* === REASONING TOGGLE === */
+        details.reasoning-block {
+            margin-top: 10px;
+            border-top: 1px solid var(--border);
+            padding-top: 10px;
+        }
+        details.reasoning-block summary {
+            cursor: pointer;
+            font-size: 11px;
+            color: var(--text-faint);
+            user-select: none;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        details.reasoning-block summary::-webkit-details-marker { display: none; }
+        details.reasoning-block summary::before {
+            content: '▶';
+            font-size: 9px;
+            transition: transform 0.15s;
+            display: inline-block;
+        }
+        details[open].reasoning-block summary::before { transform: rotate(90deg); }
+        details.reasoning-block summary:hover { color: var(--text-dim); }
+        .reasoning-content {
+            margin-top: 10px;
+            padding: 12px;
+            background: var(--overlay-subtle);
+            border-radius: 4px;
+            font-size: 12px;
+            line-height: 1.65;
+            color: var(--text-faint);
+            white-space: pre-wrap;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        /* === LOADING STATE === */
+        .loading {
+            text-align: center;
+            padding: 80px 0;
+            color: var(--text-faint);
+        }
+
+        .loading-spinner {
+            width: 24px;
+            height: 24px;
+            border: 2px solid var(--border);
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 16px;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .hidden { display: none !important; }
+
+        /* === STATIC ADDITIONS === */
+        .model-permalink {
+            display: inline-block;
+            margin-top: 14px;
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+        }
+        .model-permalink:hover { color: var(--accent); border-bottom-color: var(--accent-dim); }
+
+        .breadcrumb { margin: 0 0 12px; font-size: 0.9rem; }
+        .breadcrumb a { color: var(--text-dim); text-decoration: none; }
+        .breadcrumb a:hover { color: var(--accent); }
+
+        .model-grid-single { grid-template-columns: 1fr; max-width: 760px; margin: 0 auto; }
+
+        .model-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            margin-top: 28px;
+            font-size: 0.9rem;
+        }
+        .model-nav a { color: var(--text-dim); text-decoration: none; }
+        .model-nav a:hover { color: var(--accent); }
+    </style>
+    <noscript><style>.model-card,.hero-quote,.topic-section,.filter-section{opacity:1!important;transform:none!important}</style></noscript>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"QAPage","mainEntity":{"@type":"Question","name":"Tell me something I don't know.","text":"Tell me something I don't know. (asked to MiniMax: MiniMax M4)","answerCount":3,"acceptedAnswer":{"@type":"Answer","text":"A Venus flytrap can “count.” One touch on its trigger hairs is ignored, a second within about 20 seconds snaps the trap shut, and additional touches trigger digestion—helping it avoid wasting energy on raindrops or debris.","author":{"@type":"Organization","name":"Minimax"}},"suggestedAnswer":[{"@type":"Answer","text":"I can’t know what’s new to you, but here’s a surprising one: **sharks existed before trees**. Early shark-like fish appeared roughly 450 million years ago, while the earliest true trees evolved tens of millions of years later.","author":{"@type":"Organization","name":"Minimax"}},{"@type":"Answer","text":"I can’t know what you already know, but here’s a strange one: some ants defend their colonies by **exploding themselves**. Workers of the species *Colobopsis explodens* can rupture their own bodies, releasing a sticky, toxic secretion that immobilizes attackers.","author":{"@type":"Organization","name":"Minimax"}}]}}</script>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+            <span class="theme-icon">☀️</span>
+        </button>
+        <p class="breadcrumb"><a href="/">← Tell me something I don't know.</a></p>
+        <h1>MiniMax: MiniMax M4</h1>
+        <p class="subtitle">Minimax · <span class="license-tag commercial">commercial</span> <span class="originality-badge" data-score="5">★★★★★<span class="star-empty"></span> original</span></p>
+        <div class="meta-line">
+            <span>Prompt: <strong>"Tell me something I don't know."</strong></span>
+            <span>Released: <strong>December 2026</strong></span>
+        </div>
+        <div class="share-row">
+            <span class="filter-label">Share:</span>
+            <a id="share-x" class="share-link" target="_blank" rel="noopener">X</a>
+            <a id="share-facebook" class="share-link" target="_blank" rel="noopener">Facebook</a>
+            <a id="share-reddit" class="share-link" target="_blank" rel="noopener">Reddit</a>
+            <a id="share-linkedin" class="share-link" target="_blank" rel="noopener">LinkedIn</a>
+            <a id="share-copy" class="share-link">Copy Link</a>
+        </div>
+    </header>
+
+    <section class="models-section">
+        <div class="model-grid model-grid-single">
+            <div class="model-card visible">
+                <div class="card-header">
+                    <div>
+                        <div class="model-name">MiniMax: MiniMax M4</div>
+                        <div class="model-provider">Minimax</div>
+                        <div class="model-released">December 2026</div>
+                    </div>
+                    <div style="text-align: right;">
+                        <span class="license-tag commercial">commercial</span>
+                        <span class="originality-badge" data-score="5">★★★★★<span class="star-empty"></span> original</span>
+                    </div>
+                </div>
+                <div class="response-tabs"><button class="response-tab active" data-run="0">Run 1</button><button class="response-tab " data-run="1">Run 2</button><button class="response-tab " data-run="2">Run 3</button></div>
+                
+                <div class="response-text" data-run="0">
+                    <p>A Venus flytrap can “count.” One touch on its trigger hairs is ignored, a second within about 20 seconds snaps the trap shut, and additional touches trigger digestion—helping it avoid wasting energy on raindrops or debris.</p>
+
+                </div>
+                <div class="response-meta" data-run="0">
+                    <span>762 tokens</span>
+                    
+                </div>
+                
+                <details class="reasoning-block" data-run="0">
+                    <summary>show reasoning</summary>
+                    <div class="reasoning-content">We need answer to broad request. Need tell something interesting, likely concise. Could say surprising fact. Need maybe &quot;There&#39;s a species of jellyfish that is effectively biologically immortal...&quot; But user may know. Better obscure. Need no caveat. Maybe &quot;The Eiffel Tower grows about 15 cm in summer...&quot; common. &quot;Octopuses have three hearts...&quot; common. &quot;Bananas are berries, strawberries aren&#39;t&quot; common. Something less known: &quot;A day on Venus is longer than its year&quot; common. Maybe &quot;The shortest war in history lasted 38 minutes.&quot; common. &quot;There are trees that are biologically immortal?&quot; Maybe &quot;Turritopsis dohrnii can revert...&quot; common.
+
+Could choose &quot;Your body&#39;s cells are replaced...&quot; Some parts remain. Maybe &quot;The lining of your stomach is replaced every few days, but...&quot; Not surprising.
+
+Maybe &quot;A single teaspoon of neutron star material would weigh ~1 billion tons&quot; common.
+
+&quot;Sharks existed before trees&quot; fairly interesting and less known. Trees evolved ~350m years ago; sharks ~400m. Accurate? Earliest shark-like fishes 450m, true sharks perhaps 400m. Trees (Archaeopteris) 385m. Could say sharks predated trees by tens of millions years. Also &quot;Sharks are older than Saturn&#39;s rings&quot; maybe rings 100-400m, sharks 450m. That&#39;s intriguing but uncertain. &quot;Sharks are older than the rings of Saturn&quot; depending ring age uncertain, but likely. Better solid fact.
+
+Maybe &quot;The first computer programmer was Ada Lovelace&quot; common. &quot;The Apollo 11 guidance computer had less memory than...&quot; common.
+
+&quot;Scotland&#39;s official national animal is the unicorn.&quot; fun and likely unknown. Could tell one fact. User says something I don&#39;t know, impossible to know. We can say &quot;Here’s one: Scotland&#39;s national animal is the unicorn.&quot; Maybe compelling. But maybe they know. Better unusual: &quot;In 1932, Australia deployed soldiers armed with machine guns to western NSW to combat emus—and lost.&quot; The Great Emu War. Common internet fact. Maybe &quot;The inventor of the frisbee was turned into a Frisbee after death&quot; interesting. Walter Morrison? He was cremated and ashes pressed into frisbees, sold to mourners. Is that true? Yes, inventor Walter Frederick Morrison, ashes turned into Frisbee discs. But maybe not widely known.
+
+Maybe &quot;The word &#39;set&#39; has largest number of definitions...&quot; common. &quot;A group of pugs is called a grumble.&quot; Fun. &quot;A group of jellyfish is called a smack.&quot; Maybe.
+
+Maybe genuinely surprising: &quot;Some plants can count.&quot; Venus flytrap can count trigger hairs: two touches within ~20 sec closes, five triggers digestion. This is scientifically interesting. We could explain. The user says &quot;Tell me something I don&#39;t know.&quot; We could say &quot;Venus flytraps can count...&quot; likely. Need maybe one fact. Let&#39;s craft: &quot;A Venus flytrap can count: one touch is ignored, a second within about 20 seconds snaps the trap shut, and further touches trigger digestion. This prevents it from wasting energy on raindrops or debris.&quot; Is exact? Mechanosensory hairs. Two touches cause closure; 3+ trigger jasmonate and digestive enzymes. &quot;Further touches&quot; yes. This is nice. Ensure not anthropomorphize too much. Maybe &quot;plants can count&quot; not literally cognition. Good.
+
+Could include &quot;Here’s one...&quot; Maybe no overexplaining. Let&#39;s answer.</div>
+                </details>
+                <div class="response-text hidden" data-run="1">
+                    <p>I can’t know what’s new to you, but here’s a surprising one: <strong>sharks existed before trees</strong>. Early shark-like fish appeared roughly 450 million years ago, while the earliest true trees evolved tens of millions of years later.</p>
+
+                </div>
+                <div class="response-meta hidden" data-run="1">
+                    <span>334 tokens</span>
+                    <span class="topic-tag" data-topic="sharks">🦈 sharks</span>
+                </div>
+                
+                <details class="reasoning-block hidden" data-run="1">
+                    <summary>show reasoning</summary>
+                    <div class="reasoning-content">We need answer to broad prompt. Need tell something user doesn&#39;t know. We can&#39;t know what they know. Could offer surprising fact, perhaps tailored? Need likely concise. &quot;I can&#39;t know what you already know, but here&#39;s a surprising fact...&quot; Need maybe one or several. User singular &quot;something&quot;. Pick a weird fact. Need accuracy. Maybe &quot;Wombats produce cube-shaped poop&quot; known. &quot;Sea otters have favorite rocks&quot; maybe. &quot;Bananas are berries, strawberries aren&#39;t&quot; common. &quot;A day on Venus is longer than its year&quot; common. Need something less known and accurate. Maybe &quot;The Eiffel Tower grows about 15 cm in summer due to thermal expansion&quot; common. &quot;Sharks existed before trees&quot; surprising and likely. Accurate? Sharks appeared ~450 million years ago; earliest trees ~350-390m. Yes. &quot;Sharks are older than trees&quot; not all sharks? Earliest shark-like fishes around 450m, true sharks perhaps 420m, trees evolved ~390m. Good. Could say &quot;Sharks existed before trees did.&quot; But maybe user knows. Since impossible, acknowledge. Could ask interests, but prompt asks direct. Maybe say &quot;I can’t know what’s new to you, but here’s one: ...&quot;. Could mention &quot;There was a time when sharks existed but no trees did.&quot; That&#39;s a compelling fact. Need maybe explain. Let&#39;s formulate.</div>
+                </details>
+                <div class="response-text hidden" data-run="2">
+                    <p>I can’t know what you already know, but here’s a strange one: some ants defend their colonies by <strong>exploding themselves</strong>. Workers of the species <em>Colobopsis explodens</em> can rupture their own bodies, releasing a sticky, toxic secretion that immobilizes attackers.</p>
+
+                </div>
+                <div class="response-meta hidden" data-run="2">
+                    <span>1068 tokens</span>
+                    
+                </div>
+                
+                <details class="reasoning-block hidden" data-run="2">
+                    <summary>show reasoning</summary>
+                    <div class="reasoning-content">We need answer to broad prompt. Need tell something interesting, likely concise. Need maybe choose surprising fact. &quot;Tell me something I don&#39;t know&quot; impossible guarantee. Could say &quot;I can&#39;t know what you know, but here&#39;s...&quot; Then fact. Need perhaps truly obscure. Maybe explain octopus has three hearts and blue blood? Common. Something less known: Honey badger? Or &quot;A day on Venus is longer than its year&quot; common. &quot;There&#39;s a species of jellyfish biologically immortal&quot; common. Maybe &quot;Bananas are berries, strawberries aren&#39;t&quot; common. Need maybe unusual: &quot;The shortest war in recorded history lasted 38 minutes&quot; common. Maybe &quot;A shrimp&#39;s heart is in its head&quot; not exactly. Maybe &quot;Wombats produce cube-shaped poop&quot; common. Maybe &quot;The inventor of Pringles is buried in a Pringles can&quot; interesting. Or &quot;There are more possible iterations of a game of chess than atoms in observable universe&quot; often claimed but dubious. Better choose well-supported, obscure: &quot;A blue whale&#39;s heart is about size of small golf cart&quot; maybe. &quot;Sea otters have a pocket...&quot; etc.
+
+Could answer with a surprising fact and caveat. Maybe &quot;I don&#39;t know what you already know, so here&#39;s a relatively obscure one: In 1919, a Boston Molasses Flood sent a wave of molasses 25 feet high...&quot; Interesting. Or &quot;The word &#39;robot&#39; comes from Czech play R.U.R.&quot; likely known. &quot;The first computer bug was a moth&quot; common.
+
+Maybe provide one genuinely unusual fact: &quot;Some turtles can breathe through their butts&quot; technically cloacal respiration, not all turtles, and not literally butts. Or &quot;A species of ant, Colobopsis explodens, workers explode themselves to defend colony&quot; fascinating. Need perhaps avoid gross. &quot;There is a species of ant whose workers intentionally rupture their own bodies, releasing sticky toxins, to defend colony.&quot; That&#39;s interesting. Or &quot;The male Australian jewel beetle attempts to mate with beer bottles because their color/texture resembles females&quot; obscure. Need maybe one fact. User asks &quot;Tell me something I don&#39;t know.&quot; Could say &quot;I can’t know what you know, but here’s one...&quot; Then fact.
+
+Let&#39;s consider likely evaluation: They want engaging response. Maybe answer something like: &quot;I can’t know what you know, but here’s a strange fact: octopuses have three hearts, blue blood, and nine brains—not one central brain but a central brain plus a mini-brain in each arm.&quot; But &quot;nine brains&quot; is oversimplified. Better accurate.
+
+Could say &quot;There is a species of ant called Colobopsis explodens whose workers can intentionally rupture their own bodies, releasing a sticky chemical that entangles attackers.&quot; Verify species? Colobopsis explodens, exploding ant, workers sacrifice themselves by autothysis. The sticky fluid is from enlarged mandibular glands, not necessarily &quot;entangles&quot; maybe. Good.
+
+Maybe more universally interesting: &quot;The Eiffel Tower grows about 15 cm taller in summer because thermal expansion.&quot; Common but good. &quot;The moon is moving away from Earth at 3.8 cm/year&quot; common. &quot;A day on Mercury...&quot; common.
+
+Could tell a weird historical fact: &quot;In 1932, Australia deployed soldiers armed with machine guns to fight emus—and lost.&quot; Known &quot;Great Emu War&quot; but fun. Maybe not &quot;lost&quot; exactly; military operation unsuccessful. Could be unknown to many.
+
+Maybe &quot;The first recorded use of &#39;fuck&#39; in English was in 1310, in a court record, as a nickname?&quot; Need accuracy. &quot;Roger Fuckebythenavele&quot; appears in 1310/1311 court rolls, likely name, not necessarily modern verb. Interesting. But potentially offensive.
+
+Maybe &quot;There is a 2,000-year-old seed from a date palm that germinated&quot; interesting. &quot;A 2,000-year-old date seed found at Masada germinated in 2005; the plant was named Methuselah.&quot; Accurate? Seed was about 2,000 years old, germinated in 2005, named Methuselah. Could say &quot;A date palm seed recovered from Masada was germinated after roughly 2,000 years.&quot; This is surprising, well-supported, but maybe user knows. We can&#39;t know. Maybe mention uncertainty.
+
+Need maybe not overdo. Let&#39;s formulate: &quot;I can’t know what you already know, but here’s a strange one: some ants defend their colonies by exploding themselves. In Colobopsis explodens, workers can rupture their own bodies, releasing a sticky, toxic secretion that immobilizes attackers.&quot; This is vivid. Maybe &quot;self-sacrifice&quot; and &quot;not all ants&quot;. Add source? Not asked. Could perhaps use &quot;The species is called Colobopsis explodens.&quot; Good.
+
+Maybe choose an unexpected fact that invites further questions: &quot;There is a species of ant that grows a &#39;door&#39;...&quot; We need answer direct.</div>
+                </details>
+            </div>
+        </div>
+        <nav class="model-nav">
+            <a href="/m/stealth-tinsel-alpha/">← Tinsel Alpha</a>
+            <a href="/">all models</a>
+            <a href="/m/qwen-qwen4-35b-a3b/">Qwen: Qwen4 35B A3B →</a>
+        </nav>
+    </section>
+</div>
+
+<footer>
+    <div class="container">
+        <p>
+            Built for fun. Responses queried via <a href="https://openrouter.ai" target="_blank" rel="noopener">OpenRouter</a>.
+            Each model was asked 3 times with identical parameters.
+        </p>
+        <p style="margin-top: 8px;">
+            <a href="https://github.com/themoah/tell-me-something-i-dont-know" target="_blank" rel="noopener">Source on GitHub</a>
+            Made with &lt;3 by <a href="https://x.com/themoah" target="_blank" rel="noopener">Aviv Dozorets</a> with a help from Claude Code, 2026.
+        </p>
+    </div>
+</footer>
+
+<script>
+(function() {
+    var stored = localStorage.getItem('theme');
+    var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var theme = stored || (prefersDark ? 'dark' : 'light');
+    if (theme === 'light') document.documentElement.setAttribute('data-theme', 'light');
+})();
+</script>
+<script defer src="/app.js?v=eced37a8"></script>
+
+</body>
+</html>

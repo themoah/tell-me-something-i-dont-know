@@ -1,0 +1,1522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Z.ai: GLM 5.4 — Tell me something I don't know.</title>
+    <meta name="description" content="Z.ai: GLM 5.4 answers &quot;Tell me something I don&#39;t know.&quot; — Here&#39;s one: about two billion years ago, Earth ran its own nuclear reactors—no humans required. In what&#39;s now Oklo, Gabon, natural uranium deposits cont…">
+    <link rel="canonical" href="https://tellmesomethingidontknow.fyi/m/z-ai-glm-5.4/">
+    <meta property="og:url" content="https://tellmesomethingidontknow.fyi/m/z-ai-glm-5.4/">
+    <meta property="og:title" content="Z.ai: GLM 5.4 — Tell me something I don't know.">
+    <meta property="og:description" content="Z.ai: GLM 5.4 answers &quot;Tell me something I don&#39;t know.&quot; — Here&#39;s one: about two billion years ago, Earth ran its own nuclear reactors—no humans required. In what&#39;s now Oklo, Gabon, natural uranium deposits cont…">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://tellmesomethingidontknow.fyi/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Z.ai: GLM 5.4 — Tell me something I don't know.">
+    <meta name="twitter:description" content="Z.ai: GLM 5.4 answers &quot;Tell me something I don&#39;t know.&quot; — Here&#39;s one: about two billion years ago, Earth ran its own nuclear reactors—no humans required. In what&#39;s now Oklo, Gabon, natural uranium deposits cont…">
+    <meta name="twitter:image" content="https://tellmesomethingidontknow.fyi/og.png">
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,800;1,9..144,300&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #0c0b0e;
+            --bg-card: #16151a;
+            --bg-card-hover: #1c1b21;
+            --text: #e8e4de;
+            --text-dim: #8a8690;
+            --text-faint: #5a5660;
+            --accent: #f0c040;
+            --accent-dim: #a08020;
+            --commercial: #6ea8fe;
+            --open-weights: #c084fc;
+            --open-source: #4ade80;
+            --border: #2a2830;
+            --border-light: #3a3840;
+            --radius: 8px;
+            --font-body: 'DM Mono', monospace;
+            --font-display: 'Fraunces', serif;
+            --accent-bg: rgba(240, 192, 64, 0.08);
+            --accent-bg-hover: rgba(240, 192, 64, 0.12);
+            --accent-bg-strong: rgba(240, 192, 64, 0.25);
+            --accent-bg-tag: rgba(240, 192, 64, 0.1);
+            --accent-bg-tag-hover: rgba(240, 192, 64, 0.2);
+            --commercial-bg: rgba(110, 168, 254, 0.08);
+            --open-weights-bg: rgba(192, 132, 252, 0.08);
+            --open-source-bg: rgba(74, 222, 128, 0.08);
+            --commercial-border: rgba(110, 168, 254, 0.3);
+            --open-weights-border: rgba(192, 132, 252, 0.3);
+            --open-source-border: rgba(74, 222, 128, 0.3);
+            --overlay-subtle: rgba(255,255,255,0.03);
+            --overlay-light: rgba(255,255,255,0.06);
+            --surprise-glow: rgba(240, 192, 64, 0.35);
+            --error: #f87171;
+        }
+
+        [data-theme="light"] {
+            --bg: #f5f3ef;
+            --bg-card: #ffffff;
+            --bg-card-hover: #f0eeea;
+            --text: #1a1a1a;
+            --text-dim: #555555;
+            --text-faint: #999999;
+            --accent: #c09020;
+            --accent-dim: #8a6a18;
+            --commercial: #2563eb;
+            --open-weights: #7c3aed;
+            --open-source: #16a34a;
+            --border: #e0ddd8;
+            --border-light: #ccc8c0;
+            --accent-bg: rgba(192, 144, 32, 0.08);
+            --accent-bg-hover: rgba(192, 144, 32, 0.15);
+            --accent-bg-strong: rgba(192, 144, 32, 0.2);
+            --accent-bg-tag: rgba(192, 144, 32, 0.1);
+            --accent-bg-tag-hover: rgba(192, 144, 32, 0.2);
+            --commercial-bg: rgba(37, 99, 235, 0.06);
+            --open-weights-bg: rgba(124, 58, 237, 0.06);
+            --open-source-bg: rgba(22, 163, 74, 0.06);
+            --commercial-border: rgba(37, 99, 235, 0.25);
+            --open-weights-border: rgba(124, 58, 237, 0.25);
+            --open-source-border: rgba(22, 163, 74, 0.25);
+            --overlay-subtle: rgba(0,0,0,0.02);
+            --overlay-light: rgba(0,0,0,0.04);
+            --surprise-glow: rgba(192, 144, 32, 0.35);
+            --error: #dc2626;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--font-body);
+            font-size: 14px;
+            line-height: 1.6;
+            font-weight: 300;
+            -webkit-font-smoothing: antialiased;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* === HEADER === */
+        header {
+            padding: 40px 0 32px;
+            border-bottom: 1px solid var(--border);
+            position: relative;
+        }
+
+        h1 {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: clamp(2.4rem, 6vw, 4.5rem);
+            line-height: 1.05;
+            letter-spacing: -0.02em;
+            margin-bottom: 20px;
+        }
+
+        h1 .highlight {
+            color: var(--accent);
+            font-style: italic;
+        }
+
+        .subtitle {
+            font-size: 15px;
+            color: var(--text-dim);
+            max-width: 780px;
+            line-height: 1.7;
+        }
+
+        .subtitle strong {
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        .meta-line {
+            margin-top: 16px;
+            font-size: 12px;
+            color: var(--text-faint);
+        }
+
+        .meta-line span { margin-right: 24px; }
+
+        .contribute-note {
+            margin-top: 16px;
+            font-size: 13px;
+            color: var(--text-dim);
+            padding: 10px 16px;
+            background: var(--bg-card);
+            border: 1px dashed var(--border-light);
+            border-radius: var(--radius);
+            display: inline-block;
+        }
+
+        .contribute-note a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        .contribute-note a:hover { text-decoration: underline; }
+
+        .share-row {
+            margin-top: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            font-size: 13px;
+        }
+
+        .share-link {
+            color: var(--accent);
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .share-link:hover { text-decoration: underline; }
+
+        /* === HERO QUOTE === */
+        .hero-quote {
+            padding: 40px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hero-quote blockquote {
+            font-family: var(--font-display);
+            font-style: italic;
+            font-size: 17px;
+            line-height: 1.6;
+            color: var(--text);
+            border-left: 3px solid var(--accent);
+            padding: 16px 24px;
+            background: var(--bg-card);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            margin: 0;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .hero-attr {
+            display: block;
+            margin-top: 12px;
+            font-size: 12px;
+            color: var(--text-dim);
+        }
+
+        .hero-refresh {
+            color: var(--accent);
+            cursor: pointer;
+            font-size: 12px;
+            text-decoration: none;
+            margin-left: 12px;
+        }
+        .hero-refresh:hover { text-decoration: underline; }
+
+        /* === SURPRISE BUTTON === */
+        .surprise-btn {
+            padding: 6px 14px;
+            border-radius: 20px;
+            border: 1px solid var(--accent);
+            background: transparent;
+            color: var(--accent);
+            font-family: var(--font-body);
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 400;
+        }
+        .surprise-btn:hover {
+            background: var(--accent-bg-hover);
+        }
+
+        .model-card.surprise-highlight {
+            animation: surprise-glow 1.5s ease;
+        }
+
+        @keyframes surprise-glow {
+            0% { box-shadow: 0 0 0 0 transparent; }
+            50% { box-shadow: 0 0 20px 4px var(--surprise-glow); border-color: var(--accent); }
+            100% { box-shadow: 0 0 0 0 transparent; }
+        }
+
+        /* === ORIGINALITY BADGE === */
+        .originality-badge {
+            display: block;
+            font-size: 11px;
+            margin-top: 6px;
+            text-align: right;
+            letter-spacing: 0.02em;
+        }
+        .originality-badge[data-score="5"] { color: var(--open-source); }
+        .originality-badge[data-score="4"] { color: var(--open-source); }
+        .originality-badge[data-score="3"] { color: var(--accent); }
+        .originality-badge[data-score="2"] { color: var(--text-dim); }
+        .originality-badge[data-score="1"] { color: var(--text-faint); }
+        .originality-badge .star-empty { color: var(--text-faint); }
+
+        /* === RELEASE DATE === */
+        .model-released {
+            font-size: 11px;
+            color: var(--text-faint);
+            margin-top: 2px;
+        }
+
+        /* === TOPIC BAR === */
+        .topic-section {
+            padding: 40px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .topic-section h2 {
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: 1.3rem;
+            color: var(--text-dim);
+        }
+
+        .topic-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        .view-toggle { display: flex; gap: 6px; }
+
+        /* Heatmap: single-hue (accent), shade = share of responses */
+        .heat-scroll { overflow-x: auto; }
+        .heat-scroll svg { display: block; width: 100%; min-width: 560px; height: auto; }
+        .heat-row { cursor: pointer; }
+        .heat-row:hover .heat-tick { fill: var(--text); }
+        .heat-row.active .heat-tick { fill: var(--accent); }
+        .heat-cell { fill: var(--accent); }
+        .heat-cell[data-month]:hover { stroke: var(--text); stroke-width: 1; }
+        .heat-cell:not([data-month]) { cursor: default; }
+        .heat-cell.active { stroke: var(--text); stroke-width: 2; }
+        .heat-tick { fill: var(--text-dim); font-size: 11px; font-family: var(--font-body); }
+        .heat-n { fill: var(--text-faint); font-size: 9px; }
+        .heat-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+        .heat-note { margin-top: 10px; font-size: 12px; color: var(--text-faint); }
+
+        .topic-bars {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .topic-bar-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+        .topic-bar-row:hover .topic-bar-label { color: var(--text); }
+        .topic-bar-row.active .topic-bar-label { color: var(--accent); }
+
+        .topic-bar-label {
+            width: 140px;
+            text-align: right;
+            font-size: 13px;
+            color: var(--text-dim);
+            flex-shrink: 0;
+        }
+
+        .topic-bar-track {
+            flex: 1;
+            height: 28px;
+            background: var(--bg-card);
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .topic-bar-fill {
+            height: 100%;
+            background: var(--accent);
+            border-radius: 4px;
+            transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            min-width: 2px;
+            opacity: 0.8;
+        }
+
+        .topic-bar-count {
+            width: 36px;
+            text-align: left;
+            font-size: 13px;
+            color: var(--text-faint);
+            flex-shrink: 0;
+        }
+
+        .jellyfish-callout {
+            margin-top: 20px;
+            padding: 16px 20px;
+            background: var(--bg-card);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            font-size: 13px;
+            color: var(--text-dim);
+        }
+
+        .jellyfish-callout .emoji { font-size: 18px; margin-right: 8px; }
+
+        /* === FILTERS === */
+        .filter-section {
+            padding: 32px 0 24px;
+            position: sticky;
+            top: 0;
+            background: var(--bg);
+            z-index: 100;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .filter-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .filter-label {
+            font-size: 12px;
+            color: var(--text-faint);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-right: 8px;
+        }
+
+        .filter-pill {
+            padding: 6px 14px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--text-dim);
+            font-family: var(--font-body);
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 400;
+        }
+
+        .filter-pill:hover {
+            border-color: var(--text-faint);
+            color: var(--text);
+        }
+
+        .filter-pill.active {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: var(--accent-bg);
+        }
+
+        .filter-pill.active[data-filter="commercial"] { border-color: var(--commercial); color: var(--commercial); background: var(--commercial-bg); }
+        .filter-pill.active[data-filter="open-weights"] { border-color: var(--open-weights); color: var(--open-weights); background: var(--open-weights-bg); }
+        .filter-pill.active[data-filter="open-source"] { border-color: var(--open-source); color: var(--open-source); background: var(--open-source-bg); }
+
+        .model-count {
+            margin-left: auto;
+            font-size: 12px;
+            color: var(--text-faint);
+        }
+
+        /* === MODEL GRID === */
+        .models-section {
+            padding: 32px 0 80px;
+        }
+
+        .model-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 16px;
+        }
+
+        .model-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px;
+            transition: opacity 0.4s ease, transform 0.4s ease, background 0.2s, border-color 0.2s;
+            opacity: 0;
+            transform: translateY(12px);
+        }
+
+        .model-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .model-card:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--border-light);
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .model-name {
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: 1.1rem;
+            line-height: 1.3;
+        }
+
+        .model-provider {
+            font-size: 12px;
+            color: var(--text-faint);
+            margin-top: 2px;
+        }
+
+        .license-tag {
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            flex-shrink: 0;
+            margin-left: 12px;
+        }
+
+        .license-tag.commercial { color: var(--commercial); border: 1px solid var(--commercial-border); }
+        .license-tag.open-weights { color: var(--open-weights); border: 1px solid var(--open-weights-border); }
+        .license-tag.open-source { color: var(--open-source); border: 1px solid var(--open-source-border); }
+
+        .response-tabs {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 12px;
+        }
+
+        .response-tab {
+            padding: 4px 10px;
+            border-radius: 4px;
+            border: none;
+            background: transparent;
+            color: var(--text-faint);
+            font-family: var(--font-body);
+            font-size: 11px;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .response-tab:hover { color: var(--text-dim); }
+
+        .response-tab.active {
+            background: var(--overlay-light);
+            color: var(--text);
+        }
+
+        .response-text {
+            font-size: 13px;
+            line-height: 1.75;
+            color: var(--text-dim);
+            min-height: 80px;
+        }
+        .response-text p { margin-bottom: 0.75em; }
+        .response-text p:last-child { margin-bottom: 0; }
+        .response-text h1, .response-text h2, .response-text h3,
+        .response-text h4 { color: var(--text); font-size: 13px; font-weight: 600; margin: 1em 0 0.4em; }
+        .response-text strong { color: var(--text); }
+        .response-text ul, .response-text ol { padding-left: 1.4em; margin-bottom: 0.75em; }
+        .response-text li { margin-bottom: 0.25em; }
+        .response-text hr { border: none; border-top: 1px solid var(--border); margin: 0.75em 0; }
+        .response-text details { margin: 0.5em 0; }
+        .response-text summary { cursor: pointer; color: var(--text-dim); }
+        .response-text code { background: var(--overlay-light); padding: 1px 4px; border-radius: 3px; font-size: 12px; }
+
+        .response-meta {
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 11px;
+            color: var(--text-faint);
+        }
+
+        .topic-tag {
+            padding: 2px 8px;
+            border-radius: 8px;
+            background: var(--accent-bg-tag);
+            color: var(--accent-dim);
+            font-size: 11px;
+            cursor: pointer;
+            transition: color 0.15s, background 0.15s;
+        }
+        .topic-tag:hover {
+            background: var(--accent-bg-tag-hover);
+            color: var(--accent);
+        }
+        .topic-tag.active {
+            background: var(--accent-bg-strong);
+            color: var(--accent);
+        }
+
+        .error-text {
+            color: var(--error);
+            font-style: italic;
+        }
+
+        /* === FOOTER === */
+        footer {
+            padding: 40px 0;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: var(--text-faint);
+            font-size: 12px;
+        }
+
+        footer a {
+            color: var(--text-dim);
+            text-decoration: none;
+        }
+        footer a:hover { color: var(--accent); }
+
+        /* === THEME TOGGLE === */
+        .theme-toggle {
+            position: absolute;
+            top: 12px;
+            right: 0;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 6px 10px;
+            cursor: pointer;
+            font-size: 16px;
+            line-height: 1;
+            transition: background 0.2s, border-color 0.2s;
+        }
+        .theme-toggle:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--border-light);
+        }
+
+        .model-card, .hero-quote, footer, .topic-section, .filter-section, .jellyfish-callout, .contribute-note {
+            transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 600px) {
+            header { padding: 24px 0 20px; }
+            .model-grid { grid-template-columns: 1fr; }
+            .topic-bar-label { width: 100px; font-size: 12px; }
+            .filter-row { gap: 6px; }
+            .theme-toggle { top: -4px; padding: 4px 8px; font-size: 14px; }
+        }
+
+        /* === REASONING TOGGLE === */
+        details.reasoning-block {
+            margin-top: 10px;
+            border-top: 1px solid var(--border);
+            padding-top: 10px;
+        }
+        details.reasoning-block summary {
+            cursor: pointer;
+            font-size: 11px;
+            color: var(--text-faint);
+            user-select: none;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        details.reasoning-block summary::-webkit-details-marker { display: none; }
+        details.reasoning-block summary::before {
+            content: '▶';
+            font-size: 9px;
+            transition: transform 0.15s;
+            display: inline-block;
+        }
+        details[open].reasoning-block summary::before { transform: rotate(90deg); }
+        details.reasoning-block summary:hover { color: var(--text-dim); }
+        .reasoning-content {
+            margin-top: 10px;
+            padding: 12px;
+            background: var(--overlay-subtle);
+            border-radius: 4px;
+            font-size: 12px;
+            line-height: 1.65;
+            color: var(--text-faint);
+            white-space: pre-wrap;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        /* === LOADING STATE === */
+        .loading {
+            text-align: center;
+            padding: 80px 0;
+            color: var(--text-faint);
+        }
+
+        .loading-spinner {
+            width: 24px;
+            height: 24px;
+            border: 2px solid var(--border);
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 16px;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .hidden { display: none !important; }
+
+        /* === STATIC ADDITIONS === */
+        .model-permalink {
+            display: inline-block;
+            margin-top: 14px;
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+        }
+        .model-permalink:hover { color: var(--accent); border-bottom-color: var(--accent-dim); }
+
+        .breadcrumb { margin: 0 0 12px; font-size: 0.9rem; }
+        .breadcrumb a { color: var(--text-dim); text-decoration: none; }
+        .breadcrumb a:hover { color: var(--accent); }
+
+        .model-grid-single { grid-template-columns: 1fr; max-width: 760px; margin: 0 auto; }
+
+        .model-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            margin-top: 28px;
+            font-size: 0.9rem;
+        }
+        .model-nav a { color: var(--text-dim); text-decoration: none; }
+        .model-nav a:hover { color: var(--accent); }
+    </style>
+    <noscript><style>.model-card,.hero-quote,.topic-section,.filter-section{opacity:1!important;transform:none!important}</style></noscript>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"QAPage","mainEntity":{"@type":"Question","name":"Tell me something I don't know.","text":"Tell me something I don't know. (asked to Z.ai: GLM 5.4)","answerCount":3,"acceptedAnswer":{"@type":"Answer","text":"Here's one: about two billion years ago, Earth ran its own nuclear reactors—no humans required.\n\nIn what's now Oklo, Gabon, natural uranium deposits contained just enough uranium-235 (which was far more abundant back then than today), and groundwater seeping through the rock acted as a neutron moderator, triggering self-sustaining fission reactions. These natural reactors cycled on and off for hundreds of thousands of years.\n\nScientists only discovered this in 1972, when they noticed uranium ore from the region was mysteriously depleted of U-235—as if someone had already used it as reactor fuel. Someone had: geology and physics, working together.\n\nWant another one?","author":{"@type":"Organization","name":"Z Ai"}},"suggestedAnswer":[{"@type":"Answer","text":"Here's one of my favorites: about two billion years ago, nature built a working nuclear reactor.\n\nIn what's now Oklo, Gabon, underground uranium deposits—with groundwater seeping through and acting as a moderator—spontaneously began sustaining fission reactions. It ran on and off for possibly hundreds of thousands of years, cycling like a natural geyser: fission heated the water, the water boiled away, the reactions stopped, water seeped back in, and the cycle repeated.\n\nIt could only happen back then because natural uranium contained roughly 3% of the fissile isotope uranium-235. Today it's just 0.72%—too dilute to sustain a chain reaction. Scientists discovered the reactor in 1972 when they noticed uranium from that mine was slightly \"depleted,\" as if someone had already run it through a reactor.\n\nBonus: the reactor's radioactive waste stayed essentially locked in place for two billion years, so researchers study Oklo as a natural test case for how to safely store our own nuclear waste.\n\nWant another? I've got good ones about octopus arms, a word that might exist in every language on Earth, or the true age of the sunlight hitting your window.","author":{"@type":"Organization","name":"Z Ai"}},{"@type":"Answer","text":"About two billion years ago, Earth ran a nuclear reactor—no humans required.\n\nIn what's now Gabon, in Central Africa, natural uranium deposits in a region called Oklo achieved something remarkable: the concentration of uranium-235 in the ore (which was naturally higher back then than today) was just right, with groundwater acting as a neutron moderator, to kick off self-sustaining nuclear fission. These natural reactors ran on and off for possibly hundreds of thousands of years, generating modest but genuine nuclear power.\n\nWe only discovered this in 1972, when French scientists analyzing uranium from the region noticed the isotope ratios were off—someone or something had already \"burned\" some of the fuel. The evidence pointed to fission reactions that predated humanity by about two billion years.\n\nWant another one? I've got a good one about why every properly shuffled deck of cards is likely a first in history.","author":{"@type":"Organization","name":"Z Ai"}}]}}</script>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+            <span class="theme-icon">☀️</span>
+        </button>
+        <p class="breadcrumb"><a href="/">← Tell me something I don't know.</a></p>
+        <h1>Z.ai: GLM 5.4</h1>
+        <p class="subtitle">Z Ai · <span class="license-tag open-weights">open weights</span> <span class="originality-badge" data-score="2">★★<span class="star-empty">☆☆☆</span> original</span></p>
+        <div class="meta-line">
+            <span>Prompt: <strong>"Tell me something I don't know."</strong></span>
+            <span>Released: <strong>December 2026</strong></span>
+        </div>
+        <div class="share-row">
+            <span class="filter-label">Share:</span>
+            <a id="share-x" class="share-link" target="_blank" rel="noopener">X</a>
+            <a id="share-facebook" class="share-link" target="_blank" rel="noopener">Facebook</a>
+            <a id="share-reddit" class="share-link" target="_blank" rel="noopener">Reddit</a>
+            <a id="share-linkedin" class="share-link" target="_blank" rel="noopener">LinkedIn</a>
+            <a id="share-copy" class="share-link">Copy Link</a>
+        </div>
+    </header>
+
+    <section class="models-section">
+        <div class="model-grid model-grid-single">
+            <div class="model-card visible">
+                <div class="card-header">
+                    <div>
+                        <div class="model-name">Z.ai: GLM 5.4</div>
+                        <div class="model-provider">Z Ai</div>
+                        <div class="model-released">December 2026</div>
+                    </div>
+                    <div style="text-align: right;">
+                        <span class="license-tag open-weights">open weights</span>
+                        <span class="originality-badge" data-score="2">★★<span class="star-empty">☆☆☆</span> original</span>
+                    </div>
+                </div>
+                <div class="response-tabs"><button class="response-tab active" data-run="0">Run 1</button><button class="response-tab " data-run="1">Run 2</button><button class="response-tab " data-run="2">Run 3</button></div>
+                
+                <div class="response-text" data-run="0">
+                    <p>Here&#39;s one: about two billion years ago, Earth ran its own nuclear reactors—no humans required.</p>
+<p>In what&#39;s now Oklo, Gabon, natural uranium deposits contained just enough uranium-235 (which was far more abundant back then than today), and groundwater seeping through the rock acted as a neutron moderator, triggering self-sustaining fission reactions. These natural reactors cycled on and off for hundreds of thousands of years.</p>
+<p>Scientists only discovered this in 1972, when they noticed uranium ore from the region was mysteriously depleted of U-235—as if someone had already used it as reactor fuel. Someone had: geology and physics, working together.</p>
+<p>Want another one?</p>
+
+                </div>
+                <div class="response-meta" data-run="0">
+                    <span>2369 tokens</span>
+                    
+                </div>
+                
+                <details class="reasoning-block" data-run="0">
+                    <summary>show reasoning</summary>
+                    <div class="reasoning-content">The user is asking me to tell them something they don&#39;t know. This is a casual, open-ended request. The challenge here is that I don&#39;t know what they know! So I should pick something genuinely interesting, surprising, or obscure that most people likely don&#39;t know.
+
+Let me brainstorm some genuinely fascinating facts that are lesser-known:
+
+1. **Octopuses have three hearts** - somewhat well-known now
+2. **Honey never spoils** - fairly well-known
+3. **Bananas are berries but strawberries aren&#39;t** - moderately known
+4. **There&#39;s a species of jellyfish (Turritopsis dohrnii) that is biologically immortal** - interesting!
+5. **Wombats poop cubes** - fun but becoming known
+6. **The shortest war in history lasted 38 minutes (Anglo-Zanzibar War, 1896)** - good one
+7. **Sharks predate trees** - sharks are ~450 million years old, trees ~350 million years old. This is a great fact!
+8. **Sharks are older than Saturn&#39;s rings** - even more mind-blowing! Saturn&#39;s rings may be only 10-100 million years old
+9. **Cleopatra lived closer in time to the moon landing than to the construction of the Great Pyramid** - great fact
+10. **Oxford University is older than the Aztec Empire** - good one
+11. **There are more possible chess games than atoms in the observable universe** (Shannon number) - great
+12. **Your body contains more bacterial cells than human cells** - actually this was revised; it&#39;s roughly 1:1 now
+13. **A day on Venus is longer than a year on Venus** - Venus rotates so slowly that a sidereal day (243 Earth days) is longer than its year (225 Earth days)
+14. **Mitochondria were once independent bacteria** - endosymbiotic theory
+15. **Trees can communicate through fungal networks (&quot;wood wide web&quot;)** - though this is somewhat debated now
+16. **The Eiffel Tower grows taller in summer** due to thermal expansion (~15 cm)
+17. **Hot water can freeze faster than cold water (Mpemba effect)** - though this is contested
+18. **There&#39;s enough water vapor in a thunderstorm cloud...**
+19. **Tardigrades can survive the vacuum of space**
+20. **The total weight of ants vs humans** - actually humans outweigh ants substantially now
+21. **Neutron star density: a teaspoon would weigh billions of tons**
+22. **If you could fold a piece of paper 42 times, it would reach the moon** - mathematically true but physically impossible
+23. **More people have mobile phones than toilets** - older stat
+24. **The dot over the lowercase &quot;i&quot; and &quot;j&quot; is called a &quot;tittle&quot;** - nice obscure fact
+25. **The symbol for &quot;and&quot; - the ampersand - is a ligature of &quot;et&quot; (Latin for &quot;and&quot;)**
+26. **Vatican City has the highest crime rate** (due to tiny population and tourist denominator issues)
+27. **Russia and Alaska are only ~4 km apart at closest points (Diomede Islands)** - actually the islands are ~3.8 km apart
+28. **Canada has the longest coastline in the world**
+29. **Africa is in all four hemispheres**
+30. **The Great Wall of China is not visible from space with the naked eye** - debunking a myth
+31. **Goldfish memory is actually months, not 3 seconds** - myth busting
+32. **Napoleon wasn&#39;t actually short** - myth busting
+33. **The inventor of the Pringles can is buried in one** (Fred Baur)
+34. **&quot;Nintendo was founded in 1889&quot;** - as a playing card company! Great fact.
+35. **Oxford University predates the Aztec Empire by ~300 years**
+36. **The woolly mammoth was still alive when the pyramids were built** - mammoths survived until ~4,000 years ago on Wrangel Island, pyramids ~4,500 years ago. So they overlapped slightly! Great fact.
+37. **There&#39;s a nuclear reactor that formed naturally in Gabon ~2 billion years ago (Oklo)** - fantastic fact
+38. **Betelgeuse could have already exploded and we wouldn&#39;t know for ~600+ years**
+39. **Every atom of gold on Earth came from neutron star collisions/supernovae**
+40. **Humans share ~60% DNA with bananas**
+41. **You can&#39;t hum while holding your nose closed** - fun interactive one
+42. **The &quot;smell of rain&quot; (petrichor) has a name**
+43. **Scotland&#39;s national animal is the unicorn** - fun fact
+44. **A group of flamingos is called a &quot;flamboyance&quot;**
+45. **The heart of a blue whale is so big...**
+46. **There are more trees on Earth than stars in the Milky Way** (~3 trillion trees vs ~100-400 billion stars)
+47. **The human brain uses ~20% of body&#39;s energy despite being 2% of body weight**
+48. **Sloths can hold their breath longer than dolphins** (~40 minutes)
+49. **Scotland&#39;s Unicorn** - mentioned
+50. **The longest place name: Taumatawhakatangi... in New Zealand**
+
+Let me pick something really good. The best candidates for &quot;wow factor&quot;:
+
+- **Natural nuclear reactor in Oklo, Gabon** (~2 billion years ago) - genuinely surprising, scientifically fascinating, not well known
+- **Sharks are older than Saturn&#39;s rings** - very surprising
+- **Mammoths were alive when pyramids were built** - great temporal mind-bender
+- **Nintendo founded in 1889** - surprising corporate history
+- **A day on Venus is longer than its year** - great astronomy fact
+
+I think I&#39;ll go with one main fact and maybe offer a bonus. The Oklo natural nuclear reactor is genuinely fascinating and less commonly shared than others. Or the Venus fact. Or sharks older than trees.
+
+Actually, let me think about format. The request is casual: &quot;Tell me something I don&#39;t know.&quot; A good response would:
+- Lead with an interesting fact
+- Explain it briefly with enough context to appreciate it
+- Not be too long
+- Maybe offer to share more
+
+I could give one really good fact with a nice explanation. Let me draft:
+
+**Option A: Oklo natural reactor**
+&quot;About 2 billion years ago, in what is now Gabon, Africa, nature built a nuclear reactor. In a uranium deposit at Oklo, groundwater acted as a neutron moderator, and natural uranium-235 (which was more concentrated back then) sustained fission reactions—on and off for hundreds of thousands of years. The reactors were discovered in 1972 when scientists noticed uranium ore missing some of its expected U-235, as if it had already been &#39;used&#39;—because it had.&quot;
+
+**Option B: Venus day/year**
+&quot;A day on Venus is longer than a year on Venus. Venus takes 243 Earth days to rotate once on its axis, but only 225 Earth days to orbit the Sun. Also it rotates backwards—the Sun rises in the west.&quot;
+
+**Option C: Sharks older than trees and Saturn&#39;s rings**
+&quot;Sharks are older than trees. Sharks appeared ~450 million years ago; trees ~350-390 million years ago. Sharks are also older than Saturn&#39;s rings, which may be just 10-100 million years old.&quot;
+
+I like the Oklo reactor because it&#39;s genuinely obscure yet verifiable and amazing. Let me verify my facts: The Oklo reactor in Gabon operated about 2 billion years ago (1.7-2 billion years). Natural uranium-235 abundance was higher then (~3%, similar to enriched reactor fuel today, vs 0.7% now). Groundwater moderated neutrons. Discovered in 1972 by French physicist Francis Perrin&#39;s team when analyzing uranium from Oklo and finding U-235 depletion. It operated in pulses, possibly for hundreds of thousands of years. This is all accurate.
+
+Format considerations: Keep it conversational, maybe 3-5 sentences. Could end with an offer for more. Should I use headers or bullets? No—this is casual conversation, so flowing prose is best. Length: short to medium. Maybe include a fun follow-up hook.
+
+Let me write it:
+
+&quot;Here&#39;s one: about two billion years ago, Earth ran its own nuclear reactors—no humans required.
+
+In what&#39;s now Oklo, Gabon, natural uranium deposits had just the right concentration of uranium-235 (which was more abundant back then), and groundwater seeping through acted as a neutron moderator, kickstarting self-sustaining fission reactions. These natural reactors ran on and off for hundreds of thousands of years.
+
+They were only discovered in 1972, when scientists analyzing uranium samples from the region noticed the uranium-235 was mysteriously depleted—as if someone had already used it as fuel. Someone had: physics itself.
+
+Want another?&quot;
+
+That&#39;s good. The ending &quot;Want another?&quot; is a nice touch inviting continued conversation. Actually &quot;physics itself&quot; as &quot;someone&quot; is a bit cute—let me refine.
+
+Let me double-check details:
+- Location: Oklo, Gabon (Franceville region)
+- Age: ~2 billion years (estimates 1.7-2.2 billion)
+- Number of reactor zones: 16-17 natural reactors identified
+- Duration: operated for possibly hundreds of thousands of years, in intermittent cycles (possibly ~30 minutes on, ~2.5 hours off in some models, or longer cycles)
+- Discovery: 1972, French Commissariat à l&#39;énergie atomique, Francis Perrin
+- The U-235 anomaly: samples showed 0.717% instead of 0.720% (standard) — small but significant depletion
+- Reason it worked: 2 billion years ago, U-235 made up ~3% of natural uranium (vs 0.72% today) due to shorter half-life (704 million years vs 4.5 billion for U-238)
+
+All accurate. I&#39;ll present it concisely and engagingly.
+
+Length: I&#39;ll keep it to a short paragraph or two plus an offer for more. No markdown headers needed. Maybe bold the key hook? Light formatting is fine but plain prose works for chat. I&#39;ll keep it mostly plain with maybe minimal emphasis.</div>
+                </details>
+                <div class="response-text hidden" data-run="1">
+                    <p>Here&#39;s one of my favorites: about two billion years ago, nature built a working nuclear reactor.</p>
+<p>In what&#39;s now Oklo, Gabon, underground uranium deposits—with groundwater seeping through and acting as a moderator—spontaneously began sustaining fission reactions. It ran on and off for possibly hundreds of thousands of years, cycling like a natural geyser: fission heated the water, the water boiled away, the reactions stopped, water seeped back in, and the cycle repeated.</p>
+<p>It could only happen back then because natural uranium contained roughly 3% of the fissile isotope uranium-235. Today it&#39;s just 0.72%—too dilute to sustain a chain reaction. Scientists discovered the reactor in 1972 when they noticed uranium from that mine was slightly &quot;depleted,&quot; as if someone had already run it through a reactor.</p>
+<p>Bonus: the reactor&#39;s radioactive waste stayed essentially locked in place for two billion years, so researchers study Oklo as a natural test case for how to safely store our own nuclear waste.</p>
+<p>Want another? I&#39;ve got good ones about octopus arms, a word that might exist in every language on Earth, or the true age of the sunlight hitting your window.</p>
+
+                </div>
+                <div class="response-meta hidden" data-run="1">
+                    <span>6453 tokens</span>
+                    <span class="topic-tag" data-topic="octopus">🐙 octopus</span>
+                </div>
+                
+                <details class="reasoning-block hidden" data-run="1">
+                    <summary>show reasoning</summary>
+                    <div class="reasoning-content">The user is asking me to tell them something they don&#39;t know. This is a fun, open-ended request. The challenge is that I don&#39;t know what they know, so I should share something that&#39;s genuinely interesting, surprising, or obscure enough that most people likely don&#39;t know it.
+
+Let me brainstorm some fascinating facts that are lesser-known:
+
+1. **Tardigrades** - can survive in space, but most people know this now.
+
+2. **The Banach-Tarski paradox** - a mathematical theorem that says you can decompose a ball into finitely many pieces and reassemble them into two balls identical to the original. Mind-blowing but requires some math background.
+
+3. **Octopuses have three hearts** - fairly well known now.
+
+4. **Wombats poop cubes** - fairly well known internet fact.
+
+5. **The Great Emu War** - well known on the internet.
+
+6. **Trees can communicate through fungal networks** (&quot;wood wide web&quot;) - moderately known.
+
+7. **Cleopatra lived closer in time to the moon landing than to the construction of the Great Pyramid of Giza** - this is a great one! The Great Pyramid was built around 2560 BCE, Cleopatra lived around 69-30 BCE, and the moon landing was 1969 CE. So the pyramid was ~2500 years before Cleopatra, and the moon landing was ~2000 years after her. This is a great perspective-shifting fact.
+
+8. **There are more possible chess games than atoms in the observable universe** - Shannon number, ~10^120 games vs ~10^80 atoms.
+
+9. **Honey never spoils** - archaeologists have found edible honey in Egyptian tombs.
+
+10. **Oxford University is older than the Aztec Empire** - Oxford teaching began ~1096, Tenochtitlan founded 1325. Great one!
+
+11. **Sharks predate trees** - sharks appeared ~450 million years ago, trees ~350-390 million years ago. Also sharks are older than Saturn&#39;s rings possibly (rings might be only 100-400 million years old).
+
+12. **You&#39;re always looking at your nose, your brain just filters it out.**
+
+13. **The immune system and the &quot;missing self&quot; hypothesis.**
+
+14. **Venus&#39;s day is longer than its year** - Venus rotates so slowly that a sidereal day (243 Earth days) is longer than its year (225 Earth days).
+
+15. **There&#39;s a nuclear reactor that occurred naturally in Gabon, Africa ~2 billion years ago** - the Oklo natural nuclear reactor. This is genuinely fascinating and less known. Natural uranium deposits underwent fission.
+
+16. **Bananas are radioactive** - slightly known.
+
+17. **The dot over the letter &quot;i&quot; is called a &quot;tittle.&quot;**
+
+18. **Australia&#39;s pink lakes.**
+
+19. **Sloths can hold their breath longer than dolphins** - sloths can slow their heart rate and hold breath up to 40 minutes.
+
+20. **Mantis shrimp have 16 color-receptor cones** (humans have 3), yet they may see color worse in some ways.
+
+21. **The shortest war in history** - Anglo-Zanzibar War, ~38 minutes.
+
+22. **Ice is a mineral.**
+
+23. **Hot water can freeze faster than cold water** - Mpemba effect.
+
+24. **A day on Mercury lasts two of its years** - due to 3:2 spin-orbit resonance, a solar day on Mercury (sunrise to sunrise) is 176 Earth days, while its year is 88 Earth days.
+
+25. **The Eiffel Tower grows taller in summer** - thermal expansion, ~15 cm.
+
+26. **Blue whales&#39; hearts are so big...** etc.
+
+27. **There are more trees on Earth than stars in the Milky Way** - ~3 trillion trees vs ~100-400 billion stars.
+
+28. **If you fold a paper 42 times, it would reach the moon** - exponential growth illustration.
+
+29. **The word &quot;robot&quot; comes from Czech &quot;robota&quot; meaning forced labor/drudgery** - from Karel Čapek&#39;s play R.U.R.
+
+30. **Mammoths were still alive when the pyramids were built** - Wrangel Island mammoths survived until ~4,000 years ago (~1650 BCE), pyramids ~2560 BCE. Great one!
+
+31. **Neutron star density** - a teaspoon would weigh billions of tons.
+
+32. **The total weight of ants vs humans** - actually ants collectively weigh less than humans now, but this is often misstated.
+
+33. **Bacteria in/on your body outnumber your cells?** - This was the old claim but revised in 2016 - roughly 1:1 ratio, not 10:1.
+
+34. **The placebo effect works even when people know it&#39;s a placebo** - open-label placebo studies.
+
+35. **Trees don&#39;t die of old age per se** - they just get bigger and more vulnerable.
+
+36. **Scandinavian &quot;lagom&quot; etc.** - not a fact.
+
+37. **Crows hold grudges and remember faces** - moderately known.
+
+38. **The inventor of the pringles can is buried in one** - Fredric Baur.
+
+39. **&quot;Sphenopalatine ganglioneuralgia&quot; = brain freeze.**
+
+40. **Orcas are technically dolphins** - actually, orcas are in the dolphin family Delphinidae. All dolphins are whales but &quot;killer whales&quot; are dolphins. Moderately known.
+
+41. **Sharks are older than Saturn&#39;s rings** - if the rings are young (~100-400 million years), sharks (~450 million years) are older. Interesting!
+
+42. **There&#39;s a species of jellyfish (Turritopsis dohrnii) that can revert to its juvenile state** - &quot;immortal jellyfish&quot; - moderately known.
+
+43. **The Earth&#39;s core is as hot as the surface of the sun** - ~5,200-5,700 K vs sun surface ~5,778 K.
+
+44. **Sound in space - &quot;space has a smell&quot;** - astronauts report burnt steak/metal smell.
+
+45. **The human brain uses ~20% of the body&#39;s energy despite being 2% of body weight.**
+
+46. **The Great Wall of China is not visible from space with the naked eye** (debunking a myth).
+
+47. **Napoleon wasn&#39;t short** - debunking.
+
+48. **Goldfish memories last months** - debunking.
+
+49. **The mitochondria was once a free-living bacterium** - endosymbiotic theory - moderately known in biology circles.
+
+50. **Your stomach lining regenerates every few days** because stomach acid would digest it otherwise.
+
+51. **There&#39;s a 100% chance of finding &quot;your body&quot; facts...**
+
+52. **Time crystals** - a relatively new phase of matter (2016-2021) that repeats in time rather than space. Genuinely cutting edge and cool.
+
+53. **The universe is beige** - &quot;Cosmic Latte&quot; - average color of the universe.
+
+54. **A &quot;jiffy&quot; is an actual unit of time** in physics (~33 picoseconds for light to travel one fermi).
+
+55. **The Dutch village of Giethoorn has no roads.**
+
+56. **The lyrebird mimics chainsaws and camera shutters.**
+
+57. **Water bears...**
+
+58. **&quot;Huh&quot; is a universal word** - a 2013 study found &quot;huh?&quot; (a repair initiator) exists in languages across the globe with similar form and function. Really cool linguistics fact.
+
+59. **The longest English word without a vowel... &quot;rhythms&quot;** etc.
+
+60. **Scotland&#39;s national animal is the unicorn.**
+
+61. **The dot... tittle again.**
+
+62. **Betelgeuse could go supernova** - when it does it will be visible during the day for weeks.
+
+63. **More people have mobile phones than toilets** - stat from a while ago.
+
+64. **The &quot;overview effect&quot;** - cognitive shift astronauts experience.
+
+65. **Antarctica is the largest desert** - technically true (largest desert is Antarctica, then Arctic; largest non-polar desert is Sahara). Moderately known.
+
+66. **A cloud weighs about a million pounds** - cumulus cloud ~1.1 million pounds. Water density in cloud is low but volume is huge.
+
+67. **The Earth&#39;s moon is drifting away ~3.8 cm/year.**
+
+68. **Venus spins backwards** - sun rises in the west on Venus.
+
+69. **The word &quot;salary&quot; possibly from salt** - disputed etymology actually.
+
+70. **The first computer bug was an actual moth** - Grace Hopper, 1947, Harvard Mark II. Note: the term &quot;bug&quot; predates this, but the moth story is real.
+
+71. **The smell of rain (petrichor) has a name and comes from geosmin** - humans can detect geosmin at extremely low concentrations (5 parts per trillion). We&#39;re more sensitive to geosmin than sharks to blood. Great fact!
+
+72. **Humans are the best long-distance runners in the animal kingdom** - persistence hunting; we can outrun horses in heat over long distances.
+
+73. **The &quot;Sun&#39;s light is ~8 minutes old&quot; but the energy is ~100,000 years old** - photons generated in the core take tens of thousands of years to random-walk out. Really cool fact!
+
+74. **The Sun&#39;s core photons** - same as above.
+
+75. **You never actually touch anything** - electron repulsion - somewhat pop-sci misleading.
+
+76. **There are more possible games of Go than atoms in the universe.**
+
+77. **&quot;Strength&quot; of neutron stars** - a sugar-cube sized amount weighs a mountain.
+
+78. **A bolt of lightning is 5x hotter than the sun&#39;s surface** - ~30,000 K vs 5,778 K.
+
+79. **Every atom of gold on Earth came from colliding neutron stars** (mostly) - heavy elements from neutron star mergers/kilonovae. Beautiful fact - your jewelry is from stellar collisions.
+
+80. **You are made of stardust** - well known.
+
+81. **The Perseid meteor shower...**
+
+82. **The Earth is smoother than a billiard ball** - actually this is often overstated but roughly true for smoothness ratio.
+
+83. **There&#39;s enough gold dissolved in the ocean...**
+
+84. **In 1977 we received the &quot;Wow!&quot; signal** - still unexplained.
+
+85. **Trees &quot;sleep&quot; at night** - branches droop/leaves change position.
+
+86. **Cows have regional &quot;accents&quot;** - probably apocryphal.
+
+87. **The Etruscan shrew&#39;s heart beats 1,500 times per minute.**
+
+88. **Pando** - a clonal aspen colony in Utah that&#39;s ~80,000 years old and is one organism with ~47,000 stems sharing a root system. Weighs ~6,000 tons, possibly the heaviest known organism. Great fact!
+
+89. **The immortal jellyfish again.**
+
+90. **Octopus blood is blue (hemocyanin, copper-based).**
+
+91. **The human eye blinks... ~15-20 times per minute.**
+
+92. **Fingernails grow faster than toenails; the middle finger&#39;s nail grows fastest.**
+
+93. **The &quot;Mere Exposure Effect&quot;** - psychology.
+
+94. **The Dunning-Kruger effect** - well known now.
+
+95. **The &quot;Troxler effect&quot;** - things in your peripheral vision fade if you hold your eyes still.
+
+96. **You can&#39;t hum while holding your nose closed** - because you need airflow? Actually you can&#39;t hum with your nose and mouth closed because humming requires exhaling. Fun interactive one.
+
+97. **It&#39;s impossible to tickle yourself** - cerebellum predicts it.
+
+98. **The &quot;McGurk effect&quot;** - hearing/seeing speech mismatch.
+
+99. **&quot;Semantic satiation&quot;** - saying a word repeatedly makes it lose meaning.
+
+100. **The &quot;Baader-Meinhof phenomenon&quot;** - frequency illusion.
+
+Some of my favorites for a good &quot;tell me something I don&#39;t know&quot;:
+
+- **The Sun&#39;s light being old energy**: The light hitting you right now took 8 minutes to reach Earth, but the energy itself was created tens of thousands to hundreds of thousands of years ago, slowly random-walking out of the dense core. This is a great &quot;wow&quot; fact.
+
+- **Geosmin sensitivity**: Humans can smell geosmin (the earthy rain smell) at concentrations of ~5 parts per trillion — more sensitive than a shark to blood. Petrichor fact.
+
+- **Cleopatra/pyramids/moon landing timeline**: Great perspective fact.
+
+- **Mammoths alive when pyramids built**: Also great.
+
+- **Oxford older than Aztec Empire**: Great.
+
+- **Pando the aspen colony**: Great.
+
+- **Oklo natural nuclear reactor**: Great and less known.
+
+- **The &quot;huh&quot; universal word**: Great linguistics.
+
+- **Open-label placebos**: Great science/medicine.
+
+- **Time crystals**: Cutting-edge physics.
+
+- **Sharks older than trees AND older than Saturn&#39;s rings**: Great combo fact.
+
+- **Venus day longer than year**: Classic but many don&#39;t know.
+
+- **A photon&#39;s journey from the sun&#39;s core**: I keep coming back to this one.
+
+- **You can&#39;t hum with your nose pinched**: interactive.
+
+- **Antarctica as largest desert**: decent.
+
+- **Humans as best endurance runners**: decent.
+
+- **Gold from neutron star collisions**: poetic and real (LIGO 2017 confirmed kilonova produced heavy elements).
+
+- **The average color of the universe is &quot;Cosmic Latte&quot;**: fun.
+
+- **There are more possible chess games than atoms in the universe**: classic.
+
+- **The Eiffel Tower grows in summer**: meh.
+
+- **Scotland&#39;s unicorn**: fun trivia.
+
+- **The first computer bug was a moth**: fun.
+
+- **The word &quot;robot&quot; origin**: decent.
+
+- **The immune gut...**
+
+- **Your stomach gets a new lining every few days**: decent.
+
+- **The 1969 moon landing and Cleopatra**: I like this.
+
+- **Betelgeuse supernova visible in daylight**: cool.
+
+- **&quot;WOW&quot; signal**: cool.
+
+- **Lightning 5x hotter than sun&#39;s surface**: good.
+
+- **A cloud weighs ~1 million pounds**: good.
+
+- **The moon drifting away, days getting longer**: days were ~18 hours long billions of years ago; the moon used to be closer. Good.
+
+- **The &quot;immortal jellyfish&quot;**: decent.
+
+- **There are more trees than stars in the Milky Way**: good.
+
+- **Sloths&#39; breath-holding**: fun.
+
+- **Mantis shrimp&#39;s 16 cones**: fun but the interpretation is complicated.
+
+- **Octopus neurons mostly in arms**: two-thirds of an octopus&#39;s neurons are in its arms — arms can &quot;think&quot; semi-independently. Great fact!
+
+- **Octopuses taste with their arms**: suckers have chemoreceptors.
+
+- **The &quot;tyranny of the rocket equation&quot;**: physics.
+
+- **The sun makes up 99.86% of the solar system&#39;s mass**: decent.
+
+- **If you removed all empty space from atoms, humanity would fit in a sugar cube**: pop-sci but fun (somewhat misleading though).
+
+- **The &quot;Great Attractor&quot;**: our galaxy is being pulled toward something at ~2 million km/h. Cool!
+
+- **Dark matter/energy: 95% of universe unknown**: well known.
+
+- **The Boötes Void**: a region ~330 million light-years across with almost no galaxies (&quot;the Great Nothing&quot;). Cool!
+
+- **The Hercules–Corona Borealis Great Wall**: largest known structure, challenges cosmological principle. Cool but debated.
+
+- **The &quot;CMB cold spot&quot;**: possibly a supervoid.
+
+- **&quot;Hanny&#39;s Voorwerp&quot;**: a galaxy-sized gas cloud lit by a quasar, discovered by a Dutch schoolteacher on Galaxy Zoo. Lovely story!
+
+- **The &quot;Pillars of Creation&quot; may already be destroyed**: light delay.
+
+- **Saturn&#39;s density is lower than water**: it would float. Classic.
+
+- **Neptune&#39;s winds**: fastest in solar system ~2,100 km/h.
+
+- **Jupiter&#39;s magnetosphere is the largest structure in the solar system** (if it were visible, it&#39;d be bigger than the full moon in our sky).
+
+- **The &quot;Planet Nine&quot; hypothesis**: ongoing.
+
+- **The heliopause and the &quot;pale blue dot&quot;**: Voyager.
+
+- **Voyager&#39;s golden records**: known.
+
+- **The &quot;Oumuamua&quot; debate**: fun.
+
+- **There are more stars than grains of sand on all Earth&#39;s beaches**: estimates vary, roughly comparable.
+
+- **&quot;If the solar system were the size of a coin, the nearest star would be...&quot;**: scale analogies.
+
+- **The Andromeda collision in ~4.5 billion years**: known.
+
+- **The &quot;Moon smells like gunpowder&quot;**: astronauts reported. Fun!
+
+- **The &quot;Moon dust smells like spent gunpowder&quot; and it clings to suits**: fun.
+
+- **The &quot;Snoopy&quot; is the call sign...** trivia.
+
+- **The &quot;Overview Effect&quot;**: interesting.
+
+- **The &quot;Overview Effect&quot;** - psychological.
+
+- **The &quot;Kessler syndrome&quot;**: space debris cascade.
+
+- **The &quot;Lageos&quot; satellite contains a plaque for humans 8 million years from now**: Carl Sagan designed a plaque for Lageos 1 showing continents&#39; positions over 8 million years. Very cool and obscure!
+
+- **The &quot;Georgia Guidestones&quot;**: demolished in 2022, mysterious.
+
+- **The &quot;Voyager 1 is still transmitting&quot;**: yes, plasma data.
+
+- **The &quot;Pale Blue Dot&quot; photo taken at 6 billion km**.
+
+- **The &quot;Golden Records&quot; contain brainwaves of a woman in love**: Ann Druyan&#39;s ECG/EEG. Lovely story.
+
+- **The &quot;Pioneer plaques&quot;**.
+
+- **The &quot;Arecibo message&quot;**.
+
+- **The &quot;Wow! signal&quot; frequency 1420 MHz hydrogen line**.
+
+- **The &quot;hydrogen line&quot; as a universal reference**.
+
+- **The &quot;VLA&quot;**.
+
+- **The &quot;Event Horizon Telescope&quot;**.
+
+- **The &quot;first image of a black hole&quot;**.
+
+- **The &quot;black hole information paradox&quot;**.
+
+- **The &quot;holographic principle&quot;**.
+
+- **The &quot;Boltzmann brain&quot;**: fun thought experiment.
+
+- **The &quot;heat death of the universe&quot;**.
+
+- **The &quot;Big Rip&quot;**.
+
+- **The &quot;false vacuum decay&quot;**: the idea the universe could end instantly at light speed. Fun but scary.
+
+- **The &quot;quantum immortality&quot;**: speculative.
+
+- **The &quot;many worlds&quot;**.
+
+- **The &quot;Copenhagen interpretation&quot;**.
+
+- **The &quot;measurement problem&quot;**.
+
+- **The &quot;double-slit with one electron at a time&quot;**: still interferes.
+
+- **The &quot;quantum eraser&quot;**.
+
+- **The &quot;delayed choice&quot;**.
+
+- **The &quot;entanglement doesn&#39;t allow FTL&quot;**.
+
+- **The &quot;Bell&#39;s theorem&quot;**.
+
+- **The &quot;Schrödinger&#39;s cat&quot; was meant as a critique**.
+
+- **The &quot;dead cats in boxes&quot;**.
+
+Okay, I have plenty. Let me pick the best 1-3 for a delightful response. The user asked for &quot;something I don&#39;t know&quot; — singular-ish. I could give one really good fact with a bit of depth, or a couple. I think one excellent fact, explained well, is better than a list. Or maybe one main fact plus an offer for more. Let me think about which is most likely to be unknown AND most delightful.
+
+Top candidates:
+
+1. **The sunlight you see is ancient energy** — the photons&#39; energy took ~100,000 years (estimates range 10,000–170,000) to escape the core via random walk, then 8 minutes to Earth. The &quot;8 minutes&quot; fact is well known; the &quot;100,000 years&quot; part is much less known. Strong candidate.
+
+2. **Geosmin/petrichor sensitivity** — humans detect geosmin at ~5 parts per trillion; more sensitive than sharks to blood (sharks detect blood at ~1 part per million). The rain smell fact is moderately known but the sensitivity comparison is striking. Strong candidate.
+
+3. **Oklo natural nuclear reactor** — ~2 billion years ago in Gabon, natural uranium deposits sustained fission reactions for hundreds of thousands of years. Genuinely obscure and jaw-dropping. Strong candidate.
+
+4. **Pando** — 80,000-year-old single aspen organism, 47,000 trees, ~6,000 tons. Lovely.
+
+5. **Octopus neurons in arms** — two-thirds of neurons in arms; arms can problem-solve semi-independently; octopus arms have &quot;memory.&quot; Moderately known now but still wows.
+
+6. **The &quot;huh?&quot; universal word** — linguistics study (Dingemanse et al. 2013) found &quot;huh&quot; in ~10+ unrelated languages with the same form and function, arguably a universal word. Really cool and obscure.
+
+7. **Cleopatra timeline** — very shareable.
+
+8. **Mammoths and pyramids** — very shareable.
+
+9. **Oxford vs Aztecs** — very shareable.
+
+10. **Lageos plaque** — Sagan&#39;s 8-million-year message. Very obscure, delightful.
+
+11. **Open-label placebos** — placebo works even when you know it&#39;s a placebo (IBS studies by Ted Kaptchuk). Great conversation starter.
+
+12. **Sharks older than trees and Saturn&#39;s rings** — great combo.
+
+13. **Humans as best hot-weather endurance runners** — persistence hunting.
+
+14. **Gold from neutron star mergers** — poetic.
+
+15. **A day on Venus is longer than its year** — classic but many don&#39;t know.
+
+16. **The Great Attractor** — we&#39;re moving toward it at ~2 million km/h (with respect to CMB).
+
+17. **The Boötes Void** — 330 Mly diameter with only ~60 galaxies.
+
+18. **The moon dust smells like gunpowder** — fun.
+
+19. **Ann Druyan&#39;s brainwaves on the Golden Record** — she recorded her heartbeat/EEG while thinking about falling in love with Carl Sagan; they got engaged days later. Beautiful story. Moderately known among space fans.
+
+20. **Time crystals** — new phase of matter, 2021 Nobel-adjacent (Frank Wilczek proposed; realized in quantum computers). Cutting edge.
+
+I think I&#39;ll go with one primary fact delivered with some depth and delight. The Oklo reactor is a fantastic &quot;you almost certainly don&#39;t know this&quot; fact. Alternatively the sunlight one. Or the &quot;huh&quot; word. Let me draft.
+
+Actually, since I don&#39;t know what they know, maybe I offer one great fact and then offer to keep going / let them pick a domain. That&#39;s engaging. But I shouldn&#39;t over-hedge. Let me just deliver one excellent fact confidently.
+
+Which one? Let me weigh:
+
+- Oklo reactor: &quot;Nature built a nuclear reactor 2 billion years ago&quot; — extremely surprising, verifiable, and rich (explains why: higher U-235 concentration back then, ~3% vs 0.7% now; water as moderator; ran in cycles). This is a banger. Most people have never heard of it.
+
+- Sunlight age: &quot;The sunlight hitting you is ~100,000 years old (the energy, not the photon travel)&quot; — great but requires nuance; some might quibble about &quot;photon&quot; identity. Still, it&#39;s a classic amazing fact.
+
+- &quot;Huh&quot;: linguistics, delightful.
+
+- Geosmin: &quot;You can smell rain coming; you&#39;re more sensitive to it than a shark to blood&quot; — very relatable.
+
+I&#39;ll go with Oklo as the headline, maybe with a compact explanation of why it worked then and can&#39;t now. Then offer another if they want. Or I could do a &quot;here&#39;s one, want more?&quot; approach.
+
+Actually, let me reconsider format. The user&#39;s request is casual and open. A good response: one fascinating fact, explained in 2-4 short paragraphs or a few sentences, with the &quot;why&quot; that makes it satisfying, then a light offer to share more (different domains). Keep it fairly short — this is chat, not an essay. No need for headers. Maybe 100-200 words.
+
+Let me get the Oklo facts right:
+- Located in Oklo, Gabon (Oklo mine), discovered 1972 when French scientists analyzing uranium from the mine found U-235 abundance lower than expected (0.717% vs natural 0.7202%... they found ~0.717%, depleted).
+- ~2 billion years ago (1.8-2.0 Ga).
+- Natural U-235 abundance then was ~3% (because U-235 decays faster than U-238; half-lives 704 My vs 4.47 Gy).
+- Groundwater infiltrating the uranium-rich deposits acted as a neutron moderator, enabling sustained fission.
+- Ran intermittently for possibly hundreds of thousands of years, with cyclic operation (fission heats water, water boils off, reaction stops, water returns, restarts) — possibly cycles of ~30 minutes active / ~2.5 hours dormant per some models.
+- Total energy released modest; ~100 kW average thermal power estimates.
+- Produced fission product isotopes that remain trapped, which is why we know.
+- Also interesting: it&#39;s studied as a natural analog for nuclear waste storage — the waste products stayed put for 2 billion years.
+- There are ~16 (or 17) known reactor zones at Oklo and nearby Bangombé.
+
+That&#39;s a rich, accurate story. Good.
+
+Alternative: combine with &quot;why it can&#39;t happen today&quot; — U-235 too dilute now (0.72%).
+
+I might also add a kicker: &quot;the waste never leaked — scientists study it to design our own repositories.&quot;
+
+Let me draft:
+
+---
+
+Here&#39;s one of my favorites: about two billion years ago, nature built a working nuclear reactor.
+
+In what&#39;s now Oklo, Gabon, uranium deposits underground — with groundwater seeping through as a moderator — spontaneously began sustained fission reactions. It ran on and off for what may have been hundreds of thousands of years, cycling like a natural geyser: fission heated the water, water boiled away, reactions stopped, water seeped back, repeat.
+
+It worked back then because natural uranium contained about 3% of the fissile isotope U-235 (today it&#39;s only 0.72% — too dilute to sustain a chain reaction). Scientists discovered it in 1972 when they noticed uranium from that mine was slightly &quot;depleted,&quot; as if someone had already used it in a reactor.
+
+Bonus: the reactor&#39;s radioactive waste stayed put for two billion years, so researchers study Oklo to figure out how to safely store our own nuclear waste.
+
+Want another one? I&#39;ve got facts about octopuses, linguistics, or the age of the sunlight hitting your window.
+
+---
+
+That&#39;s good. Length feels right. Should I trim? The casual request merits a conversational, punchy answer. I think ~150-180 words is fine. The offer at the end is nice and engaging, and teases specific domains (octopus neurons, &quot;huh&quot; word, sunlight age) which shows I have more.
+
+Check accuracy:
+- Oklo: yes, ~2 billion years (1.8-2.0 Ga commonly cited; some newer dating suggests ~2.1 or 1.7 Ga — &quot;about two billion years&quot; is safe).
+- U-235 then ~3%: yes, commonly cited (~3%).
+- Today 0.72%: yes (0.7204%).
+- Discovered 1972: yes, French CEA scientists at Pierrelatte noticed 0.7171% vs 0.7202%.
+- Groundwater moderator: yes.
+- Intermittent operation, possibly hundreds of thousands of years: yes, estimates suggest ~10^5 years total duration.
+- Cycle description: plausible per models (2 hours-ish cycles). Fine to describe as geyser-like.
+- Waste containment: yes, Oklo is studied as a natural analog for repository behavior.
+
+One nuance: &quot;nature built a working nuclear reactor&quot; — accurate enough. Also &quot;spontaneously began&quot; — fine.
+
+Formatting: short paragraphs, no headers, no bullets needed. Conversational. Maybe bold nothing, or minimal. Keep it clean.
+
+I&#39;ll finalize.</div>
+                </details>
+                <div class="response-text hidden" data-run="2">
+                    <p>About two billion years ago, Earth ran a nuclear reactor—no humans required.</p>
+<p>In what&#39;s now Gabon, in Central Africa, natural uranium deposits in a region called Oklo achieved something remarkable: the concentration of uranium-235 in the ore (which was naturally higher back then than today) was just right, with groundwater acting as a neutron moderator, to kick off self-sustaining nuclear fission. These natural reactors ran on and off for possibly hundreds of thousands of years, generating modest but genuine nuclear power.</p>
+<p>We only discovered this in 1972, when French scientists analyzing uranium from the region noticed the isotope ratios were off—someone or something had already &quot;burned&quot; some of the fuel. The evidence pointed to fission reactions that predated humanity by about two billion years.</p>
+<p>Want another one? I&#39;ve got a good one about why every properly shuffled deck of cards is likely a first in history.</p>
+
+                </div>
+                <div class="response-meta hidden" data-run="2">
+                    <span>1595 tokens</span>
+                    
+                </div>
+                
+                <details class="reasoning-block hidden" data-run="2">
+                    <summary>show reasoning</summary>
+                    <div class="reasoning-content">The user is asking me to tell them something they don&#39;t know. This is a fun, open-ended request. Since I don&#39;t know what they know, I should share something genuinely interesting, surprising, or obscure that most people likely don&#39;t know. I want to pick something that&#39;s:
+
+1. Genuinely surprising or counterintuitive
+2. Accurate (I need to be careful about facts here)
+3. Interesting to a broad audience
+4. Not so obscure it&#39;s boring
+
+Let me brainstorm some genuinely fascinating facts:
+
+1. **Octopuses have three hearts and blue blood** - Fairly well known now.
+
+2. **Trees can communicate through fungal networks** - &quot;Wood wide web&quot; - somewhat known.
+
+3. **Bananas are berries but strawberries aren&#39;t** - Botanically true, somewhat known.
+
+4. **The Great Pyramid of Giza was as old to the Romans as the Romans are to us** - This is a great one! Cleopatra lived closer in time to the moon landing than to the construction of the Great Pyramid. This is genuinely mind-bending and accurate. The pyramid was built around 2560 BCE, Cleopatra died in 30 BCE (~2530 years), moon landing 1969 CE (~1999 years from Cleopatra). So yes, accurate.
+
+5. **There are more possible chess games than atoms in the observable universe** - The Shannon number, ~10^120 vs ~10^80 atoms. True.
+
+6. **Honey never spoils** - Archaeologists have found edible honey in Egyptian tombs. Somewhat known.
+
+7. **Sharks are older than trees** - Sharks ~450 million years, trees ~350-390 million years. Also sharks predate Saturn&#39;s rings possibly? That&#39;s more speculative. Sharks being older than trees is accurate and surprising.
+
+8. **You are always looking at your nose, your brain just filters it out** - Interesting.
+
+9. **The mitochondria in your cells were once independent bacteria** - Endosymbiosis - fascinating.
+
+10. **Wombats poop cubes** - True and fun.
+
+11. **There&#39;s a nuclear reactor that naturally occurred in Gabon 2 billion years ago** - Oklo natural nuclear reactor. This is genuinely obscure and fascinating! Around 2 billion years ago, natural uranium deposits in Oklo, Gabon achieved fission naturally. This is well-documented science.
+
+12. **Cleopatra/moon landing one** - really good.
+
+13. **Your body has more bacterial cells than human cells** - Actually this has been revised; it&#39;s closer to 1:1 now. The old 10:1 ratio was debunked in 2016. So I should be careful here.
+
+14. **Venus rotates so slowly that a day on Venus is longer than its year** - True! Venus day (243 Earth days) is longer than Venus year (225 Earth days). Good one.
+
+15. **Oxford University is older than the Aztec Empire** - Oxford teaching since ~1096, Aztec Empire founded 1428. True and mind-bending.
+
+16. **The Eiffel Tower grows taller in summer** - thermal expansion, ~15cm. Known.
+
+17. **Some turtles can breathe through their butts** - cloacal respiration. Fun but crude.
+
+18. **The inventor of the Pringles can is buried in one** - Fred Baur, true!
+
+19. **Australia&#39;s pink lakes** - meh.
+
+20. **If you shuffle a deck of cards properly, the resulting order has almost certainly never existed before in history** - 52! is ~8×10^67, astronomically large. This is a great one because it&#39;s verifiable and mind-blowing.
+
+The card shuffle one is excellent because it&#39;s mathematically demonstrable. The Cleopatra one is excellent for perspective on time.
+
+The Oklo reactor is genuinely obscure and fascinating - most people have never heard of it.
+
+Let me pick one or two really good ones. I think I&#39;ll go with the Oklo natural nuclear reactor because it&#39;s genuinely obscure, scientifically verified, and deeply surprising. Or the card shuffle one which is more interactive/relatable.
+
+Actually, let me think about what makes the best response format. The person asked an open question. I could:
+- Give one fact with a bit of explanation
+- Give a few facts
+- Ask what they&#39;re interested in (too passive, they want content)
+
+I think giving one or two genuinely fascinating facts with brief explanation is best. Not a listicle of 10 facts - that dilutes impact. One great fact, well told, maybe with a bonus.
+
+Let me verify the Oklo reactor facts: Around 2 billion years ago in Oklo, Gabon, uranium deposits underwent natural nuclear fission. This happened because at that time, the concentration of U-235 in natural uranium was higher (~3%, compared to 0.7% today) - high enough to sustain a chain reaction with water acting as a moderator. The reactors ran for possibly hundreds of thousands of years, producing relatively low power output. Discovered in 1972 when scientists found uranium ore with depleted U-235. This is accurate.
+
+The card shuffle: 52! ≈ 8.07 × 10^67. Every time you properly shuffle a deck, you&#39;re almost certainly creating an arrangement that has never existed before. This assumes a truly random shuffle. Accurate.
+
+Cleopatra: Great Pyramid completed ~2560 BCE. Cleopatra died 30 BCE. That&#39;s 2530 years. Moon landing 1969 CE. From Cleopatra&#39;s death to moon landing: 1999 years. So Cleopatra lived closer in time to the moon landing than to the pyramid&#39;s construction. Accurate.
+
+Venus: Venus sidereal day is 243 Earth days, orbital period 225 days. So a Venusian day is longer than a Venusian year. Also Venus rotates retrograde (sun rises in west). Accurate.
+
+I&#39;ll lead with the Oklo reactor as the main &quot;something you don&#39;t know&quot; since it&#39;s the most obscure-but-verified, and maybe add one bonus quick fact. Or just do one well. Let me think about length - should be conversational, not too long. A short paragraph or two. Maybe I&#39;ll do the Oklo one with a couple sentences of explanation, then offer to share more or ask if they want another.
+
+Format: conversational prose, maybe a short paragraph. No need for headers or bullets for one fact. Could use a bold lead-in perhaps, but plain prose is fine. Keep it tight - maybe 100-150 words. End with an offer for more, which is natural for this kind of exchange.</div>
+                </details>
+            </div>
+        </div>
+        <nav class="model-nav">
+            <a href="/m/baidu-ernie-5.5-flash-preview/">← Baidu: ERNIE-5.5-Flash-Preview</a>
+            <a href="/">all models</a>
+            <a href="/m/amazon-ergo-1.0/">Amazon Ergo →</a>
+        </nav>
+    </section>
+</div>
+
+<footer>
+    <div class="container">
+        <p>
+            Built for fun. Responses queried via <a href="https://openrouter.ai" target="_blank" rel="noopener">OpenRouter</a>.
+            Each model was asked 3 times with identical parameters.
+        </p>
+        <p style="margin-top: 8px;">
+            <a href="https://github.com/themoah/tell-me-something-i-dont-know" target="_blank" rel="noopener">Source on GitHub</a>
+            Made with &lt;3 by <a href="https://x.com/themoah" target="_blank" rel="noopener">Aviv Dozorets</a> with a help from Claude Code, 2026.
+        </p>
+    </div>
+</footer>
+
+<script>
+(function() {
+    var stored = localStorage.getItem('theme');
+    var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var theme = stored || (prefersDark ? 'dark' : 'light');
+    if (theme === 'light') document.documentElement.setAttribute('data-theme', 'light');
+})();
+</script>
+<script defer src="/app.js?v=eced37a8"></script>
+
+</body>
+</html>

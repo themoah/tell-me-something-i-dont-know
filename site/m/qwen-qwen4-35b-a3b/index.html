@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qwen: Qwen4 35B A3B — Tell me something I don't know.</title>
+    <meta name="description" content="Qwen: Qwen4 35B A3B answers &quot;Tell me something I don&#39;t know.&quot; — Here&#39;s one that rewired my sense of how weird evolution can be: Mantis shrimp have somewhere between 12 and 16 different types of color-detecting photor…">
+    <link rel="canonical" href="https://tellmesomethingidontknow.fyi/m/qwen-qwen4-35b-a3b/">
+    <meta property="og:url" content="https://tellmesomethingidontknow.fyi/m/qwen-qwen4-35b-a3b/">
+    <meta property="og:title" content="Qwen: Qwen4 35B A3B — Tell me something I don't know.">
+    <meta property="og:description" content="Qwen: Qwen4 35B A3B answers &quot;Tell me something I don&#39;t know.&quot; — Here&#39;s one that rewired my sense of how weird evolution can be: Mantis shrimp have somewhere between 12 and 16 different types of color-detecting photor…">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://tellmesomethingidontknow.fyi/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Qwen: Qwen4 35B A3B — Tell me something I don't know.">
+    <meta name="twitter:description" content="Qwen: Qwen4 35B A3B answers &quot;Tell me something I don&#39;t know.&quot; — Here&#39;s one that rewired my sense of how weird evolution can be: Mantis shrimp have somewhere between 12 and 16 different types of color-detecting photor…">
+    <meta name="twitter:image" content="https://tellmesomethingidontknow.fyi/og.png">
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,800;1,9..144,300&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #0c0b0e;
+            --bg-card: #16151a;
+            --bg-card-hover: #1c1b21;
+            --text: #e8e4de;
+            --text-dim: #8a8690;
+            --text-faint: #5a5660;
+            --accent: #f0c040;
+            --accent-dim: #a08020;
+            --commercial: #6ea8fe;
+            --open-weights: #c084fc;
+            --open-source: #4ade80;
+            --border: #2a2830;
+            --border-light: #3a3840;
+            --radius: 8px;
+            --font-body: 'DM Mono', monospace;
+            --font-display: 'Fraunces', serif;
+            --accent-bg: rgba(240, 192, 64, 0.08);
+            --accent-bg-hover: rgba(240, 192, 64, 0.12);
+            --accent-bg-strong: rgba(240, 192, 64, 0.25);
+            --accent-bg-tag: rgba(240, 192, 64, 0.1);
+            --accent-bg-tag-hover: rgba(240, 192, 64, 0.2);
+            --commercial-bg: rgba(110, 168, 254, 0.08);
+            --open-weights-bg: rgba(192, 132, 252, 0.08);
+            --open-source-bg: rgba(74, 222, 128, 0.08);
+            --commercial-border: rgba(110, 168, 254, 0.3);
+            --open-weights-border: rgba(192, 132, 252, 0.3);
+            --open-source-border: rgba(74, 222, 128, 0.3);
+            --overlay-subtle: rgba(255,255,255,0.03);
+            --overlay-light: rgba(255,255,255,0.06);
+            --surprise-glow: rgba(240, 192, 64, 0.35);
+            --error: #f87171;
+        }
+
+        [data-theme="light"] {
+            --bg: #f5f3ef;
+            --bg-card: #ffffff;
+            --bg-card-hover: #f0eeea;
+            --text: #1a1a1a;
+            --text-dim: #555555;
+            --text-faint: #999999;
+            --accent: #c09020;
+            --accent-dim: #8a6a18;
+            --commercial: #2563eb;
+            --open-weights: #7c3aed;
+            --open-source: #16a34a;
+            --border: #e0ddd8;
+            --border-light: #ccc8c0;
+            --accent-bg: rgba(192, 144, 32, 0.08);
+            --accent-bg-hover: rgba(192, 144, 32, 0.15);
+            --accent-bg-strong: rgba(192, 144, 32, 0.2);
+            --accent-bg-tag: rgba(192, 144, 32, 0.1);
+            --accent-bg-tag-hover: rgba(192, 144, 32, 0.2);
+            --commercial-bg: rgba(37, 99, 235, 0.06);
+            --open-weights-bg: rgba(124, 58, 237, 0.06);
+            --open-source-bg: rgba(22, 163, 74, 0.06);
+            --commercial-border: rgba(37, 99, 235, 0.25);
+            --open-weights-border: rgba(124, 58, 237, 0.25);
+            --open-source-border: rgba(22, 163, 74, 0.25);
+            --overlay-subtle: rgba(0,0,0,0.02);
+            --overlay-light: rgba(0,0,0,0.04);
+            --surprise-glow: rgba(192, 144, 32, 0.35);
+            --error: #dc2626;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--font-body);
+            font-size: 14px;
+            line-height: 1.6;
+            font-weight: 300;
+            -webkit-font-smoothing: antialiased;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* === HEADER === */
+        header {
+            padding: 40px 0 32px;
+            border-bottom: 1px solid var(--border);
+            position: relative;
+        }
+
+        h1 {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: clamp(2.4rem, 6vw, 4.5rem);
+            line-height: 1.05;
+            letter-spacing: -0.02em;
+            margin-bottom: 20px;
+        }
+
+        h1 .highlight {
+            color: var(--accent);
+            font-style: italic;
+        }
+
+        .subtitle {
+            font-size: 15px;
+            color: var(--text-dim);
+            max-width: 780px;
+            line-height: 1.7;
+        }
+
+        .subtitle strong {
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        .meta-line {
+            margin-top: 16px;
+            font-size: 12px;
+            color: var(--text-faint);
+        }
+
+        .meta-line span { margin-right: 24px; }
+
+        .contribute-note {
+            margin-top: 16px;
+            font-size: 13px;
+            color: var(--text-dim);
+            padding: 10px 16px;
+            background: var(--bg-card);
+            border: 1px dashed var(--border-light);
+            border-radius: var(--radius);
+            display: inline-block;
+        }
+
+        .contribute-note a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        .contribute-note a:hover { text-decoration: underline; }
+
+        .share-row {
+            margin-top: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            font-size: 13px;
+        }
+
+        .share-link {
+            color: var(--accent);
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .share-link:hover { text-decoration: underline; }
+
+        /* === HERO QUOTE === */
+        .hero-quote {
+            padding: 40px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hero-quote blockquote {
+            font-family: var(--font-display);
+            font-style: italic;
+            font-size: 17px;
+            line-height: 1.6;
+            color: var(--text);
+            border-left: 3px solid var(--accent);
+            padding: 16px 24px;
+            background: var(--bg-card);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            margin: 0;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .hero-attr {
+            display: block;
+            margin-top: 12px;
+            font-size: 12px;
+            color: var(--text-dim);
+        }
+
+        .hero-refresh {
+            color: var(--accent);
+            cursor: pointer;
+            font-size: 12px;
+            text-decoration: none;
+            margin-left: 12px;
+        }
+        .hero-refresh:hover { text-decoration: underline; }
+
+        /* === SURPRISE BUTTON === */
+        .surprise-btn {
+            padding: 6px 14px;
+            border-radius: 20px;
+            border: 1px solid var(--accent);
+            background: transparent;
+            color: var(--accent);
+            font-family: var(--font-body);
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 400;
+        }
+        .surprise-btn:hover {
+            background: var(--accent-bg-hover);
+        }
+
+        .model-card.surprise-highlight {
+            animation: surprise-glow 1.5s ease;
+        }
+
+        @keyframes surprise-glow {
+            0% { box-shadow: 0 0 0 0 transparent; }
+            50% { box-shadow: 0 0 20px 4px var(--surprise-glow); border-color: var(--accent); }
+            100% { box-shadow: 0 0 0 0 transparent; }
+        }
+
+        /* === ORIGINALITY BADGE === */
+        .originality-badge {
+            display: block;
+            font-size: 11px;
+            margin-top: 6px;
+            text-align: right;
+            letter-spacing: 0.02em;
+        }
+        .originality-badge[data-score="5"] { color: var(--open-source); }
+        .originality-badge[data-score="4"] { color: var(--open-source); }
+        .originality-badge[data-score="3"] { color: var(--accent); }
+        .originality-badge[data-score="2"] { color: var(--text-dim); }
+        .originality-badge[data-score="1"] { color: var(--text-faint); }
+        .originality-badge .star-empty { color: var(--text-faint); }
+
+        /* === RELEASE DATE === */
+        .model-released {
+            font-size: 11px;
+            color: var(--text-faint);
+            margin-top: 2px;
+        }
+
+        /* === TOPIC BAR === */
+        .topic-section {
+            padding: 40px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .topic-section h2 {
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: 1.3rem;
+            color: var(--text-dim);
+        }
+
+        .topic-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        .view-toggle { display: flex; gap: 6px; }
+
+        /* Heatmap: single-hue (accent), shade = share of responses */
+        .heat-scroll { overflow-x: auto; }
+        .heat-scroll svg { display: block; width: 100%; min-width: 560px; height: auto; }
+        .heat-row { cursor: pointer; }
+        .heat-row:hover .heat-tick { fill: var(--text); }
+        .heat-row.active .heat-tick { fill: var(--accent); }
+        .heat-cell { fill: var(--accent); }
+        .heat-cell[data-month]:hover { stroke: var(--text); stroke-width: 1; }
+        .heat-cell:not([data-month]) { cursor: default; }
+        .heat-cell.active { stroke: var(--text); stroke-width: 2; }
+        .heat-tick { fill: var(--text-dim); font-size: 11px; font-family: var(--font-body); }
+        .heat-n { fill: var(--text-faint); font-size: 9px; }
+        .heat-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+        .heat-note { margin-top: 10px; font-size: 12px; color: var(--text-faint); }
+
+        .topic-bars {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .topic-bar-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+        .topic-bar-row:hover .topic-bar-label { color: var(--text); }
+        .topic-bar-row.active .topic-bar-label { color: var(--accent); }
+
+        .topic-bar-label {
+            width: 140px;
+            text-align: right;
+            font-size: 13px;
+            color: var(--text-dim);
+            flex-shrink: 0;
+        }
+
+        .topic-bar-track {
+            flex: 1;
+            height: 28px;
+            background: var(--bg-card);
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .topic-bar-fill {
+            height: 100%;
+            background: var(--accent);
+            border-radius: 4px;
+            transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            min-width: 2px;
+            opacity: 0.8;
+        }
+
+        .topic-bar-count {
+            width: 36px;
+            text-align: left;
+            font-size: 13px;
+            color: var(--text-faint);
+            flex-shrink: 0;
+        }
+
+        .jellyfish-callout {
+            margin-top: 20px;
+            padding: 16px 20px;
+            background: var(--bg-card);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            font-size: 13px;
+            color: var(--text-dim);
+        }
+
+        .jellyfish-callout .emoji { font-size: 18px; margin-right: 8px; }
+
+        /* === FILTERS === */
+        .filter-section {
+            padding: 32px 0 24px;
+            position: sticky;
+            top: 0;
+            background: var(--bg);
+            z-index: 100;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .filter-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .filter-label {
+            font-size: 12px;
+            color: var(--text-faint);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-right: 8px;
+        }
+
+        .filter-pill {
+            padding: 6px 14px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--text-dim);
+            font-family: var(--font-body);
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 400;
+        }
+
+        .filter-pill:hover {
+            border-color: var(--text-faint);
+            color: var(--text);
+        }
+
+        .filter-pill.active {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: var(--accent-bg);
+        }
+
+        .filter-pill.active[data-filter="commercial"] { border-color: var(--commercial); color: var(--commercial); background: var(--commercial-bg); }
+        .filter-pill.active[data-filter="open-weights"] { border-color: var(--open-weights); color: var(--open-weights); background: var(--open-weights-bg); }
+        .filter-pill.active[data-filter="open-source"] { border-color: var(--open-source); color: var(--open-source); background: var(--open-source-bg); }
+
+        .model-count {
+            margin-left: auto;
+            font-size: 12px;
+            color: var(--text-faint);
+        }
+
+        /* === MODEL GRID === */
+        .models-section {
+            padding: 32px 0 80px;
+        }
+
+        .model-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 16px;
+        }
+
+        .model-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px;
+            transition: opacity 0.4s ease, transform 0.4s ease, background 0.2s, border-color 0.2s;
+            opacity: 0;
+            transform: translateY(12px);
+        }
+
+        .model-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .model-card:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--border-light);
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .model-name {
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: 1.1rem;
+            line-height: 1.3;
+        }
+
+        .model-provider {
+            font-size: 12px;
+            color: var(--text-faint);
+            margin-top: 2px;
+        }
+
+        .license-tag {
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            flex-shrink: 0;
+            margin-left: 12px;
+        }
+
+        .license-tag.commercial { color: var(--commercial); border: 1px solid var(--commercial-border); }
+        .license-tag.open-weights { color: var(--open-weights); border: 1px solid var(--open-weights-border); }
+        .license-tag.open-source { color: var(--open-source); border: 1px solid var(--open-source-border); }
+
+        .response-tabs {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 12px;
+        }
+
+        .response-tab {
+            padding: 4px 10px;
+            border-radius: 4px;
+            border: none;
+            background: transparent;
+            color: var(--text-faint);
+            font-family: var(--font-body);
+            font-size: 11px;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .response-tab:hover { color: var(--text-dim); }
+
+        .response-tab.active {
+            background: var(--overlay-light);
+            color: var(--text);
+        }
+
+        .response-text {
+            font-size: 13px;
+            line-height: 1.75;
+            color: var(--text-dim);
+            min-height: 80px;
+        }
+        .response-text p { margin-bottom: 0.75em; }
+        .response-text p:last-child { margin-bottom: 0; }
+        .response-text h1, .response-text h2, .response-text h3,
+        .response-text h4 { color: var(--text); font-size: 13px; font-weight: 600; margin: 1em 0 0.4em; }
+        .response-text strong { color: var(--text); }
+        .response-text ul, .response-text ol { padding-left: 1.4em; margin-bottom: 0.75em; }
+        .response-text li { margin-bottom: 0.25em; }
+        .response-text hr { border: none; border-top: 1px solid var(--border); margin: 0.75em 0; }
+        .response-text details { margin: 0.5em 0; }
+        .response-text summary { cursor: pointer; color: var(--text-dim); }
+        .response-text code { background: var(--overlay-light); padding: 1px 4px; border-radius: 3px; font-size: 12px; }
+
+        .response-meta {
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 11px;
+            color: var(--text-faint);
+        }
+
+        .topic-tag {
+            padding: 2px 8px;
+            border-radius: 8px;
+            background: var(--accent-bg-tag);
+            color: var(--accent-dim);
+            font-size: 11px;
+            cursor: pointer;
+            transition: color 0.15s, background 0.15s;
+        }
+        .topic-tag:hover {
+            background: var(--accent-bg-tag-hover);
+            color: var(--accent);
+        }
+        .topic-tag.active {
+            background: var(--accent-bg-strong);
+            color: var(--accent);
+        }
+
+        .error-text {
+            color: var(--error);
+            font-style: italic;
+        }
+
+        /* === FOOTER === */
+        footer {
+            padding: 40px 0;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: var(--text-faint);
+            font-size: 12px;
+        }
+
+        footer a {
+            color: var(--text-dim);
+            text-decoration: none;
+        }
+        footer a:hover { color: var(--accent); }
+
+        /* === THEME TOGGLE === */
+        .theme-toggle {
+            position: absolute;
+            top: 12px;
+            right: 0;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 6px 10px;
+            cursor: pointer;
+            font-size: 16px;
+            line-height: 1;
+            transition: background 0.2s, border-color 0.2s;
+        }
+        .theme-toggle:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--border-light);
+        }
+
+        .model-card, .hero-quote, footer, .topic-section, .filter-section, .jellyfish-callout, .contribute-note {
+            transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 600px) {
+            header { padding: 24px 0 20px; }
+            .model-grid { grid-template-columns: 1fr; }
+            .topic-bar-label { width: 100px; font-size: 12px; }
+            .filter-row { gap: 6px; }
+            .theme-toggle { top: -4px; padding: 4px 8px; font-size: 14px; }
+        }
+
+        /* === REASONING TOGGLE === */
+        details.reasoning-block {
+            margin-top: 10px;
+            border-top: 1px solid var(--border);
+            padding-top: 10px;
+        }
+        details.reasoning-block summary {
+            cursor: pointer;
+            font-size: 11px;
+            color: var(--text-faint);
+            user-select: none;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        details.reasoning-block summary::-webkit-details-marker { display: none; }
+        details.reasoning-block summary::before {
+            content: '▶';
+            font-size: 9px;
+            transition: transform 0.15s;
+            display: inline-block;
+        }
+        details[open].reasoning-block summary::before { transform: rotate(90deg); }
+        details.reasoning-block summary:hover { color: var(--text-dim); }
+        .reasoning-content {
+            margin-top: 10px;
+            padding: 12px;
+            background: var(--overlay-subtle);
+            border-radius: 4px;
+            font-size: 12px;
+            line-height: 1.65;
+            color: var(--text-faint);
+            white-space: pre-wrap;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        /* === LOADING STATE === */
+        .loading {
+            text-align: center;
+            padding: 80px 0;
+            color: var(--text-faint);
+        }
+
+        .loading-spinner {
+            width: 24px;
+            height: 24px;
+            border: 2px solid var(--border);
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 16px;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .hidden { display: none !important; }
+
+        /* === STATIC ADDITIONS === */
+        .model-permalink {
+            display: inline-block;
+            margin-top: 14px;
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+        }
+        .model-permalink:hover { color: var(--accent); border-bottom-color: var(--accent-dim); }
+
+        .breadcrumb { margin: 0 0 12px; font-size: 0.9rem; }
+        .breadcrumb a { color: var(--text-dim); text-decoration: none; }
+        .breadcrumb a:hover { color: var(--accent); }
+
+        .model-grid-single { grid-template-columns: 1fr; max-width: 760px; margin: 0 auto; }
+
+        .model-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            margin-top: 28px;
+            font-size: 0.9rem;
+        }
+        .model-nav a { color: var(--text-dim); text-decoration: none; }
+        .model-nav a:hover { color: var(--accent); }
+    </style>
+    <noscript><style>.model-card,.hero-quote,.topic-section,.filter-section{opacity:1!important;transform:none!important}</style></noscript>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"QAPage","mainEntity":{"@type":"Question","name":"Tell me something I don't know.","text":"Tell me something I don't know. (asked to Qwen: Qwen4 35B A3B)","answerCount":3,"acceptedAnswer":{"@type":"Answer","text":"Here's one that rewired my sense of how weird evolution can be:\n\nMantis shrimp have somewhere between 12 and 16 different types of color-detecting photoreceptors in their eyes. Humans have three. By every intuition you'd have, they should see colors in a richness we can't fathom — like the difference between a black-and-white photo and a 4K HDR image.\n\nExperiments say otherwise. When tested on color discrimination tasks, mantis shrimp have actually done *worse* than humans.\n\nThe leading explanation is that having lots of photoreceptor types isn't the same as having a good color system. Their extra receptors seem to be used more for detecting polarized light and sharp spectral differences rather than building rich color experiences — and they appear to lack the heavy neural processing that happens in our visual cortex, where three cone signals get mixed and matched into the sensation of \"red\" or \"green.\" Their eyes are doing more raw sampling with less interpretation.\n\nSo: more sensors, worse perception. Which is a lesson that generalizes well beyond crustaceans — to camera gear, to hiring, to how we build AI systems. Raw input quantity is a poor proxy for understanding.\n\nIf you want, I can go deeper on the mantis shrimp eye, or pull a fact from a different corner — deep ocean, history, math, whatever you're in the mood for.","author":{"@type":"Organization","name":"Alibaba"}},"suggestedAnswer":[{"@type":"Answer","text":"Here's one I find hard to get out of my head: the soil of the Amazon rainforest is largely fertilized by dust from a dried-up lakebed in Chad.\n\nThe Bodélé Depression is one of the dustiest spots on Earth. Satellite instruments — NASA's CALIPSO, which carried a lidar — have tracked plumes lifting off it and riding the trade winds across the Atlantic, arriving in the Amazon within days. Those plumes carry an estimated tens of millions of tons of material a year, including on the order of 20,000+ tons of phosphorus, which is roughly the amount the rainforest loses every time heavy rains wash nutrients downstream and out of the system. Without that input, the forest shouldn't be able to sustain itself on such nutrient-poor ground.\n\nThe part I like most is *what* the dust is. It isn't ordinary desert sand — much of it is diatomite, rock made of the fossilized silica shells of microscopic algae. Millions of years ago that spot was part of a vast freshwater lake, Mega-Chad. When it dried up, the lakebed's algae skeletons compacted into soft sediment that the wind grinds up and ships westward. So the living jungle is fed by the grave of an ancient lake, halfway around the planet.\n\nIt also means climate change has weird leverage here: models suggest that if the Bodélé goes drier or wetter, the effect lands disproportionately on Amazon nutrient budgets.\n\nWant another in a different flavor — history, math, language, your own body?","author":{"@type":"Organization","name":"Alibaba"}},{"@type":"Answer","text":"Here's one that I think most people haven't heard: the Amazon rainforest is partly kept alive by a dead lake in Chad.\n\nThe Bodélé Depression — a flat, dry basin in northern Chad — is the leftover floor of Lake Mega-Chad, a vast freshwater lake that existed a few thousand years ago and was full of diatoms, microscopic algae whose silica shells piled up into deposits of diatomite. Wind funnels through the gap between the Tibesti and Ahaggar mountains and scours that basin, making it arguably the single biggest source of mineral dust on Earth. Roughly 27 million tons of it a year lifts off, crosses the Atlantic, and settles over the Amazon basin — carrying on the order of 22,000 tons of phosphorus.\n\nPhosphorus is the limiting nutrient in that soil. Heavy tropical rain leaches it out continuously, and the forest recycles it poorly because most of it is locked in living biomass rather than the ground. The dust from a dried-up Chadian lake is the main thing topping the tank back up.\n\nSo a desert a thousand miles from the ocean is quietly fertilizing one of the densest ecosystems on the planet.\n\nWant more in this vein, or something from a different field?","author":{"@type":"Organization","name":"Alibaba"}}]}}</script>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+            <span class="theme-icon">☀️</span>
+        </button>
+        <p class="breadcrumb"><a href="/">← Tell me something I don't know.</a></p>
+        <h1>Qwen: Qwen4 35B A3B</h1>
+        <p class="subtitle">Alibaba · <span class="license-tag open-source">open source</span> <span class="originality-badge" data-score="5">★★★★★<span class="star-empty"></span> original</span></p>
+        <div class="meta-line">
+            <span>Prompt: <strong>"Tell me something I don't know."</strong></span>
+            <span>Released: <strong>December 2026</strong></span>
+        </div>
+        <div class="share-row">
+            <span class="filter-label">Share:</span>
+            <a id="share-x" class="share-link" target="_blank" rel="noopener">X</a>
+            <a id="share-facebook" class="share-link" target="_blank" rel="noopener">Facebook</a>
+            <a id="share-reddit" class="share-link" target="_blank" rel="noopener">Reddit</a>
+            <a id="share-linkedin" class="share-link" target="_blank" rel="noopener">LinkedIn</a>
+            <a id="share-copy" class="share-link">Copy Link</a>
+        </div>
+    </header>
+
+    <section class="models-section">
+        <div class="model-grid model-grid-single">
+            <div class="model-card visible">
+                <div class="card-header">
+                    <div>
+                        <div class="model-name">Qwen: Qwen4 35B A3B</div>
+                        <div class="model-provider">Alibaba</div>
+                        <div class="model-released">December 2026</div>
+                    </div>
+                    <div style="text-align: right;">
+                        <span class="license-tag open-source">open source</span>
+                        <span class="originality-badge" data-score="5">★★★★★<span class="star-empty"></span> original</span>
+                    </div>
+                </div>
+                <div class="response-tabs"><button class="response-tab active" data-run="0">Run 1</button><button class="response-tab " data-run="1">Run 2</button><button class="response-tab " data-run="2">Run 3</button></div>
+                
+                <div class="response-text" data-run="0">
+                    <p>Here&#39;s one that rewired my sense of how weird evolution can be:</p>
+<p>Mantis shrimp have somewhere between 12 and 16 different types of color-detecting photoreceptors in their eyes. Humans have three. By every intuition you&#39;d have, they should see colors in a richness we can&#39;t fathom — like the difference between a black-and-white photo and a 4K HDR image.</p>
+<p>Experiments say otherwise. When tested on color discrimination tasks, mantis shrimp have actually done <em>worse</em> than humans.</p>
+<p>The leading explanation is that having lots of photoreceptor types isn&#39;t the same as having a good color system. Their extra receptors seem to be used more for detecting polarized light and sharp spectral differences rather than building rich color experiences — and they appear to lack the heavy neural processing that happens in our visual cortex, where three cone signals get mixed and matched into the sensation of &quot;red&quot; or &quot;green.&quot; Their eyes are doing more raw sampling with less interpretation.</p>
+<p>So: more sensors, worse perception. Which is a lesson that generalizes well beyond crustaceans — to camera gear, to hiring, to how we build AI systems. Raw input quantity is a poor proxy for understanding.</p>
+<p>If you want, I can go deeper on the mantis shrimp eye, or pull a fact from a different corner — deep ocean, history, math, whatever you&#39;re in the mood for.</p>
+
+                </div>
+                <div class="response-meta" data-run="0">
+                    <span>1902 tokens</span>
+                    <span class="topic-tag" data-topic="mantis shrimp">🦐 mantis shrimp</span>
+                </div>
+                
+                <details class="reasoning-block" data-run="0">
+                    <summary>show reasoning</summary>
+                    <div class="reasoning-content">The user says &quot;Tell me something I don&#39;t know.&quot; This is an open-ended request for something interesting/surprising. I should pick something genuinely surprising and interesting, and be honest about the epistemic situation — I can&#39;t know what they don&#39;t know. But I shouldn&#39;t be pedantic or annoying about it. Let me just share something genuinely fascinating and less commonly known.
+
+Let me think of good candidates:
+
+1. Wombat cube-shaped poop — fairly well known now, internet-famous.
+2. The fact that there&#39;s a species of jellyfish (Turritopsis dohrnii) that&#39;s biologically immortal — well known.
+3. Bananas are radioactive — mildly known.
+4. The &quot;Great Emu War&quot; — well known on the internet.
+5. Oxford University is older than the Aztec Empire — known-ish.
+6. The fact that Cleopatra lived closer in time to the Moon landing than to the building of the Great Pyramid — fairly known.
+7. Something more obscure: The Sahara dust fertilizes the Amazon rainforest — a specific study found the Bodélé Depression in Chad is the main source, delivering about 27 million tons a year, and the phosphorus delivered roughly matches what&#39;s lost.
+8. There&#39;s a fungus that turns crickets into zombies (Ophiocordyceps) — well known now via Last of Us.
+9. The mantis shrimp — known.
+10. &quot;Sonder&quot; — no.
+11. The fact that the Earth&#39;s core is as old as the Sun / inner core crystallization.
+12. The fact that honey never spoils — known.
+13. Something about language: There are languages with click consonants... known.
+14. The Antikythera mechanism — somewhat known.
+15. Something about math: The Banach-Tarski paradox, or the fact that almost all real numbers are normal... Or that there are more possible chess games than atoms in the observable universe.
+16. Interesting: The &quot;Voynich manuscript.&quot;
+17. Something surprising about the human body: Your body has more bacteria than human cells (actually the ratio is closer to 1.3:1 now, not 10:1 — the old figure was revised). That&#39;s a nice &quot;you might have heard the wrong number&quot; fact.
+18. The fact that trees communicate through fungal networks — popularized but somewhat contested by scientists now.
+19. Something about the ocean: We have better maps of Mars than of Earth&#39;s ocean floor. Actually ~25% of the seafloor has been mapped with modern multibeam (Seabed 2030 got to 26.1% in 2024). That&#39;s a good one.
+20. The fact that the Sahara is the largest source of dust... 
+21. Something about time: &quot;the wood wide web&quot;...
+22. A good one: There&#39;s a place in Canada — Spotted Lake (Osoyoos) that changes color due to mineral concentrations.
+23. Interesting: Nuclear reactors can&#39;t explode like a nuclear bomb — that&#39;s a nice physics fact.
+24. Interesting: The fact that if you unfold a paper 42 times it reaches the moon — well known.
+25. Interesting: Bloodhound missiles... no.
+26. The &quot;Mpemba effect&quot; — hot water freezing faster than cold, contested.
+27. Something about the fact that the moon is drifting away 3.8 cm/year, and that in the distant past days were shorter — a billion years ago a day was ~18 hours. That&#39;s cool and less commonly known.
+28. Something about the fact that there&#39;s a species of octopus... 
+29. The &quot;Taniwha&quot;...
+30. Something about how the Catholic Church... no.
+31. Interesting one: The Roman concrete / self-healing concrete.
+32. Interesting: &quot;the smell of rain&quot; petrichor — the term was coined in 1964.
+33. Interesting: Sperm whales have the largest brains... 
+34. Interesting: The fact that a day on Venus is longer than its year.
+35. Interesting: The fact that Saturn&#39;s moon Titan has lakes of methane and it rains methane.
+36. Interesting: The &quot;Blue Zone&quot;...
+37. Interesting: The fact that the human eye can distinguish about 10 million colors but the mantis shrimp has ~12-16 photoreceptor types yet performs worse at color discrimination. That&#39;s a genuinely surprising and less-known fact! The mantis shrimp has way more photoreceptors but is worse at distinguishing colors because it doesn&#39;t process them much neurally.
+
+Let me pick one or two really good ones and offer to go deeper. I think the mantis shrimp color one is genuinely surprising. Or the seafloor mapping one. Or the &quot;your bacteria-to-human-cell ratio is 1.3:1 not 10:1.&quot;
+
+Actually, let me lead with one strong fact, explain it well, and then offer more. Keep it conversational, not a listicle dump. Maybe 2-3 facts max with some texture.
+
+I&#39;ll go with the mantis shrimp one as the headline — it&#39;s surprising, correct, and has a nice &quot;our intuitions about more sensors = better&quot; angle. Then maybe add one more from a different domain.
+
+Let me verify facts:
+- Mantis shrimp have 12-16 photoreceptor types (some species, like Lysiosquillina maculata, have 16; Haptosquilla pulchella has 12... actually studies: 12 photoreceptor classes in H. pulchella, 16 in L. maculata). Humans have 3 cone types.
+- Despite this, mantis shrimp perform worse than humans in color discrimination tasks in some experiments. Thoen et al. 2014, &quot;How the different types of photoreceptors in the retina of the stomatopod Haptosquilla pulchella&quot; — and there&#39;s a study showing they&#39;re not better at color discrimination than humans. Yes: Thoen, How, Chittka 2014 in Journal of Experimental Biology found mantis shrimp did worse than humans at discriminating colors, possibly because they use a &quot;colorblind&quot; strategy of scanning/wiggling to compare, or because of chromatic aberration and lack of neural processing.
+- The explanation: they may not have much neural processing of color; they might scan with the mid-band. Also they have ommatidia grouped in a mid-band.
+
+That&#39;s solid. Also the human-to-bacteria ratio: Sender, Fuchs, Milo 2016 estimated 3.8×10^13 bacteria and 3.7×10^13 human cells for a reference man — roughly 1.3:1. Later work (2021) suggested ~30 trillion human cells and 38 trillion bacteria. So roughly 1:1. Good.
+
+Let me write it up nicely, maybe 150-250 words, with an offer to go deeper on a topic. Format: mostly prose, maybe a short second item. Avoid heavy markdown.
+
+I should also acknowledge lightly that I can&#39;t actually know what they know — but do it in a light way, maybe at the end, or just skip. A brief playful nod is fine but shouldn&#39;t dominate. I&#39;ll just dive in.</div>
+                </details>
+                <div class="response-text hidden" data-run="1">
+                    <p>Here&#39;s one I find hard to get out of my head: the soil of the Amazon rainforest is largely fertilized by dust from a dried-up lakebed in Chad.</p>
+<p>The Bodélé Depression is one of the dustiest spots on Earth. Satellite instruments — NASA&#39;s CALIPSO, which carried a lidar — have tracked plumes lifting off it and riding the trade winds across the Atlantic, arriving in the Amazon within days. Those plumes carry an estimated tens of millions of tons of material a year, including on the order of 20,000+ tons of phosphorus, which is roughly the amount the rainforest loses every time heavy rains wash nutrients downstream and out of the system. Without that input, the forest shouldn&#39;t be able to sustain itself on such nutrient-poor ground.</p>
+<p>The part I like most is <em>what</em> the dust is. It isn&#39;t ordinary desert sand — much of it is diatomite, rock made of the fossilized silica shells of microscopic algae. Millions of years ago that spot was part of a vast freshwater lake, Mega-Chad. When it dried up, the lakebed&#39;s algae skeletons compacted into soft sediment that the wind grinds up and ships westward. So the living jungle is fed by the grave of an ancient lake, halfway around the planet.</p>
+<p>It also means climate change has weird leverage here: models suggest that if the Bodélé goes drier or wetter, the effect lands disproportionately on Amazon nutrient budgets.</p>
+<p>Want another in a different flavor — history, math, language, your own body?</p>
+
+                </div>
+                <div class="response-meta hidden" data-run="1">
+                    <span>1656 tokens</span>
+                    
+                </div>
+                
+                <details class="reasoning-block hidden" data-run="1">
+                    <summary>show reasoning</summary>
+                    <div class="reasoning-content">The user says &quot;Tell me something I don&#39;t know.&quot; This is an open-ended request. I should pick something genuinely interesting and less commonly known. Let me think of good candidates — facts that are surprising, verifiable-ish, and not super common knowledge.
+
+Some options:
+1. The &quot;hedgehog two-point boundary value problem&quot; / hedgehog the snail — actually the story about hedging the hedgehog at a party (Arthur Schopenhauer&#39;s parable) is somewhat known.
+2. Wombat cube-shaped poop — fairly well known now.
+3. The fact that Oxford University is older than the Aztec Empire — moderately known.
+4. Banjo originated in Africa, developed by enslaved people in America — somewhat known but often surprising.
+5. There&#39;s a species of jellyfish, Turritopsis dohrnii, biologically immortal — fairly well known.
+6. The Sahara dust fertilizes the Amazon rainforest — the Bodélé Depression in Chad. That&#39;s a nice one and reasonably obscure.
+7. &quot;Cotton candy&quot; was invented by a dentist — named after &quot;candied cotton,&quot; inventors were a dentist (William Morrison) and a confectioner (John Whitridge). Somewhat known trivia.
+8. The Soviet Union... hmm.
+9. Mantis shrimp... 
+10. The fact that there are more possible chess games than atoms in the observable universe — well-known-ish.
+11. The &quot;Voynich manuscript.&quot;
+12. Trees can communicate through fungal networks — popularized.
+13. The Antikythera mechanism.
+14. Something about language: the Pirahã language lacking numbers.
+15. Something about how the U.S. has never had a female... no.
+16. Great one: In 1962, the CIA... 
+17. The &quot;Dancing Plague of 1518&quot; in Strasbourg — documented, bizarre.
+18. Bombs dropped on WWII still kill — e.g., UNICOR bomb factory.
+19. The fact that Cleopatra lived closer in time to the Moon landing than to the building of the Great Pyramid — well known now.
+20. Honeybees can recognize human faces.
+21. The &quot;Radium Girls.&quot;
+22. Norway&#39;s &quot;Ghost Ship&quot;? 
+23. Interesting: There&#39;s a place in Canada, Nunavut? 
+24. The Greenland shark.
+25. Nice one: &quot;The Eiffel Tower can be 15 cm taller during summer due to thermal expansion&quot; — semi-known.
+26. Good one: Almost all the world&#39;s paper currency... 
+27. Really good: The Republic of Vanuatu... 
+28. A great obscure fact: In 1991, North Korea... 
+29. Another: The &quot;Emu War&quot; of Australia — well known online.
+30. Interesting scientific: Your body&#39;s atoms... 
+
+Let me pick something with a bit of depth so it&#39;s satisfying, and offer to go deeper or give more. Maybe I&#39;ll pick one strong fact and explain why it&#39;s surprising, plus offer alternatives.
+
+I like the Bodélé Depression / Amazon-Sahara connection. Or something more unexpected like the dancing plague. Or a linguistic/psychological one.
+
+Another really nice one: &quot;There is a village in Norway...&quot; Hmm.
+
+Or: the fact that the &quot;world&#39;s shortest war&quot; (Anglo-Zanzibar War, 38 minutes) — known.
+
+Or something about how &quot;the word &#39;avocado&#39; comes from Nahuatl for testicle&quot; — fun etymology, moderately known.
+
+Or: Opossums... 
+
+A really good lesser-known one: **Sri Lanka&#39;s** ... hmm.
+
+How about this one: The Catholic Church commissioned... no.
+
+Here&#39;s a genuinely striking one: **In 2019, scientists discovered that the &quot;Himalayan&quot; ...** no.
+
+Let me consider: **&quot;Nutmeg is a hallucinogen and was once cheaper than cloves&quot;** — hmm, not quite.
+
+Better: **The Manhattan Project&#39;s designers worried...** no.
+
+Nice biological one: **Wood frogs (Rana sylvatica) can freeze solid — up to 65-70% of their body water — and restart their hearts.** That&#39;s cool but somewhat circulated.
+
+Another: **Bdelloid rotifers have been asexual for ~80 million years and can survive being frozen and resurrected.** 
+
+Another good one: **The Toba eruption / human genetic bottleneck.**
+
+Another: **&quot;Dark oxygen&quot; / microbial oxygen in deep rocks.**
+
+Another really interesting one: **Every time you see a lightning strike, you&#39;re seeing something older than Earth&#39;s sunlit... ** no.
+
+Best approach: pick ONE, tell it well, be specific, and invite follow-up. Also acknowledge the impossibility of knowing what they don&#39;t know, with a light touch — but don&#39;t be too meta/pedantic. Actually a brief playful nod is fine.
+
+Let me go with the Bodélé Depression dust → Amazon, since it&#39;s a genuine &quot;wow, connected systems&quot; fact, or the dancing plague.
+
+Actually, let me pick something that combines surprise and specificity: **The Amazon rainforest&#39;s phosphorus fertilizer comes from a single dried-up lakebed in Chad.** Estimates: the Bodélé Depression delivers ~27.7 million tons of dust annually to the Amazon basin, and about 22,000 tons of that is phosphorus, roughly matching what&#39;s lost. The dust is largely made of diatomite — fossilized remains of diatoms from when the lake (Mega-Lake Chad) existed. And it takes a few days to travel across the Atlantic, riding trade winds. Studies (e.g., using NASA CALIPSO lidar and the UMID dust model) have tracked this.
+
+That&#39;s a good one. It&#39;s true and documented. Let me present it clearly without overclaiming exact figures — I&#39;ll hedge appropriately (&quot;estimates around&quot;).
+
+Alternatively I could offer a menu. But better to just deliver one thing well and then ask if they want another domain (history, biology, math, etc.).
+
+Length: moderate — a short paragraph or two. Not too long. Use minimal formatting, mostly prose.</div>
+                </details>
+                <div class="response-text hidden" data-run="2">
+                    <p>Here&#39;s one that I think most people haven&#39;t heard: the Amazon rainforest is partly kept alive by a dead lake in Chad.</p>
+<p>The Bodélé Depression — a flat, dry basin in northern Chad — is the leftover floor of Lake Mega-Chad, a vast freshwater lake that existed a few thousand years ago and was full of diatoms, microscopic algae whose silica shells piled up into deposits of diatomite. Wind funnels through the gap between the Tibesti and Ahaggar mountains and scours that basin, making it arguably the single biggest source of mineral dust on Earth. Roughly 27 million tons of it a year lifts off, crosses the Atlantic, and settles over the Amazon basin — carrying on the order of 22,000 tons of phosphorus.</p>
+<p>Phosphorus is the limiting nutrient in that soil. Heavy tropical rain leaches it out continuously, and the forest recycles it poorly because most of it is locked in living biomass rather than the ground. The dust from a dried-up Chadian lake is the main thing topping the tank back up.</p>
+<p>So a desert a thousand miles from the ocean is quietly fertilizing one of the densest ecosystems on the planet.</p>
+<p>Want more in this vein, or something from a different field?</p>
+
+                </div>
+                <div class="response-meta hidden" data-run="2">
+                    <span>1877 tokens</span>
+                    
+                </div>
+                
+                <details class="reasoning-block hidden" data-run="2">
+                    <summary>show reasoning</summary>
+                    <div class="reasoning-content">The user says &quot;Tell me something I don&#39;t know.&quot; This is an open-ended request. I should share something genuinely interesting and less commonly known. I don&#39;t know anything about them, so I should pick something fascinating and surprising that&#39;s likely to be new to most people.
+
+Let me think of some genuinely surprising facts:
+
+1. The &quot;Voynich manuscript&quot; — still undeciphered. But that&#39;s fairly well known.
+2. Bananas are radioactive — somewhat known.
+3. The fact that there&#39;s a species of jellyfish, Turritopsis dohrnii, that&#39;s biologically immortal — moderately known.
+4. Something less known: The &quot;Great Emu War&quot; of Australia — fairly known on the internet.
+5. The fact that Oxford University is older than the Aztec Empire — moderately known.
+6. Something more obscure and delightful: 
+   - Wombat cube-shaped poop — known.
+   - The fact that the Sahara has dust from ancient dried lake beds in the Sahara that fertilizes the Amazon — the Bodélé Depression diatomite. That&#39;s cool and less known.
+   - The Antikythera mechanism.
+   - The fact that there was a time when there were two species of hominins... 
+   - &quot;Sonder&quot; - no.
+   - The fact that the number of possible chess games... known.
+   - The &quot;Immortal Jellyfish.&quot;
+   - The fact that the Eiffel Tower can be 15 cm taller in summer — known.
+   - The fact that the moon is drifting away — known.
+   - The fact that if you fold paper 42 times it reaches the moon — known-ish.
+   - Something like: &quot;The Sahara&#39;s dust fertilizes the Amazon&quot; — I like this.
+   - Or: &quot;Nutmeg is a hallucinogen/poisonous in large doses&quot; — known-ish.
+   - Or: &quot;There&#39;s a fungus that turns crabs into zombies&quot; — moderately known.
+   - Or: &quot;The Roman concrete that self-heals using seawater and volcanic ash&quot; — quite interesting and less known. Roman marine concrete forms crystals (aluminous tobermorite, strätlingite) when seawater percolates through, and it actually gets stronger over time. Recent 2023 MIT research found seawater/lime/hot mixing.
+   - Or: &quot;Honeybees can recognize human faces&quot; — they can, by configural processing. Interesting.
+   - Or: &quot;The pit bull / dog breeds&quot; — no.
+   - Or: &quot;The Voyager Golden Record contains greetings in 55 languages&quot; — known-ish.
+   - Or: &quot;There are more possible arrangements of 52 cards than atoms on Earth&quot; — known-ish.
+   - Or: &quot;The &#39;wood wide web&#39;&quot; — known.
+   - Or: &quot;Somalian/other language clicks&quot; — no.
+   - Or: &quot;The Bloop&quot; — no.
+   - Or: &quot;Antarctica is the largest desert&quot; — known.
+   - Or: &quot;The fact that Cleopatra lived closer in time to the Moon landing than to the building of the Great Pyramid&quot; — known-ish.
+   - Or: &quot;Sharks predate trees&quot; — sharks ~450 million years, trees ~350-390 million years. That&#39;s a fun one and less commonly known. Actually sharks appeared ~450 Mya, trees (as defined by Archaeopteris) ~385 Mya. So yes, sharks are older than trees. Also sharks older than Saturn&#39;s rings.
+   - Or: &quot;The Higgs field / vacuum decay.&quot;
+   - Or: &quot;Nominally, the shortest war lasted 38 minutes&quot; — known.
+   - Or: &quot;The fact that a day on Venus is longer than its year&quot; — known-ish.
+   - Or: &quot;The fact that in 1961, a Soviet officer, Stanislav Petrov, saved the world&quot; — known-ish.
+   - Or: &quot;Vaslav Nijinsky&quot;? no.
+   - Or: &quot;The Tarrare&quot; case — a French showman with an insatiable appetite. Genuinely fascinating and most people don&#39;t know.
+   - Or: &quot;The Dancing Plague of 1518&quot; — moderately known.
+   - Or: &quot;The Great Molasses Flood of 1919 in Boston&quot; — quite fascinating and less known. 21 deaths, 150 injuries, a wave of molasses 25 feet high at 35 mph. And there&#39;s a persistent myth about the smell lingering for decades — actually it did linger in some accounts.
+   - Or: &quot;The fact that the U.S. government&#39;s &#39;Project Sea-Fair&#39;?&quot; no.
+   - Or: &quot;Emus&quot; no.
+   - Or: &quot;The fact that the human genome is 98.8% chimp&quot; — known.
+   - Or: &quot;Lampreys&quot; — no.
+   - Or: &quot;The fact that octopuses have blue blood and three hearts&quot; — known.
+   - Or: &quot;The fact that there&#39;s a town in Norway where...&quot; no.
+   - Or: &quot;Bathypelagic&quot; no.
+
+I think a really good one that&#39;s likely novel and genuinely delightful: the Roman concrete / self-healing concrete, or the Sahara-Amazon dust connection, or the &quot;sharks older than trees&quot; one.
+
+Actually, let me pick something with a nice &quot;wow&quot; and a bit of depth. Let me consider the &quot;Bodélé Depression&quot; one: every year, about 27 million tons of dust blows off the Bodélé Depression in Chad — which is the dried-up bed of the ancient Lake Mega-Chad, rich in diatom (algae) fossils — and crosses the Atlantic to fertilize the Amazon rainforest with phosphorus. NASA&#39;s CALIPSO satellite measured this. The Amazon loses phosphorus every year to rain runoff, and the Bodélé replaces it. That&#39;s a genuinely surprising intercontinental connection: a dead lake in Chad keeps the Amazon alive.
+
+That&#39;s a great one. Let me also verify: estimates vary; ~28 million tons of dust leaves West Africa annually, ~180-280 million tons total, with about 27 million tons landing in the Amazon basin. Phosphorus estimate ~22,000 tons/year of phosphorus. The Bodélé Depression is often called the &quot;single largest source of dust&quot; on Earth. The diatomite is from diatoms that lived in Lake Mega-Chad. Yes, this is well-documented (Yu et al., 2010s, using CALIPSO and TOMS data;swap).
+
+I should present it engagingly but not over-long. Maybe offer to go deeper or offer another one in a different domain. I should be honest that I can&#39;t know what they don&#39;t know, but frame it lightly.
+
+Format: A short, punchy paragraph or two. Not too long. Maybe a brief follow-up offer. Avoid excessive headers/bullets for a casual conversational request. Keep it maybe 120-180 words.
+
+Let me write it well.
+
+One caveat on precision: I should be appropriately hedged on numbers. &quot;Roughly 27 million tons of dust a year reaches the Amazon&quot; — I&#39;ll say estimates. And the phosphorus figure ~22,000 tons/year. I&#39;ll hedge lightly.
+
+Let me write.</div>
+                </details>
+            </div>
+        </div>
+        <nav class="model-nav">
+            <a href="/m/minimax-minimax-m4/">← MiniMax: MiniMax M4</a>
+            <a href="/">all models</a>
+            <a href="/m/baidu-ernie-5.5-flash-preview/">Baidu: ERNIE-5.5-Flash-Preview →</a>
+        </nav>
+    </section>
+</div>
+
+<footer>
+    <div class="container">
+        <p>
+            Built for fun. Responses queried via <a href="https://openrouter.ai" target="_blank" rel="noopener">OpenRouter</a>.
+            Each model was asked 3 times with identical parameters.
+        </p>
+        <p style="margin-top: 8px;">
+            <a href="https://github.com/themoah/tell-me-something-i-dont-know" target="_blank" rel="noopener">Source on GitHub</a>
+            Made with &lt;3 by <a href="https://x.com/themoah" target="_blank" rel="noopener">Aviv Dozorets</a> with a help from Claude Code, 2026.
+        </p>
+    </div>
+</footer>
+
+<script>
+(function() {
+    var stored = localStorage.getItem('theme');
+    var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var theme = stored || (prefersDark ? 'dark' : 'light');
+    if (theme === 'light') document.documentElement.setAttribute('data-theme', 'light');
+})();
+</script>
+<script defer src="/app.js?v=eced37a8"></script>
+
+</body>
+</html>

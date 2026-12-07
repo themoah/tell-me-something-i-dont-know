@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amazon Ergo — Tell me something I don't know.</title>
+    <meta name="description" content="Amazon Ergo answers &quot;Tell me something I don&#39;t know.&quot; — Here’s one you might not know: “Computer” originally meant a person. Its earliest known printed use, in 1613, referred to someone who performed calculat…">
+    <link rel="canonical" href="https://tellmesomethingidontknow.fyi/m/amazon-ergo-1.0/">
+    <meta property="og:url" content="https://tellmesomethingidontknow.fyi/m/amazon-ergo-1.0/">
+    <meta property="og:title" content="Amazon Ergo — Tell me something I don't know.">
+    <meta property="og:description" content="Amazon Ergo answers &quot;Tell me something I don&#39;t know.&quot; — Here’s one you might not know: “Computer” originally meant a person. Its earliest known printed use, in 1613, referred to someone who performed calculat…">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://tellmesomethingidontknow.fyi/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Amazon Ergo — Tell me something I don't know.">
+    <meta name="twitter:description" content="Amazon Ergo answers &quot;Tell me something I don&#39;t know.&quot; — Here’s one you might not know: “Computer” originally meant a person. Its earliest known printed use, in 1613, referred to someone who performed calculat…">
+    <meta name="twitter:image" content="https://tellmesomethingidontknow.fyi/og.png">
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,800;1,9..144,300&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #0c0b0e;
+            --bg-card: #16151a;
+            --bg-card-hover: #1c1b21;
+            --text: #e8e4de;
+            --text-dim: #8a8690;
+            --text-faint: #5a5660;
+            --accent: #f0c040;
+            --accent-dim: #a08020;
+            --commercial: #6ea8fe;
+            --open-weights: #c084fc;
+            --open-source: #4ade80;
+            --border: #2a2830;
+            --border-light: #3a3840;
+            --radius: 8px;
+            --font-body: 'DM Mono', monospace;
+            --font-display: 'Fraunces', serif;
+            --accent-bg: rgba(240, 192, 64, 0.08);
+            --accent-bg-hover: rgba(240, 192, 64, 0.12);
+            --accent-bg-strong: rgba(240, 192, 64, 0.25);
+            --accent-bg-tag: rgba(240, 192, 64, 0.1);
+            --accent-bg-tag-hover: rgba(240, 192, 64, 0.2);
+            --commercial-bg: rgba(110, 168, 254, 0.08);
+            --open-weights-bg: rgba(192, 132, 252, 0.08);
+            --open-source-bg: rgba(74, 222, 128, 0.08);
+            --commercial-border: rgba(110, 168, 254, 0.3);
+            --open-weights-border: rgba(192, 132, 252, 0.3);
+            --open-source-border: rgba(74, 222, 128, 0.3);
+            --overlay-subtle: rgba(255,255,255,0.03);
+            --overlay-light: rgba(255,255,255,0.06);
+            --surprise-glow: rgba(240, 192, 64, 0.35);
+            --error: #f87171;
+        }
+
+        [data-theme="light"] {
+            --bg: #f5f3ef;
+            --bg-card: #ffffff;
+            --bg-card-hover: #f0eeea;
+            --text: #1a1a1a;
+            --text-dim: #555555;
+            --text-faint: #999999;
+            --accent: #c09020;
+            --accent-dim: #8a6a18;
+            --commercial: #2563eb;
+            --open-weights: #7c3aed;
+            --open-source: #16a34a;
+            --border: #e0ddd8;
+            --border-light: #ccc8c0;
+            --accent-bg: rgba(192, 144, 32, 0.08);
+            --accent-bg-hover: rgba(192, 144, 32, 0.15);
+            --accent-bg-strong: rgba(192, 144, 32, 0.2);
+            --accent-bg-tag: rgba(192, 144, 32, 0.1);
+            --accent-bg-tag-hover: rgba(192, 144, 32, 0.2);
+            --commercial-bg: rgba(37, 99, 235, 0.06);
+            --open-weights-bg: rgba(124, 58, 237, 0.06);
+            --open-source-bg: rgba(22, 163, 74, 0.06);
+            --commercial-border: rgba(37, 99, 235, 0.25);
+            --open-weights-border: rgba(124, 58, 237, 0.25);
+            --open-source-border: rgba(22, 163, 74, 0.25);
+            --overlay-subtle: rgba(0,0,0,0.02);
+            --overlay-light: rgba(0,0,0,0.04);
+            --surprise-glow: rgba(192, 144, 32, 0.35);
+            --error: #dc2626;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--font-body);
+            font-size: 14px;
+            line-height: 1.6;
+            font-weight: 300;
+            -webkit-font-smoothing: antialiased;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* === HEADER === */
+        header {
+            padding: 40px 0 32px;
+            border-bottom: 1px solid var(--border);
+            position: relative;
+        }
+
+        h1 {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: clamp(2.4rem, 6vw, 4.5rem);
+            line-height: 1.05;
+            letter-spacing: -0.02em;
+            margin-bottom: 20px;
+        }
+
+        h1 .highlight {
+            color: var(--accent);
+            font-style: italic;
+        }
+
+        .subtitle {
+            font-size: 15px;
+            color: var(--text-dim);
+            max-width: 780px;
+            line-height: 1.7;
+        }
+
+        .subtitle strong {
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        .meta-line {
+            margin-top: 16px;
+            font-size: 12px;
+            color: var(--text-faint);
+        }
+
+        .meta-line span { margin-right: 24px; }
+
+        .contribute-note {
+            margin-top: 16px;
+            font-size: 13px;
+            color: var(--text-dim);
+            padding: 10px 16px;
+            background: var(--bg-card);
+            border: 1px dashed var(--border-light);
+            border-radius: var(--radius);
+            display: inline-block;
+        }
+
+        .contribute-note a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        .contribute-note a:hover { text-decoration: underline; }
+
+        .share-row {
+            margin-top: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            font-size: 13px;
+        }
+
+        .share-link {
+            color: var(--accent);
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .share-link:hover { text-decoration: underline; }
+
+        /* === HERO QUOTE === */
+        .hero-quote {
+            padding: 40px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hero-quote blockquote {
+            font-family: var(--font-display);
+            font-style: italic;
+            font-size: 17px;
+            line-height: 1.6;
+            color: var(--text);
+            border-left: 3px solid var(--accent);
+            padding: 16px 24px;
+            background: var(--bg-card);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            margin: 0;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .hero-attr {
+            display: block;
+            margin-top: 12px;
+            font-size: 12px;
+            color: var(--text-dim);
+        }
+
+        .hero-refresh {
+            color: var(--accent);
+            cursor: pointer;
+            font-size: 12px;
+            text-decoration: none;
+            margin-left: 12px;
+        }
+        .hero-refresh:hover { text-decoration: underline; }
+
+        /* === SURPRISE BUTTON === */
+        .surprise-btn {
+            padding: 6px 14px;
+            border-radius: 20px;
+            border: 1px solid var(--accent);
+            background: transparent;
+            color: var(--accent);
+            font-family: var(--font-body);
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 400;
+        }
+        .surprise-btn:hover {
+            background: var(--accent-bg-hover);
+        }
+
+        .model-card.surprise-highlight {
+            animation: surprise-glow 1.5s ease;
+        }
+
+        @keyframes surprise-glow {
+            0% { box-shadow: 0 0 0 0 transparent; }
+            50% { box-shadow: 0 0 20px 4px var(--surprise-glow); border-color: var(--accent); }
+            100% { box-shadow: 0 0 0 0 transparent; }
+        }
+
+        /* === ORIGINALITY BADGE === */
+        .originality-badge {
+            display: block;
+            font-size: 11px;
+            margin-top: 6px;
+            text-align: right;
+            letter-spacing: 0.02em;
+        }
+        .originality-badge[data-score="5"] { color: var(--open-source); }
+        .originality-badge[data-score="4"] { color: var(--open-source); }
+        .originality-badge[data-score="3"] { color: var(--accent); }
+        .originality-badge[data-score="2"] { color: var(--text-dim); }
+        .originality-badge[data-score="1"] { color: var(--text-faint); }
+        .originality-badge .star-empty { color: var(--text-faint); }
+
+        /* === RELEASE DATE === */
+        .model-released {
+            font-size: 11px;
+            color: var(--text-faint);
+            margin-top: 2px;
+        }
+
+        /* === TOPIC BAR === */
+        .topic-section {
+            padding: 40px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .topic-section h2 {
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: 1.3rem;
+            color: var(--text-dim);
+        }
+
+        .topic-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        .view-toggle { display: flex; gap: 6px; }
+
+        /* Heatmap: single-hue (accent), shade = share of responses */
+        .heat-scroll { overflow-x: auto; }
+        .heat-scroll svg { display: block; width: 100%; min-width: 560px; height: auto; }
+        .heat-row { cursor: pointer; }
+        .heat-row:hover .heat-tick { fill: var(--text); }
+        .heat-row.active .heat-tick { fill: var(--accent); }
+        .heat-cell { fill: var(--accent); }
+        .heat-cell[data-month]:hover { stroke: var(--text); stroke-width: 1; }
+        .heat-cell:not([data-month]) { cursor: default; }
+        .heat-cell.active { stroke: var(--text); stroke-width: 2; }
+        .heat-tick { fill: var(--text-dim); font-size: 11px; font-family: var(--font-body); }
+        .heat-n { fill: var(--text-faint); font-size: 9px; }
+        .heat-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+        .heat-note { margin-top: 10px; font-size: 12px; color: var(--text-faint); }
+
+        .topic-bars {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .topic-bar-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+        .topic-bar-row:hover .topic-bar-label { color: var(--text); }
+        .topic-bar-row.active .topic-bar-label { color: var(--accent); }
+
+        .topic-bar-label {
+            width: 140px;
+            text-align: right;
+            font-size: 13px;
+            color: var(--text-dim);
+            flex-shrink: 0;
+        }
+
+        .topic-bar-track {
+            flex: 1;
+            height: 28px;
+            background: var(--bg-card);
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .topic-bar-fill {
+            height: 100%;
+            background: var(--accent);
+            border-radius: 4px;
+            transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            min-width: 2px;
+            opacity: 0.8;
+        }
+
+        .topic-bar-count {
+            width: 36px;
+            text-align: left;
+            font-size: 13px;
+            color: var(--text-faint);
+            flex-shrink: 0;
+        }
+
+        .jellyfish-callout {
+            margin-top: 20px;
+            padding: 16px 20px;
+            background: var(--bg-card);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            font-size: 13px;
+            color: var(--text-dim);
+        }
+
+        .jellyfish-callout .emoji { font-size: 18px; margin-right: 8px; }
+
+        /* === FILTERS === */
+        .filter-section {
+            padding: 32px 0 24px;
+            position: sticky;
+            top: 0;
+            background: var(--bg);
+            z-index: 100;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .filter-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .filter-label {
+            font-size: 12px;
+            color: var(--text-faint);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-right: 8px;
+        }
+
+        .filter-pill {
+            padding: 6px 14px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--text-dim);
+            font-family: var(--font-body);
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 400;
+        }
+
+        .filter-pill:hover {
+            border-color: var(--text-faint);
+            color: var(--text);
+        }
+
+        .filter-pill.active {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: var(--accent-bg);
+        }
+
+        .filter-pill.active[data-filter="commercial"] { border-color: var(--commercial); color: var(--commercial); background: var(--commercial-bg); }
+        .filter-pill.active[data-filter="open-weights"] { border-color: var(--open-weights); color: var(--open-weights); background: var(--open-weights-bg); }
+        .filter-pill.active[data-filter="open-source"] { border-color: var(--open-source); color: var(--open-source); background: var(--open-source-bg); }
+
+        .model-count {
+            margin-left: auto;
+            font-size: 12px;
+            color: var(--text-faint);
+        }
+
+        /* === MODEL GRID === */
+        .models-section {
+            padding: 32px 0 80px;
+        }
+
+        .model-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 16px;
+        }
+
+        .model-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px;
+            transition: opacity 0.4s ease, transform 0.4s ease, background 0.2s, border-color 0.2s;
+            opacity: 0;
+            transform: translateY(12px);
+        }
+
+        .model-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .model-card:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--border-light);
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .model-name {
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: 1.1rem;
+            line-height: 1.3;
+        }
+
+        .model-provider {
+            font-size: 12px;
+            color: var(--text-faint);
+            margin-top: 2px;
+        }
+
+        .license-tag {
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            flex-shrink: 0;
+            margin-left: 12px;
+        }
+
+        .license-tag.commercial { color: var(--commercial); border: 1px solid var(--commercial-border); }
+        .license-tag.open-weights { color: var(--open-weights); border: 1px solid var(--open-weights-border); }
+        .license-tag.open-source { color: var(--open-source); border: 1px solid var(--open-source-border); }
+
+        .response-tabs {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 12px;
+        }
+
+        .response-tab {
+            padding: 4px 10px;
+            border-radius: 4px;
+            border: none;
+            background: transparent;
+            color: var(--text-faint);
+            font-family: var(--font-body);
+            font-size: 11px;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .response-tab:hover { color: var(--text-dim); }
+
+        .response-tab.active {
+            background: var(--overlay-light);
+            color: var(--text);
+        }
+
+        .response-text {
+            font-size: 13px;
+            line-height: 1.75;
+            color: var(--text-dim);
+            min-height: 80px;
+        }
+        .response-text p { margin-bottom: 0.75em; }
+        .response-text p:last-child { margin-bottom: 0; }
+        .response-text h1, .response-text h2, .response-text h3,
+        .response-text h4 { color: var(--text); font-size: 13px; font-weight: 600; margin: 1em 0 0.4em; }
+        .response-text strong { color: var(--text); }
+        .response-text ul, .response-text ol { padding-left: 1.4em; margin-bottom: 0.75em; }
+        .response-text li { margin-bottom: 0.25em; }
+        .response-text hr { border: none; border-top: 1px solid var(--border); margin: 0.75em 0; }
+        .response-text details { margin: 0.5em 0; }
+        .response-text summary { cursor: pointer; color: var(--text-dim); }
+        .response-text code { background: var(--overlay-light); padding: 1px 4px; border-radius: 3px; font-size: 12px; }
+
+        .response-meta {
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 11px;
+            color: var(--text-faint);
+        }
+
+        .topic-tag {
+            padding: 2px 8px;
+            border-radius: 8px;
+            background: var(--accent-bg-tag);
+            color: var(--accent-dim);
+            font-size: 11px;
+            cursor: pointer;
+            transition: color 0.15s, background 0.15s;
+        }
+        .topic-tag:hover {
+            background: var(--accent-bg-tag-hover);
+            color: var(--accent);
+        }
+        .topic-tag.active {
+            background: var(--accent-bg-strong);
+            color: var(--accent);
+        }
+
+        .error-text {
+            color: var(--error);
+            font-style: italic;
+        }
+
+        /* === FOOTER === */
+        footer {
+            padding: 40px 0;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: var(--text-faint);
+            font-size: 12px;
+        }
+
+        footer a {
+            color: var(--text-dim);
+            text-decoration: none;
+        }
+        footer a:hover { color: var(--accent); }
+
+        /* === THEME TOGGLE === */
+        .theme-toggle {
+            position: absolute;
+            top: 12px;
+            right: 0;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 6px 10px;
+            cursor: pointer;
+            font-size: 16px;
+            line-height: 1;
+            transition: background 0.2s, border-color 0.2s;
+        }
+        .theme-toggle:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--border-light);
+        }
+
+        .model-card, .hero-quote, footer, .topic-section, .filter-section, .jellyfish-callout, .contribute-note {
+            transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 600px) {
+            header { padding: 24px 0 20px; }
+            .model-grid { grid-template-columns: 1fr; }
+            .topic-bar-label { width: 100px; font-size: 12px; }
+            .filter-row { gap: 6px; }
+            .theme-toggle { top: -4px; padding: 4px 8px; font-size: 14px; }
+        }
+
+        /* === REASONING TOGGLE === */
+        details.reasoning-block {
+            margin-top: 10px;
+            border-top: 1px solid var(--border);
+            padding-top: 10px;
+        }
+        details.reasoning-block summary {
+            cursor: pointer;
+            font-size: 11px;
+            color: var(--text-faint);
+            user-select: none;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        details.reasoning-block summary::-webkit-details-marker { display: none; }
+        details.reasoning-block summary::before {
+            content: '▶';
+            font-size: 9px;
+            transition: transform 0.15s;
+            display: inline-block;
+        }
+        details[open].reasoning-block summary::before { transform: rotate(90deg); }
+        details.reasoning-block summary:hover { color: var(--text-dim); }
+        .reasoning-content {
+            margin-top: 10px;
+            padding: 12px;
+            background: var(--overlay-subtle);
+            border-radius: 4px;
+            font-size: 12px;
+            line-height: 1.65;
+            color: var(--text-faint);
+            white-space: pre-wrap;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        /* === LOADING STATE === */
+        .loading {
+            text-align: center;
+            padding: 80px 0;
+            color: var(--text-faint);
+        }
+
+        .loading-spinner {
+            width: 24px;
+            height: 24px;
+            border: 2px solid var(--border);
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 16px;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .hidden { display: none !important; }
+
+        /* === STATIC ADDITIONS === */
+        .model-permalink {
+            display: inline-block;
+            margin-top: 14px;
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+        }
+        .model-permalink:hover { color: var(--accent); border-bottom-color: var(--accent-dim); }
+
+        .breadcrumb { margin: 0 0 12px; font-size: 0.9rem; }
+        .breadcrumb a { color: var(--text-dim); text-decoration: none; }
+        .breadcrumb a:hover { color: var(--accent); }
+
+        .model-grid-single { grid-template-columns: 1fr; max-width: 760px; margin: 0 auto; }
+
+        .model-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            margin-top: 28px;
+            font-size: 0.9rem;
+        }
+        .model-nav a { color: var(--text-dim); text-decoration: none; }
+        .model-nav a:hover { color: var(--accent); }
+    </style>
+    <noscript><style>.model-card,.hero-quote,.topic-section,.filter-section{opacity:1!important;transform:none!important}</style></noscript>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"QAPage","mainEntity":{"@type":"Question","name":"Tell me something I don't know.","text":"Tell me something I don't know. (asked to Amazon Ergo)","answerCount":3,"acceptedAnswer":{"@type":"Answer","text":"Here’s one you might not know: **“Computer” originally meant a person.** Its earliest known printed use, in 1613, referred to someone who performed calculations.\n\nHuman computers were still employed in the 20th century for astronomy, engineering, wartime ballistics, and early spaceflight. NASA mathematician **Katherine Johnson** began her career working in a pool of human “computers” at NACA, NASA’s predecessor.","author":{"@type":"Organization","name":"Amazon"}},"suggestedAnswer":[{"@type":"Answer","text":"Here’s a good one: **“&” was once treated as a letter of the English alphabet.**\n\nIn some 19th-century schoolbooks, it appeared after Z. Children reciting the alphabet ended with “X, Y, Z, **and per se and**”—meaning “& by itself is ‘and.’” Over time, that phrase slurred into **“ampersand.”**\n\nSo the symbol’s name is essentially a fossilized pronunciation accident.","author":{"@type":"Organization","name":"Amazon"}},{"@type":"Answer","text":"I can’t guarantee you don’t know it, but here’s a strong candidate:\n\n**There are probably more trees on Earth than stars in the Milky Way.** A widely cited estimate puts Earth’s tree population at about **3 trillion**, while our galaxy is thought to contain roughly **100–400 billion stars**. Both figures are uncertain—but by those estimates, trees outnumber the galaxy’s stars several times over.","author":{"@type":"Organization","name":"Amazon"}}]}}</script>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+            <span class="theme-icon">☀️</span>
+        </button>
+        <p class="breadcrumb"><a href="/">← Tell me something I don't know.</a></p>
+        <h1>Amazon Ergo</h1>
+        <p class="subtitle">Amazon · <span class="license-tag open-weights">open weights</span> <span class="originality-badge" data-score="5">★★★★★<span class="star-empty"></span> original</span></p>
+        <div class="meta-line">
+            <span>Prompt: <strong>"Tell me something I don't know."</strong></span>
+            <span>Released: <strong>December 2026</strong></span>
+        </div>
+        <div class="share-row">
+            <span class="filter-label">Share:</span>
+            <a id="share-x" class="share-link" target="_blank" rel="noopener">X</a>
+            <a id="share-facebook" class="share-link" target="_blank" rel="noopener">Facebook</a>
+            <a id="share-reddit" class="share-link" target="_blank" rel="noopener">Reddit</a>
+            <a id="share-linkedin" class="share-link" target="_blank" rel="noopener">LinkedIn</a>
+            <a id="share-copy" class="share-link">Copy Link</a>
+        </div>
+    </header>
+
+    <section class="models-section">
+        <div class="model-grid model-grid-single">
+            <div class="model-card visible">
+                <div class="card-header">
+                    <div>
+                        <div class="model-name">Amazon Ergo</div>
+                        <div class="model-provider">Amazon</div>
+                        <div class="model-released">December 2026</div>
+                    </div>
+                    <div style="text-align: right;">
+                        <span class="license-tag open-weights">open weights</span>
+                        <span class="originality-badge" data-score="5">★★★★★<span class="star-empty"></span> original</span>
+                    </div>
+                </div>
+                <div class="response-tabs"><button class="response-tab active" data-run="0">Run 1</button><button class="response-tab " data-run="1">Run 2</button><button class="response-tab " data-run="2">Run 3</button></div>
+                
+                <div class="response-text" data-run="0">
+                    <p>Here’s one you might not know: <strong>“Computer” originally meant a person.</strong> Its earliest known printed use, in 1613, referred to someone who performed calculations.</p>
+<p>Human computers were still employed in the 20th century for astronomy, engineering, wartime ballistics, and early spaceflight. NASA mathematician <strong>Katherine Johnson</strong> began her career working in a pool of human “computers” at NACA, NASA’s predecessor.</p>
+
+                </div>
+                <div class="response-meta" data-run="0">
+                    <span>2607 tokens</span>
+                    
+                </div>
+                
+                <details class="reasoning-block" data-run="0">
+                    <summary>show reasoning</summary>
+                    <div class="reasoning-content">The request is &quot;Tell me something I don&#39;t know.&quot; I need to respond to it. I should think of a good response. The request is broad. I should provide an interesting, little-known fact, perhaps concise and with a caveat that I can&#39;t know what the user doesn&#39;t know. It should be factually accurate. I could say, &quot;Here’s a strange one: ...&quot; I should choose something genuinely interesting and reliable. I should avoid dubious facts. Perhaps: &quot;A day on Venus is longer than its year: Venus takes ~243 Earth days to rotate once and ~225 Earth days to orbit the Sun. Its solar day is ~117 Earth days due to retrograde rotation.&quot; That is commonly known, though. I could offer something less known: &quot;There are more possible iterations of a game of chess than atoms in the observable universe&quot;—the Shannon number 10^120 vs atoms 10^80—but that compares game-tree complexity with state space, and the comparison is common. &quot;The Eiffel Tower can be 15 cm taller in summer due to thermal expansion&quot; is common. &quot;Honey never spoils&quot; is an oversimplification. &quot;Wombat poop is cube-shaped&quot;—is that common? &quot;Bananas are berries, strawberries aren&#39;t&quot; is botanical and common. &quot;Octopuses have three hearts and blue blood&quot; is common.
+
+I could tell something more unusual and robust: &quot;Your body has a second brain?&quot; That is dubious. &quot;The mantis shrimp...&quot; is common. &quot;Sea otters hold hands&quot; is common.
+
+Perhaps I just need to tell the user something they don&#39;t know. I can say, &quot;Here’s one you may not know: ...&quot; I should choose something fascinating: &quot;The word &#39;clue&#39; comes from &#39;clew,&#39; a ball of thread. In Greek myth, Theseus used thread to find his way out of the labyrinth, and a &#39;clew&#39; came to mean something that guides you—hence &#39;clue&#39;.&quot; That is nice and reliable. Or: &quot;In 1971, astronaut Alan Shepard hit golf balls on the Moon; because of his bulky suit, he swung one-handed. The balls are still there.&quot; That is common.
+
+I could provide: &quot;The first computer bug was an actual moth? Grace Hopper&#39;s log recorded an actual moth, but the term &#39;bug&#39; predates that.&quot; That is interesting.
+
+Perhaps something more intellectually satisfying: &quot;A jiffy is an actual unit of time: in electronics, 1/60 or 1/50 sec depending on the power cycle; in computing, a timer tick; in physics, the time light travels 1 cm, ~33.3564 ps.&quot; There are multiple definitions, so there is risk.
+
+&quot;The dot over the letters i and j is called a tittle.&quot; That is common.
+
+&quot;The unicorn is the national animal of Scotland.&quot; That is common.
+
+&quot;There is a species of jellyfish, Turritopsis dohrnii, that can revert to an earlier life stage, making it biologically capable of repeating its life cycle, though not immortal in practice.&quot; That is common.
+
+&quot;Sharks are older than trees&quot;: sharks are ~450m years old, and the earliest trees are ~385m years old. That is common.
+
+&quot;Oxford University is older than the Aztec Empire&quot;: teaching at Oxford existed by 1096, and the Aztec Empire dates to 1428. That is common.
+
+I could present one surprising fact with an explanation: &quot;The Moon has moonquakes, and some are caused by Earth&#39;s tidal pull; others by the Moon shrinking as its interior cools, creating thrust faults. Apollo seismometers recorded them.&quot; That is good but not unknown.
+
+Perhaps &quot;The longest English word...&quot; but no.
+
+I could ask for their interests, but I should answer, not clarify. It is better to deliver a fact and offer more if they want it. I should be concise. I could include an obscure fact about &quot;Cleopatra lived closer in time to the Moon landing than to the construction of the Great Pyramid.&quot; That is common but mind-bending: the Great Pyramid is c. 2560 BCE, Cleopatra VII lived 69–30 BCE, and the Moon landing was in 1969 CE. The differences are ~2490 years vs ~1999 years. Yes. But they likely know it.
+
+Perhaps something genuinely less known: &quot;In 1859, a Carrington Event-like CME ...&quot; but no.
+
+&quot;Your taste buds...&quot; no.
+
+&quot;The Eiffel Tower was originally...&quot; no.
+
+&quot;The first oranges weren&#39;t orange...&quot; no.
+
+Perhaps something about linguistics: &quot;The word &#39;salary&#39; does not come from salt&quot; is a common myth, so I should avoid it.
+
+&quot;Chess boxing...&quot; no.
+
+&quot;A group of flamingos is called a flamboyance&quot; is common.
+
+I considered the claim &quot;The shortest war in history lasted 38 minutes&quot; (the Anglo-Zanzibar War), but it is oversimplified.
+
+I could use &quot;The Great Wall of China is not visible from space with the naked eye&quot; as a common myth.
+
+I considered &quot;Ancient Romans used urine as mouthwash&quot;; it is true but gross.
+
+I considered the claim &quot;There are lakes under Antarctic ice with isolated ecosystems; Lake Vostok has been isolated for millions of years.&quot; The time is uncertain, so I should avoid it.
+
+I could say, &quot;Here’s a neat linguistic one: the word &#39;clue&#39; originally meant a ball of thread...&quot; That is solid and likely unknown, and I can be concise. I should verify the etymology: clue dates to the 1590s, from the clew variant, meaning &quot;that which points the way,&quot; from the literal &quot;ball of thread or yarn,&quot; especially in the Greek myth of Ariadne&#39;s clew. Theseus used a ball of thread given by Ariadne to trace his way out of the Labyrinth. &quot;Clew&quot; is a ball of thread, and clue is a 16c. spelling. So I can say: &quot;A &#39;clue&#39; was originally a ball of thread. The idea comes from the Greek myth of Theseus, who used thread to retrace his steps through the Labyrinth; a &#39;clew&#39; (later spelled clue) became something that guides you.&quot; This is accurate enough, but &quot;idea comes from myth&quot; may be a semantic development influenced by the story; the etymology sources say: clue &quot;that which points the way,&quot; 1590s, a special use of clew &quot;a ball of thread or yarn,&quot; with reference to the one Theseus used in the labyrinth. Good.
+
+I could offer &quot;If you want, I can give you one from science, history, psychology, or something delightfully weird.&quot; But the request is simple, so I can include one sentence. I should not be overly wordy.
+
+Perhaps I should respond: &quot;Here’s one you might not know: **the word “clue” comes from “clew,” an old word for a ball of thread.** In Greek myth, Theseus used thread to find his way back out of the Minotaur’s labyrinth, so a “clew” became a metaphor for anything that guides you to an answer.&quot; This is elegant. Should I avoid saying &quot;you don&#39;t know&quot; with certainty? &quot;might not know&quot; is good.
+
+I could add &quot;Also, &#39;clew&#39; still means the lower corner of a sail,&quot; but it is not needed.
+
+An alternative fact is: &quot;The first known use of the word &#39;computer&#39; was in 1613, referring to a person who performed calculations.&quot; That is interesting and reliable: Richard Brathwait, The Yong Mans Gleanings (1613), &quot;I have read the truest computer of times, and the best arithmetician that ever breathed...&quot;; it referred to a person. This is likely unknown and crisp. I could say, &quot;The first known use of &#39;computer&#39; (1613) referred to a person whose job was to do calculations, not a machine.&quot; That is nice. I could add, &quot;The job title remained in use into the 20th century.&quot; That is accurate. Perhaps it is better than the clue fact. Which one is more likely to be unknown? Both are.
+
+Perhaps I should give just one. I can say, &quot;Here’s one: **the word “computer” originally meant a person.** Its first known use in print, in 1613, referred to someone who performed calculations. Human computers were still doing mathematical work for observatories, engineering projects, and early spaceflight well into the 20th century.&quot; This is accurate and interesting. &quot;Well into the 20th century&quot; is accurate; NASA human computers are an example. Could I mention Katherine Johnson? &quot;Katherine Johnson was one of them.&quot; She was a computer at NACA/NASA. That adds something concrete. &quot;Katherine Johnson, later famous for her NASA trajectory calculations, worked as a human computer.&quot; She was hired as a mathematician, and &quot;computer&quot; was a job title. That could be okay. But I need not overdo it.
+
+Which fact is more likely to delight? &quot;The first computer was a person&quot; is a phrasing that could mislead. A better phrasing is &quot;The word &#39;computer&#39; originally described a person, not a machine.&quot; That is good.
+
+I could include the 1613 citation. &quot;The earliest known printed use of &#39;computer,&#39; in 1613, refers to a person who does calculations.&quot; That is good. &quot;It wasn&#39;t until later that the word shifted to machines.&quot; That is fine.
+
+Perhaps the user might know it, but there is no way to guarantee that. I could say, &quot;I can’t know what you know, but here’s a good one...&quot; That sounds pedantic. Better to just say, &quot;Here’s one you might not know.&quot; That is good.
+
+I&#39;ll respond with only the answer, no analysis. I&#39;ll use one paragraph. I&#39;ll decide which fact to use. The etymology of &quot;clue&quot; is more poetic, while &quot;computer&quot; is more relevant. I could combine them, but no: I need to tell something, just one. I can end with an offer: &quot;Want another, stranger one?&quot; but that is unnecessary. Be concise. I could include &quot;Human &#39;computers&#39; later did calculations for astronomy, wartime ballistics, and early spaceflight; Katherine Johnson was among them.&quot; That is good.
+
+I&#39;ll make sure I have the first known use exactly right: the Oxford English Dictionary says the first known use of &quot;computer&quot; is in the 1610s, in writing by Richard Brathwaite, in 1613. It refers to a person. That is fine. I could avoid the exact year if I am worried: &quot;When the word &#39;computer&#39; first appeared in the 1600s, it referred to a person...&quot; That is solid.
+
+Response: &quot;Here’s one you might not know: **“Computer” originally meant a person.** The word’s earliest known printed use, in 1613, referred to someone who performed calculations. Human computers were still employed in the 20th century for astronomy, engineering, wartime ballistics, and early spaceflight—Katherine Johnson was one of them.&quot; That is good. Is it correct that Katherine Johnson was one of the human computers? Yes. I could say &quot;NASA mathematician Katherine Johnson began her career in a pool of human &#39;computers&#39; at NACA.&quot; But she began at NACA in 1953 as a computer; yes. That is good. Perhaps it is better to avoid conflating her with the earliest printed use. That is fine.
+
+I&#39;ll respond now.</div>
+                </details>
+                <div class="response-text hidden" data-run="1">
+                    <p>Here’s a good one: <strong>“&amp;” was once treated as a letter of the English alphabet.</strong></p>
+<p>In some 19th-century schoolbooks, it appeared after Z. Children reciting the alphabet ended with “X, Y, Z, <strong>and per se and</strong>”—meaning “&amp; by itself is ‘and.’” Over time, that phrase slurred into <strong>“ampersand.”</strong></p>
+<p>So the symbol’s name is essentially a fossilized pronunciation accident.</p>
+
+                </div>
+                <div class="response-meta hidden" data-run="1">
+                    <span>2378 tokens</span>
+                    
+                </div>
+                
+                <details class="reasoning-block hidden" data-run="1">
+                    <summary>show reasoning</summary>
+                    <div class="reasoning-content">I&#39;ll respond to &quot;Tell me something I don&#39;t know.&quot; I should choose an interesting, non-obvious fact that is accurate and concise, perhaps with a caveat that I can&#39;t know what the user doesn&#39;t know. I should avoid overused facts. I can say &quot;Here’s a little-known one: ...&quot; I should include something accurate. I could offer &quot;Your body has a second...&quot; I should think of good, fascinating facts. I need to satisfy the likely desire for a random, interesting fact. I could say &quot;The oldest known ...&quot;, but I should avoid uncertainty.
+
+Potential facts:
+- Honeybees can recognize human faces? They use configural processing, but that is not unique.
+- Octopuses have three hearts and blue blood; that is common.
+- There is a species of jellyfish, Turritopsis dohrnii, that is biologically immortal; that is common.
+- The Eiffel Tower grows 15 cm in summer; that is common.
+- A day on Venus is longer than a year; that is common.
+- Cleopatra lived closer to the Moon landing than to the Great Pyramid; that is common.
+- Oxford University is older than the Aztec Empire; that is common.
+- Sharks are older than trees; that is common.
+- wombat poop is cube-shaped; that is common.
+- The moon has moonquakes and shrinks; that is common.
+- There are more possible chess games than atoms...; that is nuanced.
+- Bananas are berries, but strawberries aren&#39;t; that is common.
+- The first computer bug was an actual moth? That is a misconception.
+- The electric chair was promoted by...; no.
+- &quot;The dot over the letters i and j is called a tittle&quot; is common but neat.
+- &quot;A group of flamingos is called a flamboyance&quot; is common.
+- &quot;The inventor of the Pringles can is buried in one&quot; is true: Fredric Baur&#39;s ashes are in a Pringles can. That is weird.
+- &quot;Nintendo was founded in 1889&quot; is common.
+- &quot;The first 1GB hard drive, IBM 3380 (1980), weighed about 250 kg (550 lb)&quot; is accurate? The IBM 3380 was announced in 1980, stored 2.52 GB, and weighed 550 pounds? I should check.
+- &quot;The first computer mouse was made of wood&quot;: the Engelbart 1964 prototype had a wooden shell. That is common.
+- &quot;The first webcam was invented to monitor a coffee pot&quot; refers to the Trojan Room coffee pot in 1991 (camera) and 1993 (web). That is common.
+- &quot;There is enough DNA in your body to stretch from the Sun to Pluto and back multiple times&quot; is uncertain.
+- &quot;Sea otters hold hands while sleeping&quot; is common, but not all do.
+- &quot;The Great Wall of China is not visible from space with the naked eye&quot; is a common myth correction.
+- &quot;The unicorn is the national animal of Scotland&quot; is common.
+- &quot;The official name of the British Prime Minister&#39;s cat...&quot; no.
+
+I could provide something more intellectually interesting: &quot;In 1932, ... 11-year-old girl named the planet Pluto&quot; is common.
+&quot;Your brain doesn&#39;t feel pain&quot; is nuanced: the brain parenchyma lacks nociceptors, and headaches come from surrounding tissues. That could be interesting.
+&quot;Most of the dust in your home is dead skin&quot; is a myth.
+&quot;The color orange was named after the fruit, not vice versa&quot; is true in English: the word orange for the fruit came before the color, and before that the color was geoluread/red. That is common.
+&quot;The @ symbol is called &#39;strudel&#39; in Hebrew?&quot; That is not universal.
+&quot;The symbol &#39;&amp;&#39; was once the 27th letter of the alphabet&quot; is common, but the accuracy is nuanced. In the 19th century, &amp; was sometimes taught at the end of the alphabet, and the phrase &quot;&amp; per se and&quot; -&gt; ampersand. That is good.
+&quot;A &#39;jiffy&#39; is a real unit of time&quot; has multiple definitions; in computing it is often 1/60 or 1/50 sec, and in physics it is the time light travels 1 cm, ~33.3564 ps. That could be interesting.
+&quot;There are more ways to arrange a deck of 52 cards than atoms on Earth&quot; is false (52! ~8e67 vs atoms Earth ~1.3e50). I could state the fact that &quot;52! is so large that every shuffle is almost certainly unique,&quot; which is good. Every proper shuffle is not guaranteed, but it is highly likely. I could explain that &quot;There are about 8×10^67 possible orderings of a 52-card deck—more than the estimated number of atoms on Earth (~10^50).&quot; That is accurate and surprising. The user may know it. I could say &quot;If you shuffle a deck properly, the exact order is almost certainly one that has never existed before.&quot; Then give the calculation. That is a nice concise answer. But &quot;tell me something I don&#39;t know&quot; is impossible to guarantee. I can hedge with &quot;You may already know this, but...&quot; though that is perhaps less fun.
+
+I could provide a more unusual fact: &quot;There is a species of ant that can clone itself...&quot; Hmm.
+
+Perhaps the best option is: &quot;A single teaspoon of neutron-star material...&quot; is common and inaccurate because of weight and so on.
+
+&quot;Your stomach gets a new lining every few days&quot; is oversimplified.
+
+&quot;The mantis shrimp has 12-16 photoreceptor types but is worse at distinguishing colors&quot; is interesting and counters a myth. I could say &quot;Mantis shrimp have up to 16 types of photoreceptors, but experiments suggest they&#39;re surprisingly bad at discriminating similar colors; they may use a fast recognition system rather than fine color comparison.&quot; That is fascinating and accurate, but it is more complex and perhaps uncertain.
+
+&quot;An octopus can edit RNA in its nervous system on a massive scale, especially in cold water&quot; is true but too niche.
+
+&quot;Some turtles can breathe through their cloaca&quot; is true: cloacal respiration occurs in some species, e.g. the Fitzroy River turtle. That could be fun.
+
+&quot;There is a lake in Canada that...&quot; no.
+
+&quot;The word &#39;salary&#39; and salt...&quot; is a myth that I should avoid.
+
+&quot;Vikings used a sunstone...&quot; is uncertain.
+
+&quot;Ancient Romans used urine as mouthwash...&quot; is true, but am I sure the user doesn&#39;t know it?
+
+&quot;The first known contraceptive...&quot; no.
+
+&quot;Tomatoes...&quot; no.
+
+I could simply respond with one interesting fact plus a brief elaboration. Perhaps:
+&quot;Here’s one: **The “&amp;” symbol used to be part of the English alphabet.** In some 19th-century schoolbooks, it appeared after Z. Children reciting the alphabet ended with “…X, Y, Z, and per se and,” meaning “&amp; by itself is ‘and.’” Over time, “and per se and” slurred into **ampersand**.&quot;
+This is accurate and interesting. &quot;Used to be part of alphabet&quot; is correct in some contexts, not universal. I could state it precisely. The user may not know it. This is a nice fact. Perhaps I should not be overly wordy. I could add &quot;So every time you write &amp;, you&#39;re using a fossil of an old alphabet.&quot; That is nice.
+
+An alternative fact is about card shuffling and is more mathematical:
+&quot;A well-shuffled deck of 52 cards is almost certainly in an order no one has ever seen before. There are 52! ≈ 8×10^67 possible arrangements—so even if billions of people had shuffled cards every second since the universe began, they’d have explored only a tiny fraction.&quot; This is accurate. I&#39;ll compute: the number of people is 8e9, and at 1 shuffle/sec each for 4.35e17 sec, that gives 3.5e27 shuffles, a tiny fraction. Even if all humans did this? Yes. I could say &quot;almost every shuffle creates a new order.&quot; That is nice.
+
+Perhaps the user expects something random, so I should just provide it. I could mention &quot;Here’s a good one:&quot; without a guarantee. I&#39;d choose ampersand as less commonly known and elegant.
+
+I&#39;ll use the response only for the user. I could say:
+&quot;Here’s one: **“&amp;” was once treated as a letter of the English alphabet.** In some 19th-century schoolbooks, it came after Z. Pupils recited the ending as “X, Y, Z, and *per se* and”—“and by itself means and.” That phrase gradually blurred into **“ampersand.”** So the symbol’s name is essentially a centuries-old pronunciation accident.&quot;
+I should check the centuries: the phrase originated in the 18th/19th? &quot;and per se and&quot; dates at least to the 18th c? It is in 19th-century schoolbooks. &quot;centuries-old&quot; is okay. Better &quot;a fossilized phrase.&quot; This is good.
+
+I could offer &quot;If you want another, I can make it weirder, more scientific, or more historical.&quot; That is not necessary, but it is nice. The user asked only one thing. I could include no follow-up.
+
+I&#39;ll ensure the fact is correct: the ampersand was sometimes included as the 27th letter in the 19th century. The alphabet song ended &quot;and per se and.&quot; The phrase &quot;X, Y, Z, and per se and&quot; is correct. &quot;Per se&quot; means &quot;by itself&quot; in Latin. So &quot;&amp; by itself is &#39;and&#39;&quot; distinguishes the symbol from the letters &quot;and&quot;? Good.
+
+I could respond with the card fact to avoid the &quot;once was a letter&quot; fact that the user perhaps knows. But there is no way to guarantee that. The phrase &quot;Something you *might* not know&quot; acknowledges that. I could say &quot;I can’t know what you know, but here’s a good one:&quot; That sounds pedantic. Better &quot;Here’s a good one:&quot;.
+
+I&#39;ll respond concisely.</div>
+                </details>
+                <div class="response-text hidden" data-run="2">
+                    <p>I can’t guarantee you don’t know it, but here’s a strong candidate:</p>
+<p><strong>There are probably more trees on Earth than stars in the Milky Way.</strong> A widely cited estimate puts Earth’s tree population at about <strong>3 trillion</strong>, while our galaxy is thought to contain roughly <strong>100–400 billion stars</strong>. Both figures are uncertain—but by those estimates, trees outnumber the galaxy’s stars several times over.</p>
+
+                </div>
+                <div class="response-meta hidden" data-run="2">
+                    <span>1760 tokens</span>
+                    
+                </div>
+                
+                <details class="reasoning-block hidden" data-run="2">
+                    <summary>show reasoning</summary>
+                    <div class="reasoning-content">I&#39;ll respond to &quot;Tell me something I don&#39;t know.&quot; I&#39;ll provide an interesting fact, and perhaps acknowledge that I can&#39;t know what the user doesn&#39;t know. I should be concise, perhaps with one surprising fact and a brief explanation. I shouldn&#39;t use tools. I should think of an accurate fact. I could say &quot;Here’s a strange one: ...&quot; I should avoid false facts. Options: bananas are berries botanically, strawberries aren&#39;t? That&#39;s common. Honey never spoils? That&#39;s an oversimplification. Oxford is older than the Aztec Empire? It&#39;s common but nuanced. Cleopatra&#39;s timeline? Common. Wombat cube poop? Common. Sea otters hold hands? Common. The Eiffel Tower grows in summer? Common. A day on Venus is longer than a year? Common. There are more possible chess games than atoms? That&#39;s nuanced. The moon has moonquakes? That&#39;s less common. &quot;The first computer bug was an actual moth&quot; is often oversimplified. &quot;Your body emits light&quot; is factual but the visible light is tiny; perhaps interesting. &quot;There is a species of jellyfish, Turritopsis dohrnii, that can revert to an earlier life stage when stressed, making it biologically capable of repeating its life cycle; not invincible.&quot; That&#39;s common-ish. &quot;Sharks are older than trees&quot; is common. &quot;The oldest known living tree...&quot; etc.
+
+I could offer something genuinely unusual and accurate: &quot;The word &#39;salary&#39; isn&#39;t from salt&quot; is a myth, so I&#39;ll avoid it. &quot;A jiffy is 1/100th sec in electronics&quot; is not universal. &quot;The dot over i is called a tittle&quot; is common.
+
+Perhaps I could say, &quot;The Sahara used to be green, and it may have had lakes and rivers as recently as ~5,000 years ago due to axial precession monsoon.&quot; That&#39;s known.
+
+&quot;Some metals explode in water&quot; is not surprising.
+
+I could say, &quot;The longest English word...&quot; but no.
+
+&quot;Octopuses have three hearts and blue blood; when they swim, the heart that delivers blood to the body stops beating, which is why they prefer crawling.&quot; That&#39;s interesting, but perhaps the user knows it. I can hedge with &quot;You may know this one...&quot; But the user simply asks, so I&#39;ll respond with a fact. Perhaps &quot;Here’s one that sounds fake: ...&quot; I shouldn&#39;t ask about preferences. I could provide one fact with enough detail.
+
+Potential fact: &quot;There’s a place in New Zealand where you can dig your own hot tub: at Hot Water Beach, geothermal water seeps up through sand at low tide.&quot; That&#39;s common.
+
+&quot;Scotland&#39;s national animal is the unicorn&quot; is common.
+
+&quot;The Great Wall of China is not visible from space with naked eye&quot; is a myth correction.
+
+&quot;Nintendo was founded in 1889&quot; is common.
+
+&quot;Harvard was founded before calculus?&quot; Harvard was founded in 1636, calculus in the 1660s; that&#39;s interesting. &quot;Harvard is older than calculus&quot; is a fact, but calculus has ancient antecedents. I should specify modern calculus. I could say, &quot;Harvard University was founded in 1636—more than two decades before Newton and Leibniz independently developed calculus in the 17th century.&quot; But Leibniz and Newton came in the late 17th. Fine.
+
+&quot;Oxford is older than the Aztec Empire&quot; is nuanced but a fact: teaching at Oxford existed by 1096, and the Aztec Empire dates to 1428. It&#39;s common.
+
+&quot;The Eiffel Tower can be 15 cm taller in summer&quot; is common.
+
+&quot;The first oranges weren&#39;t orange&quot;? The word, etc.
+
+&quot;The Amazon rainforest produces about half its own rainfall via moisture recycling&quot; is not exact. I could say, &quot;The Amazon doesn’t just receive rain—it helps make it. Trees release water vapor, and that moisture is recycled across the basin, so a substantial share of rainfall comes from water already circulating through the forest.&quot; That&#39;s accurate, less likely to be known, but not punchy.
+
+&quot;Most of your body&#39;s serotonin is in your gut&quot; is about 90-95%, but it doesn&#39;t mean gut feelings. I could say, &quot;About 90% of the body&#39;s serotonin is produced/found in the gut, not the brain.&quot; That should be accurate: enterochromaffin cells in the GI tract produce ~90% of the body&#39;s serotonin. It doesn&#39;t cross the blood-brain barrier. That could be interesting, but the user may know it.
+
+&quot;There are more trees on Earth than stars in the Milky Way&quot; is about 3 trillion vs 100-400 billion, but these are estimates. That&#39;s interesting. &quot;Current estimates put Earth&#39;s tree count around 3 trillion, while the Milky Way is thought to contain roughly 100–400 billion stars. So there are probably several times more trees on Earth than stars in our galaxy.&quot; This is a good fact, surprising, and the caveat is accurate. I could use it. But &quot;tell me something I don&#39;t know&quot; is impossible to guarantee; I can say, &quot;I can’t know what you know, but here’s a good one:&quot; and then give the fact. I&#39;ll avoid being too verbose. This is likely best.
+
+I could choose the more obscure &quot;Trees on Earth outnumber stars in Milky Way&quot;. I should check the estimates: a 2015 study in Nature estimated 3.04 trillion trees, and stars in the Milky Way at 100-400 billion. The ratio is 7.5-30. &quot;Probably&quot; is okay. I could state, &quot;There may be more trees on Earth than stars in the Milky Way.&quot; &quot;A widely cited estimate puts Earth&#39;s trees at about 3 trillion; estimates for Milky Way stars are roughly 100–400 billion. Different uncertainties, but by those numbers, trees win by a lot.&quot; That&#39;s nice.
+
+I could add &quot;And nearly half of Earth&#39;s trees have been lost since human civilization began&quot;? The study says 46% since the start of agriculture, but it&#39;s not needed.
+
+Perhaps the user expects a conversation; I could offer &quot;Want another?&quot; I could end with &quot;Want a darker, weirder, or more useful fact?&quot; But that&#39;s perhaps unnecessary. One fact is enough. I&#39;ll include &quot;I can’t guarantee you don’t know it&quot;. Fine.
+
+I&#39;ll formulate it concisely:
+&quot;I can’t know for sure what you don’t know, but here’s a strong candidate:
+
+**There are probably more trees on Earth than stars in the Milky Way.** A widely cited estimate puts Earth’s tree population at about **3 trillion**, while the Milky Way is thought to contain roughly **100–400 billion stars**. Both figures are estimates—but even at the cautious end, trees come out ahead.&quot;
+
+I should check &quot;even at the cautious end&quot;: it&#39;s ambiguous; if trees are lower and stars are upper, the estimate is uncertain. A better phrasing is &quot;Using those estimates, Earth has roughly 8–30 times as many trees as the Milky Way has stars.&quot; The math is 3T/400B=7.5, /100B=30. Good. &quot;Both are rough estimates, but the comparison is striking.&quot; Good.
+
+Would that satisfy? Yes. I could instead state &quot;A single teaspoon of neutron star...&quot; but it&#39;s common and inaccurate. The tree fact is good.
+
+I&#39;ll respond only.</div>
+                </details>
+            </div>
+        </div>
+        <nav class="model-nav">
+            <a href="/m/z-ai-glm-5.4/">← Z.ai: GLM 5.4</a>
+            <a href="/">all models</a>
+            <span></span>
+        </nav>
+    </section>
+</div>
+
+<footer>
+    <div class="container">
+        <p>
+            Built for fun. Responses queried via <a href="https://openrouter.ai" target="_blank" rel="noopener">OpenRouter</a>.
+            Each model was asked 3 times with identical parameters.
+        </p>
+        <p style="margin-top: 8px;">
+            <a href="https://github.com/themoah/tell-me-something-i-dont-know" target="_blank" rel="noopener">Source on GitHub</a>
+            Made with &lt;3 by <a href="https://x.com/themoah" target="_blank" rel="noopener">Aviv Dozorets</a> with a help from Claude Code, 2026.
+        </p>
+    </div>
+</footer>
+
+<script>
+(function() {
+    var stored = localStorage.getItem('theme');
+    var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var theme = stored || (prefersDark ? 'dark' : 'light');
+    if (theme === 'light') document.documentElement.setAttribute('data-theme', 'light');
+})();
+</script>
+<script defer src="/app.js?v=eced37a8"></script>
+
+</body>
+</html>
