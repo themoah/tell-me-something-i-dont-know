@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeepSeek: DeepSeek V4.1 Flash 1214 — Tell me something I don't know.</title>
+    <meta name="description" content="DeepSeek: DeepSeek V4.1 Flash 1214 answers &quot;Tell me something I don&#39;t know.&quot; — I can’t know what you already know, but here’s a genuinely obscure one: The first web browser, Tim Berners-Lee’s WorldWideWeb (later renamed Nexus), was…">
+    <link rel="canonical" href="https://tellmesomethingidontknow.fyi/m/deepseek-deepseek-v4.1-flash-1214/">
+    <meta property="og:url" content="https://tellmesomethingidontknow.fyi/m/deepseek-deepseek-v4.1-flash-1214/">
+    <meta property="og:title" content="DeepSeek: DeepSeek V4.1 Flash 1214 — Tell me something I don't know.">
+    <meta property="og:description" content="DeepSeek: DeepSeek V4.1 Flash 1214 answers &quot;Tell me something I don&#39;t know.&quot; — I can’t know what you already know, but here’s a genuinely obscure one: The first web browser, Tim Berners-Lee’s WorldWideWeb (later renamed Nexus), was…">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://tellmesomethingidontknow.fyi/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="DeepSeek: DeepSeek V4.1 Flash 1214 — Tell me something I don't know.">
+    <meta name="twitter:description" content="DeepSeek: DeepSeek V4.1 Flash 1214 answers &quot;Tell me something I don&#39;t know.&quot; — I can’t know what you already know, but here’s a genuinely obscure one: The first web browser, Tim Berners-Lee’s WorldWideWeb (later renamed Nexus), was…">
+    <meta name="twitter:image" content="https://tellmesomethingidontknow.fyi/og.png">
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,800;1,9..144,300&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #0c0b0e;
+            --bg-card: #16151a;
+            --bg-card-hover: #1c1b21;
+            --text: #e8e4de;
+            --text-dim: #8a8690;
+            --text-faint: #5a5660;
+            --accent: #f0c040;
+            --accent-dim: #a08020;
+            --commercial: #6ea8fe;
+            --open-weights: #c084fc;
+            --open-source: #4ade80;
+            --border: #2a2830;
+            --border-light: #3a3840;
+            --radius: 8px;
+            --font-body: 'DM Mono', monospace;
+            --font-display: 'Fraunces', serif;
+            --accent-bg: rgba(240, 192, 64, 0.08);
+            --accent-bg-hover: rgba(240, 192, 64, 0.12);
+            --accent-bg-strong: rgba(240, 192, 64, 0.25);
+            --accent-bg-tag: rgba(240, 192, 64, 0.1);
+            --accent-bg-tag-hover: rgba(240, 192, 64, 0.2);
+            --commercial-bg: rgba(110, 168, 254, 0.08);
+            --open-weights-bg: rgba(192, 132, 252, 0.08);
+            --open-source-bg: rgba(74, 222, 128, 0.08);
+            --commercial-border: rgba(110, 168, 254, 0.3);
+            --open-weights-border: rgba(192, 132, 252, 0.3);
+            --open-source-border: rgba(74, 222, 128, 0.3);
+            --overlay-subtle: rgba(255,255,255,0.03);
+            --overlay-light: rgba(255,255,255,0.06);
+            --surprise-glow: rgba(240, 192, 64, 0.35);
+            --error: #f87171;
+        }
+
+        [data-theme="light"] {
+            --bg: #f5f3ef;
+            --bg-card: #ffffff;
+            --bg-card-hover: #f0eeea;
+            --text: #1a1a1a;
+            --text-dim: #555555;
+            --text-faint: #999999;
+            --accent: #c09020;
+            --accent-dim: #8a6a18;
+            --commercial: #2563eb;
+            --open-weights: #7c3aed;
+            --open-source: #16a34a;
+            --border: #e0ddd8;
+            --border-light: #ccc8c0;
+            --accent-bg: rgba(192, 144, 32, 0.08);
+            --accent-bg-hover: rgba(192, 144, 32, 0.15);
+            --accent-bg-strong: rgba(192, 144, 32, 0.2);
+            --accent-bg-tag: rgba(192, 144, 32, 0.1);
+            --accent-bg-tag-hover: rgba(192, 144, 32, 0.2);
+            --commercial-bg: rgba(37, 99, 235, 0.06);
+            --open-weights-bg: rgba(124, 58, 237, 0.06);
+            --open-source-bg: rgba(22, 163, 74, 0.06);
+            --commercial-border: rgba(37, 99, 235, 0.25);
+            --open-weights-border: rgba(124, 58, 237, 0.25);
+            --open-source-border: rgba(22, 163, 74, 0.25);
+            --overlay-subtle: rgba(0,0,0,0.02);
+            --overlay-light: rgba(0,0,0,0.04);
+            --surprise-glow: rgba(192, 144, 32, 0.35);
+            --error: #dc2626;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--font-body);
+            font-size: 14px;
+            line-height: 1.6;
+            font-weight: 300;
+            -webkit-font-smoothing: antialiased;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* === HEADER === */
+        header {
+            padding: 40px 0 32px;
+            border-bottom: 1px solid var(--border);
+            position: relative;
+        }
+
+        h1 {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: clamp(2.4rem, 6vw, 4.5rem);
+            line-height: 1.05;
+            letter-spacing: -0.02em;
+            margin-bottom: 20px;
+        }
+
+        h1 .highlight {
+            color: var(--accent);
+            font-style: italic;
+        }
+
+        .subtitle {
+            font-size: 15px;
+            color: var(--text-dim);
+            max-width: 780px;
+            line-height: 1.7;
+        }
+
+        .subtitle strong {
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        .meta-line {
+            margin-top: 16px;
+            font-size: 12px;
+            color: var(--text-faint);
+        }
+
+        .meta-line span { margin-right: 24px; }
+
+        .contribute-note {
+            margin-top: 16px;
+            font-size: 13px;
+            color: var(--text-dim);
+            padding: 10px 16px;
+            background: var(--bg-card);
+            border: 1px dashed var(--border-light);
+            border-radius: var(--radius);
+            display: inline-block;
+        }
+
+        .contribute-note a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        .contribute-note a:hover { text-decoration: underline; }
+
+        .share-row {
+            margin-top: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            font-size: 13px;
+        }
+
+        .share-link {
+            color: var(--accent);
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .share-link:hover { text-decoration: underline; }
+
+        /* === HERO QUOTE === */
+        .hero-quote {
+            padding: 40px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hero-quote blockquote {
+            font-family: var(--font-display);
+            font-style: italic;
+            font-size: 17px;
+            line-height: 1.6;
+            color: var(--text);
+            border-left: 3px solid var(--accent);
+            padding: 16px 24px;
+            background: var(--bg-card);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            margin: 0;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .hero-attr {
+            display: block;
+            margin-top: 12px;
+            font-size: 12px;
+            color: var(--text-dim);
+        }
+
+        .hero-refresh {
+            color: var(--accent);
+            cursor: pointer;
+            font-size: 12px;
+            text-decoration: none;
+            margin-left: 12px;
+        }
+        .hero-refresh:hover { text-decoration: underline; }
+
+        /* === SURPRISE BUTTON === */
+        .surprise-btn {
+            padding: 6px 14px;
+            border-radius: 20px;
+            border: 1px solid var(--accent);
+            background: transparent;
+            color: var(--accent);
+            font-family: var(--font-body);
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 400;
+        }
+        .surprise-btn:hover {
+            background: var(--accent-bg-hover);
+        }
+
+        .model-card.surprise-highlight {
+            animation: surprise-glow 1.5s ease;
+        }
+
+        @keyframes surprise-glow {
+            0% { box-shadow: 0 0 0 0 transparent; }
+            50% { box-shadow: 0 0 20px 4px var(--surprise-glow); border-color: var(--accent); }
+            100% { box-shadow: 0 0 0 0 transparent; }
+        }
+
+        /* === ORIGINALITY BADGE === */
+        .originality-badge {
+            display: block;
+            font-size: 11px;
+            margin-top: 6px;
+            text-align: right;
+            letter-spacing: 0.02em;
+        }
+        .originality-badge[data-score="5"] { color: var(--open-source); }
+        .originality-badge[data-score="4"] { color: var(--open-source); }
+        .originality-badge[data-score="3"] { color: var(--accent); }
+        .originality-badge[data-score="2"] { color: var(--text-dim); }
+        .originality-badge[data-score="1"] { color: var(--text-faint); }
+        .originality-badge .star-empty { color: var(--text-faint); }
+
+        /* === RELEASE DATE === */
+        .model-released {
+            font-size: 11px;
+            color: var(--text-faint);
+            margin-top: 2px;
+        }
+
+        /* === TOPIC BAR === */
+        .topic-section {
+            padding: 40px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .topic-section h2 {
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: 1.3rem;
+            color: var(--text-dim);
+        }
+
+        .topic-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        .view-toggle { display: flex; gap: 6px; }
+
+        /* Heatmap: single-hue (accent), shade = share of responses */
+        .heat-scroll { overflow-x: auto; }
+        .heat-scroll svg { display: block; width: 100%; min-width: 560px; height: auto; }
+        .heat-row { cursor: pointer; }
+        .heat-row:hover .heat-tick { fill: var(--text); }
+        .heat-row.active .heat-tick { fill: var(--accent); }
+        .heat-cell { fill: var(--accent); }
+        .heat-cell[data-month]:hover { stroke: var(--text); stroke-width: 1; }
+        .heat-cell:not([data-month]) { cursor: default; }
+        .heat-cell.active { stroke: var(--text); stroke-width: 2; }
+        .heat-tick { fill: var(--text-dim); font-size: 11px; font-family: var(--font-body); }
+        .heat-n { fill: var(--text-faint); font-size: 9px; }
+        .heat-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+        .heat-note { margin-top: 10px; font-size: 12px; color: var(--text-faint); }
+
+        .topic-bars {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .topic-bar-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+        .topic-bar-row:hover .topic-bar-label { color: var(--text); }
+        .topic-bar-row.active .topic-bar-label { color: var(--accent); }
+
+        .topic-bar-label {
+            width: 140px;
+            text-align: right;
+            font-size: 13px;
+            color: var(--text-dim);
+            flex-shrink: 0;
+        }
+
+        .topic-bar-track {
+            flex: 1;
+            height: 28px;
+            background: var(--bg-card);
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .topic-bar-fill {
+            height: 100%;
+            background: var(--accent);
+            border-radius: 4px;
+            transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            min-width: 2px;
+            opacity: 0.8;
+        }
+
+        .topic-bar-count {
+            width: 36px;
+            text-align: left;
+            font-size: 13px;
+            color: var(--text-faint);
+            flex-shrink: 0;
+        }
+
+        .jellyfish-callout {
+            margin-top: 20px;
+            padding: 16px 20px;
+            background: var(--bg-card);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            font-size: 13px;
+            color: var(--text-dim);
+        }
+
+        .jellyfish-callout .emoji { font-size: 18px; margin-right: 8px; }
+
+        /* === FILTERS === */
+        .filter-section {
+            padding: 32px 0 24px;
+            position: sticky;
+            top: 0;
+            background: var(--bg);
+            z-index: 100;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .filter-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .filter-label {
+            font-size: 12px;
+            color: var(--text-faint);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-right: 8px;
+        }
+
+        .filter-pill {
+            padding: 6px 14px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--text-dim);
+            font-family: var(--font-body);
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 400;
+        }
+
+        .filter-pill:hover {
+            border-color: var(--text-faint);
+            color: var(--text);
+        }
+
+        .filter-pill.active {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: var(--accent-bg);
+        }
+
+        .filter-pill.active[data-filter="commercial"] { border-color: var(--commercial); color: var(--commercial); background: var(--commercial-bg); }
+        .filter-pill.active[data-filter="open-weights"] { border-color: var(--open-weights); color: var(--open-weights); background: var(--open-weights-bg); }
+        .filter-pill.active[data-filter="open-source"] { border-color: var(--open-source); color: var(--open-source); background: var(--open-source-bg); }
+
+        .model-count {
+            margin-left: auto;
+            font-size: 12px;
+            color: var(--text-faint);
+        }
+
+        /* === MODEL GRID === */
+        .models-section {
+            padding: 32px 0 80px;
+        }
+
+        .model-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 16px;
+        }
+
+        .model-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px;
+            transition: opacity 0.4s ease, transform 0.4s ease, background 0.2s, border-color 0.2s;
+            opacity: 0;
+            transform: translateY(12px);
+        }
+
+        .model-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .model-card:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--border-light);
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .model-name {
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: 1.1rem;
+            line-height: 1.3;
+        }
+
+        .model-provider {
+            font-size: 12px;
+            color: var(--text-faint);
+            margin-top: 2px;
+        }
+
+        .license-tag {
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            flex-shrink: 0;
+            margin-left: 12px;
+        }
+
+        .license-tag.commercial { color: var(--commercial); border: 1px solid var(--commercial-border); }
+        .license-tag.open-weights { color: var(--open-weights); border: 1px solid var(--open-weights-border); }
+        .license-tag.open-source { color: var(--open-source); border: 1px solid var(--open-source-border); }
+
+        .response-tabs {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 12px;
+        }
+
+        .response-tab {
+            padding: 4px 10px;
+            border-radius: 4px;
+            border: none;
+            background: transparent;
+            color: var(--text-faint);
+            font-family: var(--font-body);
+            font-size: 11px;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .response-tab:hover { color: var(--text-dim); }
+
+        .response-tab.active {
+            background: var(--overlay-light);
+            color: var(--text);
+        }
+
+        .response-text {
+            font-size: 13px;
+            line-height: 1.75;
+            color: var(--text-dim);
+            min-height: 80px;
+        }
+        .response-text p { margin-bottom: 0.75em; }
+        .response-text p:last-child { margin-bottom: 0; }
+        .response-text h1, .response-text h2, .response-text h3,
+        .response-text h4 { color: var(--text); font-size: 13px; font-weight: 600; margin: 1em 0 0.4em; }
+        .response-text strong { color: var(--text); }
+        .response-text ul, .response-text ol { padding-left: 1.4em; margin-bottom: 0.75em; }
+        .response-text li { margin-bottom: 0.25em; }
+        .response-text hr { border: none; border-top: 1px solid var(--border); margin: 0.75em 0; }
+        .response-text details { margin: 0.5em 0; }
+        .response-text summary { cursor: pointer; color: var(--text-dim); }
+        .response-text code { background: var(--overlay-light); padding: 1px 4px; border-radius: 3px; font-size: 12px; }
+
+        .response-meta {
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 11px;
+            color: var(--text-faint);
+        }
+
+        .topic-tag {
+            padding: 2px 8px;
+            border-radius: 8px;
+            background: var(--accent-bg-tag);
+            color: var(--accent-dim);
+            font-size: 11px;
+            cursor: pointer;
+            transition: color 0.15s, background 0.15s;
+        }
+        .topic-tag:hover {
+            background: var(--accent-bg-tag-hover);
+            color: var(--accent);
+        }
+        .topic-tag.active {
+            background: var(--accent-bg-strong);
+            color: var(--accent);
+        }
+
+        .error-text {
+            color: var(--error);
+            font-style: italic;
+        }
+
+        /* === FOOTER === */
+        footer {
+            padding: 40px 0;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: var(--text-faint);
+            font-size: 12px;
+        }
+
+        footer a {
+            color: var(--text-dim);
+            text-decoration: none;
+        }
+        footer a:hover { color: var(--accent); }
+
+        /* === THEME TOGGLE === */
+        .theme-toggle {
+            position: absolute;
+            top: 12px;
+            right: 0;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 6px 10px;
+            cursor: pointer;
+            font-size: 16px;
+            line-height: 1;
+            transition: background 0.2s, border-color 0.2s;
+        }
+        .theme-toggle:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--border-light);
+        }
+
+        .model-card, .hero-quote, footer, .topic-section, .filter-section, .jellyfish-callout, .contribute-note {
+            transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 600px) {
+            header { padding: 24px 0 20px; }
+            .model-grid { grid-template-columns: 1fr; }
+            .topic-bar-label { width: 100px; font-size: 12px; }
+            .filter-row { gap: 6px; }
+            .theme-toggle { top: -4px; padding: 4px 8px; font-size: 14px; }
+        }
+
+        /* === REASONING TOGGLE === */
+        details.reasoning-block {
+            margin-top: 10px;
+            border-top: 1px solid var(--border);
+            padding-top: 10px;
+        }
+        details.reasoning-block summary {
+            cursor: pointer;
+            font-size: 11px;
+            color: var(--text-faint);
+            user-select: none;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        details.reasoning-block summary::-webkit-details-marker { display: none; }
+        details.reasoning-block summary::before {
+            content: '▶';
+            font-size: 9px;
+            transition: transform 0.15s;
+            display: inline-block;
+        }
+        details[open].reasoning-block summary::before { transform: rotate(90deg); }
+        details.reasoning-block summary:hover { color: var(--text-dim); }
+        .reasoning-content {
+            margin-top: 10px;
+            padding: 12px;
+            background: var(--overlay-subtle);
+            border-radius: 4px;
+            font-size: 12px;
+            line-height: 1.65;
+            color: var(--text-faint);
+            white-space: pre-wrap;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        /* === LOADING STATE === */
+        .loading {
+            text-align: center;
+            padding: 80px 0;
+            color: var(--text-faint);
+        }
+
+        .loading-spinner {
+            width: 24px;
+            height: 24px;
+            border: 2px solid var(--border);
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 16px;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .hidden { display: none !important; }
+
+        /* === STATIC ADDITIONS === */
+        .model-permalink {
+            display: inline-block;
+            margin-top: 14px;
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+        }
+        .model-permalink:hover { color: var(--accent); border-bottom-color: var(--accent-dim); }
+
+        .breadcrumb { margin: 0 0 12px; font-size: 0.9rem; }
+        .breadcrumb a { color: var(--text-dim); text-decoration: none; }
+        .breadcrumb a:hover { color: var(--accent); }
+
+        .model-grid-single { grid-template-columns: 1fr; max-width: 760px; margin: 0 auto; }
+
+        .model-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            margin-top: 28px;
+            font-size: 0.9rem;
+        }
+        .model-nav a { color: var(--text-dim); text-decoration: none; }
+        .model-nav a:hover { color: var(--accent); }
+    </style>
+    <noscript><style>.model-card,.hero-quote,.topic-section,.filter-section{opacity:1!important;transform:none!important}</style></noscript>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"QAPage","mainEntity":{"@type":"Question","name":"Tell me something I don't know.","text":"Tell me something I don't know. (asked to DeepSeek: DeepSeek V4.1 Flash 1214)","answerCount":3,"acceptedAnswer":{"@type":"Answer","text":"I can’t know what you already know, but here’s a genuinely obscure one:\n\nThe first web browser, Tim Berners-Lee’s **WorldWideWeb** (later renamed Nexus), was also a **page editor**. The original web was conceived as a read-write space—you could browse and edit hypertext in the same tool. The read-only browser model dominated for decades afterward.\n\nIf you already knew that, say so and I’ll try again.","author":{"@type":"Organization","name":"DeepSeek"}},"suggestedAnswer":[{"@type":"Answer","text":"A common claim is that the QWERTY keyboard was designed to slow typists down. That’s a myth. Christopher Latham Sholes’ layout was meant to reduce typebar jams by separating frequently paired letters; the “slow typists” story is a later explanation.","author":{"@type":"Organization","name":"DeepSeek"}},{"@type":"Answer","text":"Here’s one likely-new fact: the word **“robot”** was not coined by Karel Čapek, the author of the 1920 play *R.U.R.* He credited his brother **Josef Čapek** with suggesting it. It comes from Czech **robota**, meaning forced labor or serf work—so the modern robot was named by a sibling’s suggestion.","author":{"@type":"Organization","name":"DeepSeek"}}]}}</script>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+            <span class="theme-icon">☀️</span>
+        </button>
+        <p class="breadcrumb"><a href="/">← Tell me something I don't know.</a></p>
+        <h1>DeepSeek: DeepSeek V4.1 Flash 1214</h1>
+        <p class="subtitle">DeepSeek · <span class="license-tag open-source">open source</span> <span class="originality-badge" data-score="5">★★★★★<span class="star-empty"></span> original</span></p>
+        <div class="meta-line">
+            <span>Prompt: <strong>"Tell me something I don't know."</strong></span>
+            <span>Released: <strong>December 2026</strong></span>
+        </div>
+        <div class="share-row">
+            <span class="filter-label">Share:</span>
+            <a id="share-x" class="share-link" target="_blank" rel="noopener">X</a>
+            <a id="share-facebook" class="share-link" target="_blank" rel="noopener">Facebook</a>
+            <a id="share-reddit" class="share-link" target="_blank" rel="noopener">Reddit</a>
+            <a id="share-linkedin" class="share-link" target="_blank" rel="noopener">LinkedIn</a>
+            <a id="share-copy" class="share-link">Copy Link</a>
+        </div>
+    </header>
+
+    <section class="models-section">
+        <div class="model-grid model-grid-single">
+            <div class="model-card visible">
+                <div class="card-header">
+                    <div>
+                        <div class="model-name">DeepSeek: DeepSeek V4.1 Flash 1214</div>
+                        <div class="model-provider">DeepSeek</div>
+                        <div class="model-released">December 2026</div>
+                    </div>
+                    <div style="text-align: right;">
+                        <span class="license-tag open-source">open source</span>
+                        <span class="originality-badge" data-score="5">★★★★★<span class="star-empty"></span> original</span>
+                    </div>
+                </div>
+                <div class="response-tabs"><button class="response-tab active" data-run="0">Run 1</button><button class="response-tab " data-run="1">Run 2</button><button class="response-tab " data-run="2">Run 3</button></div>
+                
+                <div class="response-text" data-run="0">
+                    <p>I can’t know what you already know, but here’s a genuinely obscure one:</p>
+<p>The first web browser, Tim Berners-Lee’s <strong>WorldWideWeb</strong> (later renamed Nexus), was also a <strong>page editor</strong>. The original web was conceived as a read-write space—you could browse and edit hypertext in the same tool. The read-only browser model dominated for decades afterward.</p>
+<p>If you already knew that, say so and I’ll try again.</p>
+
+                </div>
+                <div class="response-meta" data-run="0">
+                    <span>1307 tokens</span>
+                    
+                </div>
+                
+                <details class="reasoning-block" data-run="0">
+                    <summary>show reasoning</summary>
+                    <div class="reasoning-content">We need answer. User says &quot;Tell me something I don&#39;t know.&quot; This is open-ended. Need provide interesting fact likely unknown. Need be careful not assume. Could give a surprising fact. Need maybe ask? They want something they don&#39;t know. We can&#39;t know what they know. Best provide a genuinely obscure fact with caveat. Need concise. Something like: &quot;Octopuses have three hearts, but two of them stop beating when they swim, which is why they prefer crawling.&quot; That&#39;s well-known maybe. Need more obscure. &quot;The word &#39;news&#39; is not an acronym for North East West South&quot; known. Need something surprising.
+
+Could tell: &quot;A day on Venus is longer than its year.&quot; Known. &quot;Bananas are berries, strawberries aren&#39;t&quot; known.
+
+Need something less known: &quot;The human body contains enough carbon to make about 9,000 pencils&quot; maybe. &quot;The Antarctic Treaty has no expiration date and can only be changed by unanimous consent of consultative parties&quot; interesting but maybe not.
+
+Need answer: &quot;Here&#39;s one: The &#39;save&#39; icon on many computers—a floppy disk—was never a universal standard; the 3.5-inch disk actually held 1.44 MB, but early Macs used 400 KB and 800 KB disks, and the icon persists mostly as a cultural fossil.&quot; Hmm.
+
+Need &quot;something I don&#39;t know&quot; impossible. Could say &quot;I can&#39;t know what you already know, but here&#39;s a fact most people don&#39;t: ...&quot; Need pick fact.
+
+Let&#39;s find obscure accurate fact. &quot;The first computer bug was an actual moth found in the Harvard Mark II in 1947.&quot; Known. &quot;The term &#39;bug&#39; predates that.&quot; Could say: &quot;The famous 1947 &#39;first computer bug&#39; was a moth taped into a logbook, but engineers had already used &#39;bug&#39; for mechanical faults decades earlier—Thomas Edison used it in 1878.&quot; That&#39;s good, many know moth but not Edison. Need verify: Edison letter 1878 &quot;bugs&quot; in telegraph? Yes. Could be.
+
+Another: &quot;The Eiffel Tower is painted every seven years and uses 60 tons of paint.&quot; Known.
+
+&quot;Sharks have been around longer than trees.&quot; Known.
+
+&quot;Cleopatra lived closer to the Moon landing than to construction of Great Pyramid.&quot; Known.
+
+Need obscure: &quot;The U.S. Constitution&#39;s &#39;natural born citizen&#39; requirement for president doesn&#39;t define the term; no Supreme Court case has settled its exact meaning.&quot; Interesting but not fun.
+
+&quot;Oxford University is older than the Aztec Empire.&quot; Known.
+
+&quot;France has a shorter workweek than many countries but productivity high.&quot; not.
+
+Maybe answer with a fact plus source? Need not.
+
+Need avoid overexplaining. Desired oververbosity 5. Could provide one fact and context. Maybe &quot;The word &#39;algorithm&#39; comes from al-Khwarizmi, but his name also gave us &#39;algorism&#39; (arithmetic with Arabic numerals); &#39;algorithm&#39; was a later corruption influenced by Greek arithmos.&quot; Hmm.
+
+Need something &quot;I don&#39;t know&quot; could be &quot;You probably don&#39;t know that the &#39;save&#39; icon is a 3.5-inch floppy disk that held 1.44 MB—less than one modern smartphone photo—and it survives because interface conventions are sticky.&quot; This is good. But many know.
+
+Maybe obscure: &quot;The QWERTY keyboard layout was not designed to slow typists down; that&#39;s a myth. It was designed to separate common letter pairs to reduce typebar jams, and the evidence for deliberate slowdown is weak.&quot; Many don&#39;t know. Good.
+
+Need answer &quot;Here’s one: The QWERTY layout wasn&#39;t designed to slow typists down. The popular story is a myth; the layout evolved to reduce typebar jams and was shaped by commercial and mechanical constraints. The evidence that it was deliberately inefficient is thin.&quot; That&#39;s a fact correcting common myth. But user asked something they don&#39;t know. Could be.
+
+Need maybe mention &quot;I can&#39;t verify what you already know.&quot; Good.
+
+Need final with one fact. Maybe include &quot;If you already knew that, tell me and I&#39;ll try again.&quot; Nice. Need answer in final. 
+
+Need make sure fact accurate. QWERTY designed by Sholes? The myth &quot;designed to slow typists&quot; is not supported; early typewriter needed avoid jams. Some argue QWERTY was optimized for typewriter mechanics. Good.
+
+Alternative obscure: &quot;The &#39;www&#39; in a URL is not required; most sites work without it, and it was never a technical standard—just a convention.&quot; Known.
+
+Need maybe use &quot;The 3.5-inch floppy was actually 3.5 inches wide but the disk inside was 3.5? yes. The save icon is a floppy.&quot; Not.
+
+Need answer with caveat. Final concise.
+
+Need maybe choose a fact that is surprising and not common. &quot;The first web browser, WorldWideWeb, was also an editor; you could edit pages directly. The web was originally imagined as a read-write space, not just read-only.&quot; Many don&#39;t know. Accurate: Tim Berners-Lee&#39;s WorldWideWeb browser was also editor. Good.
+
+Maybe &quot;The first web browser was also a WYSIWYG editor.&quot; That&#39;s interesting. But user might know.
+
+Could answer: &quot;A genuinely obscure one: The first web browser, Tim Berners-Lee’s WorldWideWeb (later Nexus), was also a page editor—so the original web was read-write, not just read-only. The read-only browser model won for decades.&quot; Good. Need verify: WorldWideWeb browser could edit pages? Yes, it was a browser/editor. It allowed editing hypertext. Good.
+
+Need final. 
+</div>
+                </details>
+                <div class="response-text hidden" data-run="1">
+                    <p>A common claim is that the QWERTY keyboard was designed to slow typists down. That’s a myth. Christopher Latham Sholes’ layout was meant to reduce typebar jams by separating frequently paired letters; the “slow typists” story is a later explanation.</p>
+
+                </div>
+                <div class="response-meta hidden" data-run="1">
+                    <span>1373 tokens</span>
+                    
+                </div>
+                
+                <details class="reasoning-block hidden" data-run="1">
+                    <summary>show reasoning</summary>
+                    <div class="reasoning-content">We need answer user asks &quot;Tell me something I don&#39;t know.&quot; Need provide interesting fact likely unknown. Need choose something surprising, verifiable, concise. Could say octopuses have three hearts and blue blood, but many know. Need something less common. Maybe &quot;The word &#39;avocado&#39; comes from Nahuatl āhuacatl, which also meant testicle&quot; known. &quot;Honey never spoils&quot; known. &quot;Bananas are berries&quot; known. Need something genuinely obscure. Could mention &quot;The Eiffel Tower can be 15 cm taller in summer due to thermal expansion&quot; known. &quot;A day on Venus is longer than a year&quot; known. &quot;There are more possible chess games than atoms in observable universe&quot; known. Need something not known. Maybe &quot;The first computer bug was an actual moth&quot; known. &quot;Oxford University is older than Aztec Empire&quot; known.
+
+Could tell about &quot;The inventor of the Pringles can was buried in one&quot; known. &quot;The unicorn is Scotland&#39;s national animal&quot; known. &quot;Cows have best friends&quot; known.
+
+Need answer &quot;something you don&#39;t know&quot; impossible to know what they know, but give obscure fact. Let&#39;s craft with caveat: &quot;You likely don&#39;t know this: ...&quot; Need accurate. Maybe &quot;The Antarctic Treaty has a provision that any dispute over territorial claims can be referred to the International Court of Justice, but no country has ever used it&quot; maybe not.
+
+Interesting obscure fact: &quot;The word &#39;robot&#39; was coined in 1920 by Karel Čapek&#39;s brother Josef, in the play R.U.R.&quot; Many know. &quot;The first webcam was pointed at a coffee pot at Cambridge&quot; known.
+
+Something obscure: &quot;In 1971, the U.S. Supreme Court ruled that a person cannot be forced to say the Pledge of Allegiance if it violates their beliefs&quot; known.
+
+Maybe &quot;The human nose can detect over 1 trillion different odors&quot; (2014 study) but disputed. &quot;Your stomach lining replaces itself every 3-4 days&quot; known.
+
+Need perhaps a fun fact: &quot;The oldest known surviving photograph of a person is from 1838 and shows a man getting his shoes shined on a Paris street; he stood still long enough to be captured.&quot; Known. &quot;The first known photo of a person is a man named Louis Daguerre? Actually Boulevard du Temple by Daguerre, 1838, shows a shoeshine man and customer.&quot; Known.
+
+Maybe obscure: &quot;The only letter not appearing in any U.S. state name is Q&quot; known? Actually Q not in any state name, also maybe? &quot;The letter Q does not appear in any U.S. state name.&quot; Known.
+
+Need maybe &quot;The Great Pyramid of Giza was the tallest man-made structure for 3,800 years&quot; known.
+
+Could answer with a specific fact and explain. Need not too long. Maybe &quot;A group of flamingos is called a flamboyance&quot; known. &quot;A group of porcupines is called a prickle&quot; known.
+
+Let&#39;s find obscure but verifiable. &quot;In 1980, a company called Sambo&#39;s Restaurants had a chain; the name came from founders Sam Battistone and Newell Bohnett, not the racial term&quot; maybe obscure. Not ideal.
+
+&quot;Canada&#39;s national anthem was originally in French and English? &#39;O Canada&#39; first sung in 1880; English lyrics 1908.&quot; Known.
+
+&quot;Mt. Everest is not the farthest point from Earth&#39;s center; Chimborazo is due to equatorial bulge&quot; known.
+
+&quot;Octopus arms have a mind of their own: two-thirds of neurons in octopus are in arms&quot; known.
+
+Maybe &quot;The U.S. Navy has a class of ships named after civil rights leaders? USS Medgar Evers? no.&quot;
+
+Need answer maybe &quot;There is a species of jellyfish that is biologically immortal: Turritopsis dohrnii&quot; known.
+
+Could tell &quot;The word &#39;checkmate&#39; comes from Persian &#39;shāh māt&#39; meaning &#39;the king is dead/helpless&#39;.&quot; known.
+
+Need something that most people don&#39;t know. Maybe &quot;The first known use of the word &#39;hello&#39; in print as a greeting was in 1826? Actually &#39;hello&#39; in print 1826? It became popular after telephone.&quot; Known.
+
+Could mention &quot;The U.S. state of Maine has a town named &#39;China&#39; and a town named &#39;Norway&#39; etc.&quot; not.
+
+Maybe &quot;The longest recorded flight of a chicken is 13 seconds&quot; known.
+
+Need answer with one fact. Could say &quot;The 1904 Olympic marathon had a competitor who hitched a ride in a car and another who ran in dress shoes; winner Thomas Hicks was given strychnine and brandy.&quot; Known but obscure. Interesting.
+
+Maybe &quot;In 1961, a B-52 bomber broke up over North Carolina and dropped two nuclear bombs; one remains buried&quot; known. Hmm.
+
+Maybe &quot;The first person to be convicted using DNA evidence was Colin Pitchfork in 1988&quot; known.
+
+Need maybe &quot;The word &#39;muscle&#39; comes from Latin musculus, meaning &#39;little mouse&#39;, because flexing muscles looked like mice.&quot; Known.
+
+Could answer &quot;The QWERTY keyboard was not designed to slow typists down; that&#39;s a myth. It was designed to separate common letter pairs to reduce typebar jams.&quot; This is a good myth-busting fact. Many don&#39;t know. It is accurate? QWERTY design by Sholes aimed to reduce jams, not slow typists. It separated common digraphs. The &quot;slow typists&quot; myth is common. This tells something they may not know. Good.
+
+Need final concise. Mention &quot;You may have heard QWERTY was designed to slow typists. That&#39;s a myth...&quot; Good. Desired oververbosity 5. Answer with fact. Ensure no overexplaining. Could say: &quot;A common claim is that QWERTY was designed to slow typists. It wasn&#39;t: Christopher Latham Sholes&#39; layout was meant to reduce typebar jams by separating frequently paired letters; the &#39;slow down&#39; story is a later myth.&quot; This is something user may not know. Good. Need maybe &quot;Tell me something I don&#39;t know&quot; answer. Final. 
+Need maybe include &quot;likely&quot;. Let&#39;s craft.</div>
+                </details>
+                <div class="response-text hidden" data-run="2">
+                    <p>Here’s one likely-new fact: the word <strong>“robot”</strong> was not coined by Karel Čapek, the author of the 1920 play <em>R.U.R.</em> He credited his brother <strong>Josef Čapek</strong> with suggesting it. It comes from Czech <strong>robota</strong>, meaning forced labor or serf work—so the modern robot was named by a sibling’s suggestion.</p>
+
+                </div>
+                <div class="response-meta hidden" data-run="2">
+                    <span>1087 tokens</span>
+                    
+                </div>
+                
+                <details class="reasoning-block hidden" data-run="2">
+                    <summary>show reasoning</summary>
+                    <div class="reasoning-content">We need answer to &quot;Tell me something I don&#39;t know.&quot; Need choose interesting fact likely unknown. Need perhaps ask? They want something they don&#39;t know. We can&#39;t know what they know. Provide a surprising fact, maybe with caveat. Need concise. Could give one or several? Desired oververbosity 5. Need tell something likely unknown. Maybe fact: Octopuses have three hearts and blue blood—common, likely known. Need obscure. Something like &quot;The word &#39;dinosaur&#39; was coined in 1842 by Richard Owen; before that they were called &#39;fossil lizards&#39;.&quot; Maybe known. Need surprising, verifiable. Could choose: &quot;A day on Venus is longer than its year&quot; common. Need not common.
+
+Maybe &quot;The Eiffel Tower can be 15 cm taller in summer&quot; common. Need obscure.
+
+Could tell about &quot;The first computer bug was an actual moth found in Harvard&#39;s Mark II in 1947, taped into logbook.&quot; Common.
+
+Need something user likely doesn&#39;t know. Could say &quot;Honey never spoils&quot; common. Need perhaps a niche fact: &quot;The Great Wall of China is not visible from space with naked eye&quot; common.
+
+Maybe &quot;There is a species of jellyfish that can reverse its aging&quot; common.
+
+Need something truly unknown: &quot;The U.S. Constitution was written on parchment; the &#39;pen&#39; used? no.&quot;
+
+Could use fact about language: &quot;The word &#39;checkmate&#39; comes from Persian &#39;shāh māt&#39; meaning &#39;the king is dead/helpless&#39;.&quot; common.
+
+Maybe obscure: &quot;The only letter not appearing in any U.S. state name is Q.&quot; Actually Q appears in? No state name has Q. Common trivia. &quot;The only state capital without a McDonald&#39;s?&quot; no.
+
+Need answer as a single surprising fact. Maybe &quot;A group of flamingos is called a flamboyance&quot; common.
+
+Could mention &quot;The smell of rain is called petrichor, coined in 1964 by Australian researchers Isabel Bear and Richard Thomas.&quot; Some know.
+
+Need something likely unknown: &quot;The first webcam was pointed at a coffee pot at Cambridge University so researchers could check if coffee was ready.&quot; Common.
+
+Maybe &quot;The inventor of the Pringles can was buried in one.&quot; Common.
+
+Need obscure but interesting: &quot;In 2010, a British court ruled that a man&#39;s collection of 1,000+ model trains was not a &#39;collection&#39; for tax purposes?&quot; Hmm.
+
+Could choose from science: &quot;The human body contains enough carbon to make about 9,000 pencils&quot; common.
+
+Maybe &quot;There are more possible iterations of a game of chess than there are atoms in the observable universe&quot; common.
+
+Need answer maybe: &quot;The word &#39;robot&#39; was coined by Karel Čapek&#39;s brother Josef, not Karel, in 1920 play R.U.R.&quot; This is moderately obscure. User may not know. Good.
+
+But &quot;Tell me something I don&#39;t know&quot; could be an invitation; answer should be direct. &quot;Here&#39;s one: ...&quot; Need maybe mention I can&#39;t guarantee. Could say &quot;Here&#39;s a likely-new one: ...&quot; Need fact accurate.
+
+Let&#39;s verify robot fact: Karel Čapek&#39;s play R.U.R. (Rossum&#39;s Universal Robots) introduced word robot. He credited his brother Josef for suggesting &quot;robot&quot; instead of &quot;labori&quot;. In a letter? Yes. The word is from Czech robota (forced labor). This is good.
+
+Could provide a more surprising one: &quot;The term &#39;scientist&#39; was coined by William Whewell in 1833 at a meeting of the British Association for the Advancement of Science; he also coined &#39;physicist&#39; and &#39;anode/cathode&#39;?&quot; Actually Whewell coined scientist in 1833. Good.
+
+Need maybe answer with one fact and explanation. Desired oververbosity 5: maybe 2-3 sentences. Let&#39;s craft: &quot;Here’s one: the word &#39;robot&#39; wasn’t coined by Karel Čapek, who wrote R.U.R.; he credited his brother Josef for suggesting it. It comes from Czech robota, meaning forced labor/serf work. So the modern robot got its name from a sibling’s suggestion.&quot; Accurate. Need mention &quot;R.U.R.&quot; introduced it in 1920. Good.
+
+Need maybe user might know. Could offer another if known. But final answer concise. Need not ask. Could include &quot;likely&quot; caveat. Ensure no false claim: Karel Čapek&#39;s brother Josef suggested &quot;robot&quot; in a letter? The play first published 1920, premiered 1921. The word robot was introduced to public by play. Karel originally wanted &quot;labori&quot; but Josef said robot. Yes.
+
+Could answer: &quot;One likely-new fact: ...&quot; Good.</div>
+                </details>
+            </div>
+        </div>
+        <nav class="model-nav">
+            <a href="/m/amazon-ergo-1.0/">← Amazon Ergo</a>
+            <a href="/">all models</a>
+            <a href="/m/meta-muse-ember-1.1-free/">Meta: Muse Ember 1.1 (free) →</a>
+        </nav>
+    </section>
+</div>
+
+<footer>
+    <div class="container">
+        <p>
+            Built for fun. Responses queried via <a href="https://openrouter.ai" target="_blank" rel="noopener">OpenRouter</a>.
+            Each model was asked 3 times with identical parameters.
+        </p>
+        <p style="margin-top: 8px;">
+            <a href="https://github.com/themoah/tell-me-something-i-dont-know" target="_blank" rel="noopener">Source on GitHub</a>
+            Made with &lt;3 by <a href="https://x.com/themoah" target="_blank" rel="noopener">Aviv Dozorets</a> with a help from Claude Code, 2026.
+        </p>
+    </div>
+</footer>
+
+<script>
+(function() {
+    var stored = localStorage.getItem('theme');
+    var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var theme = stored || (prefersDark ? 'dark' : 'light');
+    if (theme === 'light') document.documentElement.setAttribute('data-theme', 'light');
+})();
+</script>
+<script defer src="/app.js?v=eced37a8"></script>
+
+</body>
+</html>

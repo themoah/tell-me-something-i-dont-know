@@ -1740,3 +1740,23 @@ models:
     license: "open-weights"
     released: "December 2026"
 
+
+  # === Auto-discovered models ===
+  - id: "deepseek/deepseek-v4.1-flash-1214"
+    name: "DeepSeek: DeepSeek V4.1 Flash 1214"
+    provider: "DeepSeek"
+    license: "open-source"
+    released: "December 2026"
+
+  - id: "google/gemini-nano-banana-3"
+    name: "Google: Nano Banana 3"
+    provider: "Google"
+    license: "commercial"
+    released: "December 2026"
+
+  - id: "meta/muse-ember-1.1:free"
+    name: "Meta: Muse Ember 1.1 (free)"
+    provider: "Meta"
+    license: "commercial"
+    released: "December 2026"
+
