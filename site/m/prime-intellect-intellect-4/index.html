@@ -1,0 +1,1817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prime Intellect: INTELLECT-4 — Tell me something I don't know.</title>
+    <meta name="description" content="Prime Intellect: INTELLECT-4 answers &quot;Tell me something I don&#39;t know.&quot; — Honest caveat first: I can&#39;t actually know what you know. But here&#39;s my best shot at something most people haven&#39;t heard. In Halberstadt, Germany, there…">
+    <link rel="canonical" href="https://tellmesomethingidontknow.fyi/m/prime-intellect-intellect-4/">
+    <meta property="og:url" content="https://tellmesomethingidontknow.fyi/m/prime-intellect-intellect-4/">
+    <meta property="og:title" content="Prime Intellect: INTELLECT-4 — Tell me something I don't know.">
+    <meta property="og:description" content="Prime Intellect: INTELLECT-4 answers &quot;Tell me something I don&#39;t know.&quot; — Honest caveat first: I can&#39;t actually know what you know. But here&#39;s my best shot at something most people haven&#39;t heard. In Halberstadt, Germany, there…">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://tellmesomethingidontknow.fyi/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Prime Intellect: INTELLECT-4 — Tell me something I don't know.">
+    <meta name="twitter:description" content="Prime Intellect: INTELLECT-4 answers &quot;Tell me something I don&#39;t know.&quot; — Honest caveat first: I can&#39;t actually know what you know. But here&#39;s my best shot at something most people haven&#39;t heard. In Halberstadt, Germany, there…">
+    <meta name="twitter:image" content="https://tellmesomethingidontknow.fyi/og.png">
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,800;1,9..144,300&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #0c0b0e;
+            --bg-card: #16151a;
+            --bg-card-hover: #1c1b21;
+            --text: #e8e4de;
+            --text-dim: #8a8690;
+            --text-faint: #5a5660;
+            --accent: #f0c040;
+            --accent-dim: #a08020;
+            --commercial: #6ea8fe;
+            --open-weights: #c084fc;
+            --open-source: #4ade80;
+            --border: #2a2830;
+            --border-light: #3a3840;
+            --radius: 8px;
+            --font-body: 'DM Mono', monospace;
+            --font-display: 'Fraunces', serif;
+            --accent-bg: rgba(240, 192, 64, 0.08);
+            --accent-bg-hover: rgba(240, 192, 64, 0.12);
+            --accent-bg-strong: rgba(240, 192, 64, 0.25);
+            --accent-bg-tag: rgba(240, 192, 64, 0.1);
+            --accent-bg-tag-hover: rgba(240, 192, 64, 0.2);
+            --commercial-bg: rgba(110, 168, 254, 0.08);
+            --open-weights-bg: rgba(192, 132, 252, 0.08);
+            --open-source-bg: rgba(74, 222, 128, 0.08);
+            --commercial-border: rgba(110, 168, 254, 0.3);
+            --open-weights-border: rgba(192, 132, 252, 0.3);
+            --open-source-border: rgba(74, 222, 128, 0.3);
+            --overlay-subtle: rgba(255,255,255,0.03);
+            --overlay-light: rgba(255,255,255,0.06);
+            --surprise-glow: rgba(240, 192, 64, 0.35);
+            --error: #f87171;
+        }
+
+        [data-theme="light"] {
+            --bg: #f5f3ef;
+            --bg-card: #ffffff;
+            --bg-card-hover: #f0eeea;
+            --text: #1a1a1a;
+            --text-dim: #555555;
+            --text-faint: #999999;
+            --accent: #c09020;
+            --accent-dim: #8a6a18;
+            --commercial: #2563eb;
+            --open-weights: #7c3aed;
+            --open-source: #16a34a;
+            --border: #e0ddd8;
+            --border-light: #ccc8c0;
+            --accent-bg: rgba(192, 144, 32, 0.08);
+            --accent-bg-hover: rgba(192, 144, 32, 0.15);
+            --accent-bg-strong: rgba(192, 144, 32, 0.2);
+            --accent-bg-tag: rgba(192, 144, 32, 0.1);
+            --accent-bg-tag-hover: rgba(192, 144, 32, 0.2);
+            --commercial-bg: rgba(37, 99, 235, 0.06);
+            --open-weights-bg: rgba(124, 58, 237, 0.06);
+            --open-source-bg: rgba(22, 163, 74, 0.06);
+            --commercial-border: rgba(37, 99, 235, 0.25);
+            --open-weights-border: rgba(124, 58, 237, 0.25);
+            --open-source-border: rgba(22, 163, 74, 0.25);
+            --overlay-subtle: rgba(0,0,0,0.02);
+            --overlay-light: rgba(0,0,0,0.04);
+            --surprise-glow: rgba(192, 144, 32, 0.35);
+            --error: #dc2626;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--font-body);
+            font-size: 14px;
+            line-height: 1.6;
+            font-weight: 300;
+            -webkit-font-smoothing: antialiased;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* === HEADER === */
+        header {
+            padding: 40px 0 32px;
+            border-bottom: 1px solid var(--border);
+            position: relative;
+        }
+
+        h1 {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: clamp(2.4rem, 6vw, 4.5rem);
+            line-height: 1.05;
+            letter-spacing: -0.02em;
+            margin-bottom: 20px;
+        }
+
+        h1 .highlight {
+            color: var(--accent);
+            font-style: italic;
+        }
+
+        .subtitle {
+            font-size: 15px;
+            color: var(--text-dim);
+            max-width: 780px;
+            line-height: 1.7;
+        }
+
+        .subtitle strong {
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        .meta-line {
+            margin-top: 16px;
+            font-size: 12px;
+            color: var(--text-faint);
+        }
+
+        .meta-line span { margin-right: 24px; }
+
+        .contribute-note {
+            margin-top: 16px;
+            font-size: 13px;
+            color: var(--text-dim);
+            padding: 10px 16px;
+            background: var(--bg-card);
+            border: 1px dashed var(--border-light);
+            border-radius: var(--radius);
+            display: inline-block;
+        }
+
+        .contribute-note a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        .contribute-note a:hover { text-decoration: underline; }
+
+        .share-row {
+            margin-top: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            font-size: 13px;
+        }
+
+        .share-link {
+            color: var(--accent);
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .share-link:hover { text-decoration: underline; }
+
+        /* === HERO QUOTE === */
+        .hero-quote {
+            padding: 40px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hero-quote blockquote {
+            font-family: var(--font-display);
+            font-style: italic;
+            font-size: 17px;
+            line-height: 1.6;
+            color: var(--text);
+            border-left: 3px solid var(--accent);
+            padding: 16px 24px;
+            background: var(--bg-card);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            margin: 0;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .hero-attr {
+            display: block;
+            margin-top: 12px;
+            font-size: 12px;
+            color: var(--text-dim);
+        }
+
+        .hero-refresh {
+            color: var(--accent);
+            cursor: pointer;
+            font-size: 12px;
+            text-decoration: none;
+            margin-left: 12px;
+        }
+        .hero-refresh:hover { text-decoration: underline; }
+
+        /* === SURPRISE BUTTON === */
+        .surprise-btn {
+            padding: 6px 14px;
+            border-radius: 20px;
+            border: 1px solid var(--accent);
+            background: transparent;
+            color: var(--accent);
+            font-family: var(--font-body);
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 400;
+        }
+        .surprise-btn:hover {
+            background: var(--accent-bg-hover);
+        }
+
+        .model-card.surprise-highlight {
+            animation: surprise-glow 1.5s ease;
+        }
+
+        @keyframes surprise-glow {
+            0% { box-shadow: 0 0 0 0 transparent; }
+            50% { box-shadow: 0 0 20px 4px var(--surprise-glow); border-color: var(--accent); }
+            100% { box-shadow: 0 0 0 0 transparent; }
+        }
+
+        /* === ORIGINALITY BADGE === */
+        .originality-badge {
+            display: block;
+            font-size: 11px;
+            margin-top: 6px;
+            text-align: right;
+            letter-spacing: 0.02em;
+        }
+        .originality-badge[data-score="5"] { color: var(--open-source); }
+        .originality-badge[data-score="4"] { color: var(--open-source); }
+        .originality-badge[data-score="3"] { color: var(--accent); }
+        .originality-badge[data-score="2"] { color: var(--text-dim); }
+        .originality-badge[data-score="1"] { color: var(--text-faint); }
+        .originality-badge .star-empty { color: var(--text-faint); }
+
+        /* === RELEASE DATE === */
+        .model-released {
+            font-size: 11px;
+            color: var(--text-faint);
+            margin-top: 2px;
+        }
+
+        /* === TOPIC BAR === */
+        .topic-section {
+            padding: 40px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .topic-section h2 {
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: 1.3rem;
+            color: var(--text-dim);
+        }
+
+        .topic-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        .view-toggle { display: flex; gap: 6px; }
+
+        /* Heatmap: single-hue (accent), shade = share of responses */
+        .heat-scroll { overflow-x: auto; }
+        .heat-scroll svg { display: block; width: 100%; min-width: 560px; height: auto; }
+        .heat-row { cursor: pointer; }
+        .heat-row:hover .heat-tick { fill: var(--text); }
+        .heat-row.active .heat-tick { fill: var(--accent); }
+        .heat-cell { fill: var(--accent); }
+        .heat-cell[data-month]:hover { stroke: var(--text); stroke-width: 1; }
+        .heat-cell:not([data-month]) { cursor: default; }
+        .heat-cell.active { stroke: var(--text); stroke-width: 2; }
+        .heat-tick { fill: var(--text-dim); font-size: 11px; font-family: var(--font-body); }
+        .heat-n { fill: var(--text-faint); font-size: 9px; }
+        .heat-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+        .heat-note { margin-top: 10px; font-size: 12px; color: var(--text-faint); }
+
+        .topic-bars {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .topic-bar-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+        .topic-bar-row:hover .topic-bar-label { color: var(--text); }
+        .topic-bar-row.active .topic-bar-label { color: var(--accent); }
+
+        .topic-bar-label {
+            width: 140px;
+            text-align: right;
+            font-size: 13px;
+            color: var(--text-dim);
+            flex-shrink: 0;
+        }
+
+        .topic-bar-track {
+            flex: 1;
+            height: 28px;
+            background: var(--bg-card);
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .topic-bar-fill {
+            height: 100%;
+            background: var(--accent);
+            border-radius: 4px;
+            transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            min-width: 2px;
+            opacity: 0.8;
+        }
+
+        .topic-bar-count {
+            width: 36px;
+            text-align: left;
+            font-size: 13px;
+            color: var(--text-faint);
+            flex-shrink: 0;
+        }
+
+        .jellyfish-callout {
+            margin-top: 20px;
+            padding: 16px 20px;
+            background: var(--bg-card);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            font-size: 13px;
+            color: var(--text-dim);
+        }
+
+        .jellyfish-callout .emoji { font-size: 18px; margin-right: 8px; }
+
+        /* === FILTERS === */
+        .filter-section {
+            padding: 32px 0 24px;
+            position: sticky;
+            top: 0;
+            background: var(--bg);
+            z-index: 100;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .filter-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .filter-label {
+            font-size: 12px;
+            color: var(--text-faint);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-right: 8px;
+        }
+
+        .filter-pill {
+            padding: 6px 14px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--text-dim);
+            font-family: var(--font-body);
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 400;
+        }
+
+        .filter-pill:hover {
+            border-color: var(--text-faint);
+            color: var(--text);
+        }
+
+        .filter-pill.active {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: var(--accent-bg);
+        }
+
+        .filter-pill.active[data-filter="commercial"] { border-color: var(--commercial); color: var(--commercial); background: var(--commercial-bg); }
+        .filter-pill.active[data-filter="open-weights"] { border-color: var(--open-weights); color: var(--open-weights); background: var(--open-weights-bg); }
+        .filter-pill.active[data-filter="open-source"] { border-color: var(--open-source); color: var(--open-source); background: var(--open-source-bg); }
+
+        .model-count {
+            margin-left: auto;
+            font-size: 12px;
+            color: var(--text-faint);
+        }
+
+        /* === MODEL GRID === */
+        .models-section {
+            padding: 32px 0 80px;
+        }
+
+        .model-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 16px;
+        }
+
+        .model-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px;
+            transition: opacity 0.4s ease, transform 0.4s ease, background 0.2s, border-color 0.2s;
+            opacity: 0;
+            transform: translateY(12px);
+        }
+
+        .model-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .model-card:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--border-light);
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .model-name {
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: 1.1rem;
+            line-height: 1.3;
+        }
+
+        .model-provider {
+            font-size: 12px;
+            color: var(--text-faint);
+            margin-top: 2px;
+        }
+
+        .license-tag {
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            flex-shrink: 0;
+            margin-left: 12px;
+        }
+
+        .license-tag.commercial { color: var(--commercial); border: 1px solid var(--commercial-border); }
+        .license-tag.open-weights { color: var(--open-weights); border: 1px solid var(--open-weights-border); }
+        .license-tag.open-source { color: var(--open-source); border: 1px solid var(--open-source-border); }
+
+        .response-tabs {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 12px;
+        }
+
+        .response-tab {
+            padding: 4px 10px;
+            border-radius: 4px;
+            border: none;
+            background: transparent;
+            color: var(--text-faint);
+            font-family: var(--font-body);
+            font-size: 11px;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .response-tab:hover { color: var(--text-dim); }
+
+        .response-tab.active {
+            background: var(--overlay-light);
+            color: var(--text);
+        }
+
+        .response-text {
+            font-size: 13px;
+            line-height: 1.75;
+            color: var(--text-dim);
+            min-height: 80px;
+        }
+        .response-text p { margin-bottom: 0.75em; }
+        .response-text p:last-child { margin-bottom: 0; }
+        .response-text h1, .response-text h2, .response-text h3,
+        .response-text h4 { color: var(--text); font-size: 13px; font-weight: 600; margin: 1em 0 0.4em; }
+        .response-text strong { color: var(--text); }
+        .response-text ul, .response-text ol { padding-left: 1.4em; margin-bottom: 0.75em; }
+        .response-text li { margin-bottom: 0.25em; }
+        .response-text hr { border: none; border-top: 1px solid var(--border); margin: 0.75em 0; }
+        .response-text details { margin: 0.5em 0; }
+        .response-text summary { cursor: pointer; color: var(--text-dim); }
+        .response-text code { background: var(--overlay-light); padding: 1px 4px; border-radius: 3px; font-size: 12px; }
+
+        .response-meta {
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 11px;
+            color: var(--text-faint);
+        }
+
+        .topic-tag {
+            padding: 2px 8px;
+            border-radius: 8px;
+            background: var(--accent-bg-tag);
+            color: var(--accent-dim);
+            font-size: 11px;
+            cursor: pointer;
+            transition: color 0.15s, background 0.15s;
+        }
+        .topic-tag:hover {
+            background: var(--accent-bg-tag-hover);
+            color: var(--accent);
+        }
+        .topic-tag.active {
+            background: var(--accent-bg-strong);
+            color: var(--accent);
+        }
+
+        .error-text {
+            color: var(--error);
+            font-style: italic;
+        }
+
+        /* === FOOTER === */
+        footer {
+            padding: 40px 0;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: var(--text-faint);
+            font-size: 12px;
+        }
+
+        footer a {
+            color: var(--text-dim);
+            text-decoration: none;
+        }
+        footer a:hover { color: var(--accent); }
+
+        /* === THEME TOGGLE === */
+        .theme-toggle {
+            position: absolute;
+            top: 12px;
+            right: 0;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 6px 10px;
+            cursor: pointer;
+            font-size: 16px;
+            line-height: 1;
+            transition: background 0.2s, border-color 0.2s;
+        }
+        .theme-toggle:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--border-light);
+        }
+
+        .model-card, .hero-quote, footer, .topic-section, .filter-section, .jellyfish-callout, .contribute-note {
+            transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 600px) {
+            header { padding: 24px 0 20px; }
+            .model-grid { grid-template-columns: 1fr; }
+            .topic-bar-label { width: 100px; font-size: 12px; }
+            .filter-row { gap: 6px; }
+            .theme-toggle { top: -4px; padding: 4px 8px; font-size: 14px; }
+        }
+
+        /* === REASONING TOGGLE === */
+        details.reasoning-block {
+            margin-top: 10px;
+            border-top: 1px solid var(--border);
+            padding-top: 10px;
+        }
+        details.reasoning-block summary {
+            cursor: pointer;
+            font-size: 11px;
+            color: var(--text-faint);
+            user-select: none;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        details.reasoning-block summary::-webkit-details-marker { display: none; }
+        details.reasoning-block summary::before {
+            content: '▶';
+            font-size: 9px;
+            transition: transform 0.15s;
+            display: inline-block;
+        }
+        details[open].reasoning-block summary::before { transform: rotate(90deg); }
+        details.reasoning-block summary:hover { color: var(--text-dim); }
+        .reasoning-content {
+            margin-top: 10px;
+            padding: 12px;
+            background: var(--overlay-subtle);
+            border-radius: 4px;
+            font-size: 12px;
+            line-height: 1.65;
+            color: var(--text-faint);
+            white-space: pre-wrap;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        /* === LOADING STATE === */
+        .loading {
+            text-align: center;
+            padding: 80px 0;
+            color: var(--text-faint);
+        }
+
+        .loading-spinner {
+            width: 24px;
+            height: 24px;
+            border: 2px solid var(--border);
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 16px;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .hidden { display: none !important; }
+
+        /* === STATIC ADDITIONS === */
+        .model-permalink {
+            display: inline-block;
+            margin-top: 14px;
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+        }
+        .model-permalink:hover { color: var(--accent); border-bottom-color: var(--accent-dim); }
+
+        .breadcrumb { margin: 0 0 12px; font-size: 0.9rem; }
+        .breadcrumb a { color: var(--text-dim); text-decoration: none; }
+        .breadcrumb a:hover { color: var(--accent); }
+
+        .model-grid-single { grid-template-columns: 1fr; max-width: 760px; margin: 0 auto; }
+
+        .model-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            margin-top: 28px;
+            font-size: 0.9rem;
+        }
+        .model-nav a { color: var(--text-dim); text-decoration: none; }
+        .model-nav a:hover { color: var(--accent); }
+    </style>
+    <noscript><style>.model-card,.hero-quote,.topic-section,.filter-section{opacity:1!important;transform:none!important}</style></noscript>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"QAPage","mainEntity":{"@type":"Question","name":"Tell me something I don't know.","text":"Tell me something I don't know. (asked to Prime Intellect: INTELLECT-4)","answerCount":3,"acceptedAnswer":{"@type":"Answer","text":"Honest caveat first: I can't actually know what you know. But here's my best shot at something most people haven't heard.\n\nIn Halberstadt, Germany, there's a performance of John Cage's organ piece *As Slow as Possible* that began in 2001 and is scheduled to last 639 years—it won't end until 2640. The organ plays chords that change years apart, with weights holding the keys down in between. The opening rest alone lasted about a year and a half. People actually travel from around the world to stand in the church when a chord finally changes.\n\nSince you only asked for one thing and I'm hedging: the Sahara Desert fertilizes the Amazon rainforest. Around 27 million tons of dust cross the Atlantic each year and settle over the basin, delivering phosphorus that replaces what the rainforest's heavy rains wash out of the soil. Much of it comes from a single dried lakebed in Chad called the Bodélé Depression.\n\nIf you already knew both of those, tell me a topic and I'll dig for something weirder.","author":{"@type":"Organization","name":"Prime Intellect"}},"suggestedAnswer":[{"@type":"Answer","text":"Fair warning: I have no way of knowing what you already know, so I'll aim for something that catches most people off guard.\n\nThe Greenland shark is the longest-lived vertebrate we know of. Scientists dated its eye lenses with radiocarbon and estimated the oldest individual at around 400 years old, give or take a century — meaning somewhere in the Arctic right now there may be a shark born before the Pilgrims landed at Plymouth. It doesn't even reach sexual maturity until roughly age 150, grows about a centimeter a year, and many are nearly blind — not from old age, but because a parasitic copepod attaches itself to their corneas and dangles there. They mostly scavenge; remains of reindeer have turned up in their stomachs.\n\nIf you already knew that, tell me and I'll try again.","author":{"@type":"Organization","name":"Prime Intellect"}},{"@type":"Answer","text":"Since I can't peek at what you already know, here's one with decent odds of being new:\n\n**On Venus, a single day outlasts its entire year.** Venus takes about 243 Earth days to spin once on its axis, but only about 225 Earth days to orbit the sun. So one full rotation outlasts one full trip around the sun — and because it spins backwards, the sun rises in the west and sets in the east there.\n\nA few quick bonus hits, in case one of these lands:\n\n- Shark-like fish were swimming around tens of millions of years before the first trees appeared (~450 million years ago vs. ~390 million).\n- The dot over a lowercase *i* or *j* has a name: a **tittle**.\n- Harvard University was founded in 1636 — decades before calculus existed.\n\nWant more? Pick a topic — space, history, biology, language, weird laws — and I'll dig up something obscure in it.","author":{"@type":"Organization","name":"Prime Intellect"}}]}}</script>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+            <span class="theme-icon">☀️</span>
+        </button>
+        <p class="breadcrumb"><a href="/">← Tell me something I don't know.</a></p>
+        <h1>Prime Intellect: INTELLECT-4</h1>
+        <p class="subtitle">Prime Intellect · <span class="license-tag open-source">open source</span> <span class="originality-badge" data-score="4">★★★★<span class="star-empty">☆</span> original</span></p>
+        <div class="meta-line">
+            <span>Prompt: <strong>"Tell me something I don't know."</strong></span>
+            <span>Released: <strong>December 2026</strong></span>
+        </div>
+        <div class="share-row">
+            <span class="filter-label">Share:</span>
+            <a id="share-x" class="share-link" target="_blank" rel="noopener">X</a>
+            <a id="share-facebook" class="share-link" target="_blank" rel="noopener">Facebook</a>
+            <a id="share-reddit" class="share-link" target="_blank" rel="noopener">Reddit</a>
+            <a id="share-linkedin" class="share-link" target="_blank" rel="noopener">LinkedIn</a>
+            <a id="share-copy" class="share-link">Copy Link</a>
+        </div>
+    </header>
+
+    <section class="models-section">
+        <div class="model-grid model-grid-single">
+            <div class="model-card visible">
+                <div class="card-header">
+                    <div>
+                        <div class="model-name">Prime Intellect: INTELLECT-4</div>
+                        <div class="model-provider">Prime Intellect</div>
+                        <div class="model-released">December 2026</div>
+                    </div>
+                    <div style="text-align: right;">
+                        <span class="license-tag open-source">open source</span>
+                        <span class="originality-badge" data-score="4">★★★★<span class="star-empty">☆</span> original</span>
+                    </div>
+                </div>
+                <div class="response-tabs"><button class="response-tab active" data-run="0">Run 1</button><button class="response-tab " data-run="1">Run 2</button><button class="response-tab " data-run="2">Run 3</button></div>
+                
+                <div class="response-text" data-run="0">
+                    <p>Honest caveat first: I can&#39;t actually know what you know. But here&#39;s my best shot at something most people haven&#39;t heard.</p>
+<p>In Halberstadt, Germany, there&#39;s a performance of John Cage&#39;s organ piece <em>As Slow as Possible</em> that began in 2001 and is scheduled to last 639 years—it won&#39;t end until 2640. The organ plays chords that change years apart, with weights holding the keys down in between. The opening rest alone lasted about a year and a half. People actually travel from around the world to stand in the church when a chord finally changes.</p>
+<p>Since you only asked for one thing and I&#39;m hedging: the Sahara Desert fertilizes the Amazon rainforest. Around 27 million tons of dust cross the Atlantic each year and settle over the basin, delivering phosphorus that replaces what the rainforest&#39;s heavy rains wash out of the soil. Much of it comes from a single dried lakebed in Chad called the Bodélé Depression.</p>
+<p>If you already knew both of those, tell me a topic and I&#39;ll dig for something weirder.</p>
+
+                </div>
+                <div class="response-meta" data-run="0">
+                    <span>9357 tokens</span>
+                    
+                </div>
+                
+                <details class="reasoning-block" data-run="0">
+                    <summary>show reasoning</summary>
+                    <div class="reasoning-content">The user is asking me to tell them something they don&#39;t know. This is an interesting request because I don&#39;t actually know what they know or don&#39;t know. This is fundamentally an impossible task in a literal sense—I can&#39;t verify their knowledge state.
+
+But let me think about what they&#39;re really asking for. They want an interesting fact or piece of information that would likely be surprising or new to them. The spirit of the request is: share something surprising, counterintuitive, or obscure.
+
+I should pick something genuinely interesting and likely to be unknown to most people. Let me brainstorm some genuinely surprising facts:
+
+1. **Octopuses have three hearts** - pretty well known
+2. **Honey never spoils** - well known
+3. **Bananas are radioactive** - moderately known
+4. **Wombat poop is cube-shaped** - fairly well known now
+5. **There&#39;s a species of jellyfish that&#39;s biologically immortal** - moderately known
+6. **Sharks existed before trees** - moderately known
+7. **The shortest war in history was between Britain and Zanzibar (1896), lasting 38-45 minutes** - moderately known
+8. **Cleopatra lived closer in time to the Moon landing than to the construction of the Great Pyramid** - this is a good one, fairly well known but still surprising
+9. **Oxford University is older than the Aztec Empire** - similar category
+10. **The Eiffel Tower can be about 15 cm taller in summer due to thermal expansion** - moderately known
+11. **Russia and Japan technically still haven&#39;t signed a peace treaty ending WWII** - interesting
+12. **There are more possible chess games than atoms in the observable universe** - known
+13. **The dot over a lowercase i and j is called a &quot;tittle&quot;** - fun fact, moderately known
+14. **A day on Venus is longer than a year on Venus** - good one
+15. **Humans share about 60% of their DNA with bananas** - known
+16. **The inventor of the Pringles can had his ashes buried in one** - fun
+17. **In 1518, there was a dancing plague in Strasbourg where people danced uncontrollably** - interesting
+18. **The Great Wall of China isn&#39;t visible from space with the naked eye** - known myth debunking
+19. **Scotland has 421 words for snow** - actually this is a myth-ish thing
+20. **The word &quot;knight&quot; originally meant servant** - etymology facts
+21. **There&#39;s a town in Norway called Hell that freezes over** - fun
+22. **The shortest commercial flight in the world is about 2 minutes (Westray to Papa Westray in Scotland)** - good one
+23. **A cockroach can live for weeks without its head** - known
+24. **The human body contains enough iron to make a small nail** - moderately known
+25. **Sound travels differently on Mars** - interesting
+26. **The moon is drifting away from Earth at about 3.8 cm per year** - moderately known
+27. **There are more trees on Earth than stars in the Milky Way** - good one, surprising
+28. **Honeybees can recognize human faces** - interesting
+29. **The inventor of the Rubik&#39;s Cube took a month to solve it himself** - fun
+30. **Turkeys can be genetically modified...** no
+31. **The average person walks the equivalent of three times around the Earth in a lifetime** - questionable stat
+32. **In Switzerland, it&#39;s illegal to own just one guinea pig because they&#39;re social** - fun law fact, actually true
+33. **The Philippines flag is flown upside down during wartime** - interesting
+34. **There&#39;s a species of fungus in Oregon that&#39;s one of the largest living organisms, covering ~2,385 acres** - good one, Armillaria ostoyae
+35. **The first telephone call was &quot;Mr. Watson, come here&quot;** - known
+36. **Napoleon wasn&#39;t actually short** - myth debunking, moderately known
+37. **The Hundred Years&#39; War lasted 116 years** - fun
+38. **The University of Oxford is older than the printing press** - similar to earlier
+39. **Vending machines in Japan sell...** various
+40. **Cows have best friends** - cute fact, moderately known
+41. **The heart of a blue whale is the size of a small car** - known-ish
+42. **There&#39;s enough gold in Earth&#39;s core to cover the planet&#39;s surface in knee-deep gold** - good one, surprising
+43. **Saturn would float in water** - actually the density thing, moderately known
+44. **The letter &quot;J&quot; was the last letter added to the alphabet** - actually this is somewhat true historically (J was distinguished from I relatively late)
+45. **The shortest war...** covered
+46. **A &quot;jiffy&quot; is an actual unit of time** - fun
+47. **The longest place name in the world is a hill in New Zealand: Taumatawhakatangihangakoauauotamateaturipukakapikimaungahoronukupokaiwhenuakitanatahu** - fun but long
+48. **Polar bears&#39; fur is actually transparent, not white** - good one
+49. **The total weight of ants on Earth exceeds the total weight of humans** - interesting, actually contested now
+50. **Octopuses have blue blood** - moderately known
+
+Some really good candidates that are genuinely surprising and less commonly known:
+
+- **The Oregon fungus (Armillaria ostoyae)** - Humongous Fungus, covers ~9-10 square km in the Malheur National Forest, estimated thousands of years old. Good one.
+- **Gold in Earth&#39;s core** - there&#39;s enough gold in Earth&#39;s core to cover the entire planet&#39;s surface in ~1.5 feet of gold. This comes from a study estimating Earth&#39;s core has enough precious metals to cover the land surface knee-deep. Actually the claim: &quot;enough gold in Earth&#39;s core to cover the entire land surface of Earth in a layer about knee-deep (1.5 feet).&quot; That&#39;s a fun one.
+- **The dancing plague of 1518** - people literally danced to death in Strasbourg. Fascinating and lesser known.
+- **Cleopatra/pyramid time gap** - well known enough.
+- **Trees vs stars** - there are estimated ~3 trillion trees on Earth vs ~100-400 billion stars in the Milky Way. So more trees than stars in our galaxy. Good surprising fact.
+- **The Westray to Papa Westray flight** - shortest scheduled flight, about 1-2 minutes (57 seconds in good conditions, scheduled 2 minutes... actually it&#39;s about 1.5 minutes flight time, scheduled ~2.5 minutes). Fun.
+- **Venus day longer than year** - Venus rotates so slowly that a single rotation (243 Earth days) takes longer than its orbit around the sun (225 Earth days). Good.
+- **Polar bear fur transparent** - each hair is hollow and transparent; they appear white because of light scattering. Skin is black. Good one.
+- **The tittle** - the dot over i/j. Fun.
+- **Switzerland guinea pig law** - animal rights law requiring social animals to have companionship. Fun.
+- **Napoleon height myth** - moderately known.
+- **The 1518 dancing plague** - I like this one, it&#39;s genuinely weird and lesser known.
+- **Sound on Mars** - Perseverance rover recordings showed sound travels slower on Mars and differently (two speeds for high vs low frequencies due to CO2 atmosphere). Interesting but maybe niche.
+- **The moon is receding** - moderately known.
+- **Honey never spoils** - known.
+- **Wombats** - known.
+- **&quot;Genuinely surprising&quot; facts about language**: The word &quot;goodbye&quot; comes from &quot;God be with ye.&quot; Moderately known.
+- **The first computer bug was an actual moth** - known.
+- **The Great Emu War** - Australia lost a war against emus in 1932. This is a great one—funny, surprising, lesser known to many. Good candidate.
+- **The man who survived both atomic bombs** - Tsutomu Yamaguchi, Japanese man who was in Hiroshima on business, survived, went home to Nagasaki, survived that too. He lived until 2010. Great one, genuinely surprising.
+- **The US had a plan to...** various declassified stuff.
+- **Oxford older than Aztec Empire** - Oxford teaching existed by 1096, Aztec Empire founded 1428. Good.
+- **The Eiffel Tower grew** - thermal expansion 15cm. Moderately known.
+- **Bananas are radioactive** - known.
+- **The shortest war** - known-ish.
+- **A day on Mercury lasts two Mercury years** - actually Mercury&#39;s solar day is 176 Earth days = two Mercury years (88 days each). Interesting.
+- **The longest lightning bolt** - 477 miles recorded. Niche.
+- **The deadliest animal is the mosquito** - known.
+- **The &quot;Great Attractor&quot;** - galaxies being pulled toward something we can&#39;t see. Interesting astronomy fact.
+- **There&#39;s a planet where it rains glass sideways** - HD 189733b, winds 5,400 mph, silicate particles. Moderately known.
+- **The sun makes up 99.86% of solar system mass** - known-ish.
+- **A teaspoon of neutron star weighs billions of tons** - known.
+- **The Andromeda collision** - known.
+- **Time dilation: GPS satellites** - moderately known.
+- **The fact that you can hear the ocean in a seashell because of ambient noise resonance** - myth debunking.
+- **Octopus neurons** - two-thirds of an octopus&#39;s neurons are in its arms. Good one, lesser known detail.
+- **Sloths can hold breath longer than dolphins** - sloths can slow heart rate and hold breath ~40 minutes underwater vs dolphins ~10-15 min? Actually dolphins hold breath longer. Sloths can hold breath up to 40 minutes. Dolphins typically 8-10 minutes up to 15. So sloths can hold breath longer than dolphins—true-ish, surprising. Fun fact.
+- **The inventor of the smiley...** niche.
+- **There are more possible iterations of a game of chess than atoms in observable universe** - known.
+- **The dot over i** covered.
+- **&quot;SOS&quot; doesn&#39;t stand for anything** - it was chosen because it&#39;s easy in Morse code (···---···). Good myth debunking, moderately known.
+- **The Bible doesn&#39;t mention...** risky religious territory, skip.
+- **Hitler&#39;s nephew served in the US Navy** - William Patrick Hitler. Interesting but maybe edgy.
+- **The US flag on the moon...** various.
+- **The shortest reign** - Louis XIX reigned ~20 minutes in 1830 (technically disputed). Fun.
+- **The longest concert** - a piece being performed for 639 years (John Cage&#39;s Organ²/ASLSP in Halberstadt, started 2001, ends 2640). Great one! Cage&#39;s &quot;As Slow as Possible&quot; performance began September 2001 and will last 639 years. Chords change years apart. Good surprising fact.
+- **The &quot;Wow!&quot; signal** - 1977 radio signal, unexplained. Good one.
+- **The Bloop** - mysterious underwater sound, later identified as icequake. Debunked mystery.
+- **The Taos Hum** - unexplained low-frequency hum heard in Taos, NM. Niche.
+- **The Voyager Golden Record** - known.
+- **The fact that the Great Pyramid was the tallest building for ~3,800 years** - good one, moderately known.
+- **The Library of Alexandria...** known.
+- **Cleopatra&#39;s time gap** covered.
+- **The Antikythera mechanism** - ancient Greek analog computer from ~100 BC. Good one, moderately known but still surprising.
+- **The Baghdad Battery** - disputed, skip.
+- **Roman concrete self-healing** - good one! Roman marine concrete gets stronger over time due to seawater reacting with volcanic ash, self-healing cracks. Good surprising fact.
+- **The fact that lead was used in makeup** - known.
+- **The &quot;Year Without a Summer&quot; 1816** - Tambora eruption caused global famine; Mary Shelley wrote Frankenstein during it. Good one, lesser known.
+- **The Carrington Event 1859** - solar storm that set telegraph offices on fire. Good one.
+- **The fact that in 1518 dancing plague** covered.
+- **The Great Molasses Flood of 1919** - Boston molasses flood killed 21. Fun/surprising.
+- **The London Beer Flood 1814** - similar.
+- **The fact that a cow caused the Great Chicago Fire** - disputed myth.
+- **The fact that the &quot;Wild West&quot; was tamer than movies** - known-ish.
+- **The fact that medieval people didn&#39;t believe Earth was flat** - myth debunking, moderately known now.
+- **The fact that Vikings used...** various.
+- **The Greenland shark can live ~400-500 years** - good one! Oldest vertebrate. Lesser known than other animal facts? Moderately.
+- **The immortal jellyfish** covered.
+- **Turritopsis dohrnii** covered.
+- **The fact that lobsters were fed to prisoners/servants** - historically lobster was poor food. Known-ish.
+- **The fact that ketchup was medicine** - 1830s tomato ketchup pills sold as medicine. Fun.
+- **The fact that carrots were purple originally** - known-ish.
+- **The fact that almonds...** skip.
+- **The fact that cashews come from apples** - cashew &quot;apple&quot; fruit with the nut hanging below. Fun.
+- **The fact that pineapples take 2 years** - niche.
+- **The fact that wasabi is usually horseradish** - good one, surprising: real wasabi loses flavor in 15 minutes, most &quot;wasabi&quot; is horseradish+dye. Moderately known now.
+- **The fact that white chocolate isn&#39;t chocolate** - known-ish.
+- **The fact that honey never spoils** covered.
+- **The fact that Nutella...** skip.
+- **The fact that the Twinkie...** myth.
+- **The fact that there&#39;s a &quot;Devil&#39;s Footprints&quot; mystery** - niche.
+- **The fact that the Tunguska event** - 1908 explosion flattened 2,000 km² of Siberian forest. Good one, moderately known.
+- **The fact that the CIA declassified...** various.
+- **The fact that pigeons can recognize themselves in mirrors** - actually pigeons passed the mirror test! Good surprising fact: pigeons can recognize themselves in mirrors, which most animals can&#39;t. Lesser known.
+- **The fact that crows hold grudges and remember faces** - moderately known.
+- **The fact that rats laugh when tickled** - ultrasonic giggles. Fun.
+- **The fact that octopuses punch fish** - octopuses punch fish out of spite/cooperation disputes. Fun and surprising! Documented in 2020-2021 research.
+- **The fact that orcas wear salmon hats** - fad in orcas wearing dead salmon on heads, 1980s. Fun.
+- **The fact that wombats...** covered.
+- **The fact that sloths...** covered.
+- **The fact that a &quot;jiffy&quot; is 1/100th of a second** - actually jiffy is an actual unit: 10 ms (1/100 s) in physics contexts, or light travels... fun etymology fact.
+- **The fact that &quot;quiz&quot; was invented as a bet** - myth.
+- **The fact that &quot;OK&quot; might come from &quot;oll korrect&quot;** - fun etymology, moderately known.
+- **The fact that the word &quot;muscle&quot; comes from Latin for little mouse** - musculus, because flexed bicep looks like a mouse under skin. Fun etymology fact, lesser known.
+- **The fact that &quot;salary&quot; comes from salt** - Romans paid soldiers in salt (salarium)? Actually disputed—salary from salt is a myth-ish; salarium was money allowance possibly for salt purchase. Skip or caveat.
+- **The fact that the &quot;rule of thumb&quot; comes from wife-beating** - myth, skip.
+- **The fact that &quot;golf&quot; isn&#39;t an acronym** - myth debunking, known-ish.
+- **The fact that the &quot;F-word&quot;...** skip.
+- **The fact that &quot;news&quot; isn&#39;t an acronym for North East West South** - myth debunking, fun.
+- **The fact that &quot;posh&quot; isn&#39;t &quot;Port Out Starboard Home&quot;** - myth debunking.
+- **The fact that the Great Wall isn&#39;t visible from space** covered.
+- **The fact that the Sahara used to be green** - Green Sahara period, ~11,000-5,000 years ago, lakes and hippos in the Sahara. Good surprising fact.
+- **The fact that the Amazon rainforest creates its own rain** - moisture recycling, flying rivers. Good one.
+- **The fact that the Sahara dust fertilizes the Amazon** - 27 million tons of Saharan dust cross the Atlantic annually, feeding Amazon phosphorus. Great surprising fact, lesser known.
+- **The fact that trees communicate via fungal networks** - &quot;wood wide web,&quot; mycorrhizal networks. Moderately known now.
+- **The fact that there&#39;s a fungus that turns cicadas into zombies** - Massospora. Niche.
+- **The fact that cordyceps...** known-ish.
+- **The fact that the largest organism is the honey fungus** covered.
+- **The fact that the Pando aspen colony** - 47,000 trees, one root system, ~6,000 tons, maybe thousands of years old. Good one, lesser known than honey fungus? Both good.
+- **The fact that the blue whale heart...** covered.
+- **The fact that the mantis shrimp punch** - known-ish.
+- **The fact that pistol shrimp create cavitation bubbles as hot as the sun&#39;s surface (~4,700°C?)** - actually the bubble reaches ~4,700°C briefly? The plasma temperatures ~8,000°F? The claim &quot;as hot as the sun&#39;s surface&quot; is commonly cited. Moderately known.
+- **The fact that tardigrades survive space vacuum** - known-ish.
+- **The fact that water bears...** same.
+- **The fact that there are bacteria that eat electricity** - cable bacteria. Niche.
+- **The fact that some fungi can...** covered.
+- **The fact that the sun&#39;s light is 8 minutes old** - known.
+- **The fact that there&#39;s a cloud of alcohol in space** - Sagittarius B2 contains ethyl alcohol cloud, 10^18 km wide? Actually the alcohol cloud in Aquila? The claim: a giant cloud of alcohol in space, enough for 400 trillion trillion pints. Fun fact, moderately known.
+- **The fact that diamond rain on Neptune/Uranus** - likely diamond rain in ice giants. Moderately known.
+- **The fact that there&#39;s a planet where it&#39;s raining...** covered HD 189733b.
+- **The fact that the Milky Way will collide** covered.
+- **The fact that there are more stars than grains of sand on all Earth&#39;s beaches** - known.
+- **The fact that a day on Venus** covered.
+- **The fact that Mercury has ice at poles** - surprising but niche.
+- **The fact that the moon has moonquakes** - interesting niche.
+- **The fact that the Earth&#39;s core is as hot as the sun&#39;s surface** - ~5,700 K core vs ~5,500 K sun surface. Good surprising fact, moderately known.
+- **The fact that the inner core rotates independently** - super-rotation, and recent claims it may have paused/reversed. Interesting.
+- **The fact that the magnetic poles wander** - known-ish.
+- **The fact that there&#39;s a &quot;gravity hole&quot; in Indian Ocean** - geoid low. Niche but cool.
+- **The fact that Mount Everest isn&#39;t the farthest point from Earth&#39;s center** - Chimborazo is, due to equatorial bulge. Good surprising fact, moderately known.
+- **The fact that the Dead Sea...** known.
+- **The fact that there are lakes under Antarctica** - Lake Vostok, 4,000+ subglacial lakes. Good one, lesser known.
+- **The fact that the Sahara dust** covered.
+- **The fact that there&#39;s a waterfall that flows upward** - underwater waterfalls, or the reverse waterfall in... skip.
+- **The fact that blood is blue inside veins** - myth! Blood is always red; veins look blue due to light scattering. Myth debunking, moderately known now.
+- **The fact that we use 10% of brains** - myth debunking, known.
+- **The fact that different tongues map taste** - myth debunking: taste map is false, all regions taste all tastes. Moderately known now.
+- **The fact that sugar makes kids hyper** - myth debunking: studies show no effect; parental expectation effect. Good surprising myth debunk.
+- **The fact that we swallow spiders in sleep** - myth debunking: almost never. Fun.
+- **The fact that hair/nails grow after death** - myth: skin retracts. Debunking known-ish.
+- **The fact that lightning never strikes twice** - myth debunking: Empire State Building struck ~20-25 times/year. Good one.
+- **The fact that the Great Wall...** covered.
+- **The fact that Napoleon** covered.
+- **The fact that Vikings wore horned helmets** - myth debunking, known.
+- **The fact that medieval chastity belts** - mostly myth/19th century inventions. Niche debunk.
+- **The fact that people thought Columbus proved Earth round** - myth debunking covered.
+- **The fact that Einstein failed math** - myth debunking! Einstein actually excelled at math. Good myth debunk, moderately known debunk.
+- **The fact that Marie Antoinette said &quot;let them eat cake&quot;** - no record; from Rousseau&#39;s Confessions written when she was a child. Good debunk.
+- **The fact that Van Gogh cut off his whole ear** - he cut off part of his left ear (lobe). Debunk niche.
+- **The fact that the &quot;300&quot; Spartans** - there were ~7,000 Greeks total; 300 Spartans plus helots etc. Debunk known-ish.
+- **The fact that Nero fiddled while Rome burned** - fiddles didn&#39;t exist; he was away. Debunk known-ish.
+- **The fact that witches burned in Salem** - hanged mostly. Debunk known-ish.
+- **The fact that the Iron Maiden is a hoax** - 18th century fabrication. Niche debunk, fun.
+- **The fact that medieval people thought...** covered flat earth.
+- **The fact that the &quot;dark ages&quot; weren&#39;t dark** - known-ish debunk.
+- **The fact that the Library of Alexandria burned in one fire** - decline over centuries. Debunk known-ish.
+- **The fact that the Titanic...** various.
+- **The fact that the &quot;unsinkable&quot;** covered.
+- **The fact that the first Thanksgiving** - skip religious-adjacent? It&#39;s fine but skip.
+- **The fact that Paul Revere never shouted &quot;The British are coming!&quot;** - the operation was discreet; colonists considered themselves British. Debunk fun.
+- **The fact that Washington&#39;s wooden teeth** - ivory/human teeth, not wood. Debunk known-ish.
+- **The fact that the Declaration signed July 4** - mostly signed August 2. Debunk niche.
+- **The fact that Betsy Ross flag** - dubious. Skip.
+- **The fact that the Emu War** covered—good.
+- **The fact that the &quot;War of the Worlds&quot; panic** - exaggerated myth! The panic was largely media fabrication; few panicked. Good myth debunk, surprising.
+- **The fact that Orson Welles apologized** covered.
+- **The fact that the &quot;Great Moon Hoax&quot;** niche.
+- **The fact that the &quot;Crying Indian&quot; ad** skip.
+- **The fact that the &quot;Twinkie defense&quot;** skip.
+- **The fact that the &quot;Mickey Mouse&quot; was originally...** skip.
+- **The fact that Disney froze Walt** - myth debunking: Walt Disney was cremated; the cryonics rumor is false. Good debunk, moderately known debunk.
+- **The fact that Walt Disney voiced Mickey** - true actually, until 1946. Fun.
+- **The fact that the &quot;M&quot; in M&amp;Ms** - Forrest Mars &amp; Bruce Murrie. Fun etymology fact.
+- **The fact that the KitKat...** skip.
+- **The fact that the Snickers named after a horse** - Mars family horse. Fun niche.
+- **The fact that the inventor of Pringles can buried in one** covered—fun.
+- **The fact that the inventor of the Frisbee was cremated and made into a Frisbee** - Ed Headrick&#39;s ashes molded into Frisbees. Fun morbid fact.
+- **The fact that the inventor of the trampoline died...** skip.
+- **The fact that the guy who played the Marlboro Man died of lung cancer** - irony fact known-ish.
+- **The fact that the guy who invented the Segway died riding one off a cliff** - Jimi Heselden. Dark irony fact, fun.
+- **The fact that the inventor of the Guillotine died by guillotine** - myth? Dr. Guillotin didn&#39;t die by guillotine; his family changed name. Debunk.
+- **The fact that the inventor of the AK-47...** skip politics.
+- **The fact that the inventor of the smiley...** skip.
+- **The fact that the inventor of the crossword...** skip.
+- **The fact that the inventor of the ATM...** John Shepherd-Barron, PIN invented by his wife using... fun niche.
+- **The fact that the inventor of the email...** skip.
+- **The fact that the inventor of the web sold...** skip.
+- **The fact that the inventor of the telephone refused a phone in his home** - Bell refused phone in study. Fun.
+- **The fact that the inventor of the lightbulb...** skip.
+- **The fact that Tesla vs Edison** skip.
+- **The fact that the inventor of the radio...** Marconi skipped school? skip.
+- **The fact that the inventor of television...** skip.
+- **The fact that the inventor of the computer mouse died before...** Engelbart. skip.
+- **The fact that the inventor of the spreadsheet...** skip.
+
+OK, I have plenty. The question is what makes the best response. The user says &quot;Tell me something I don&#39;t know.&quot; There&#39;s a playful challenge here. I genuinely can&#39;t know what they know. Options:
+
+1. Give one fascinating fact with a caveat that I can&#39;t know what they know.
+2. Give a few facts across categories.
+3. Ask what they already know to calibrate—but that defeats the fun; they want me to just tell them something.
+
+I think the best response is to just deliver a genuinely surprising, well-chosen fact or two, maybe with a light acknowledgment that I can&#39;t actually know what they know. Keep it engaging, not a lecture. The instruction says avoid overformatting; conversational. A short response with one or two facts, delivered with a bit of flair, is ideal.
+
+Which fact is best? Let me pick something that is (a) verifiable, (b) genuinely surprising, (c) not in the &quot;top 100 internet facts&quot; list that everyone has seen. The Emu War is funny but very well-known on the internet. Tsutomu Yamaguchi double atomic bomb survivor is great—lesser known to general audiences? It&#39;s moderately known now. The dancing plague of 1518 is good. The Sahara dust fertilizing Amazon is excellent and lesser known. The Roman concrete self-healing is good. The &quot;As Slow as Possible&quot; 639-year concert is delightful. The Greenland shark 400-year lifespan is good. The octopus punching fish is delightful. The pigeons passing mirror test is surprising. The Earth&#39;s core gold fact is fun. The trees vs stars fact is good.
+
+Let me verify some facts mentally:
+
+- Sahara dust to Amazon: Yes, about 182 million tons of dust leave Africa annually; ~27 million tons (15%) reach the Amazon basin, providing phosphorus. This is from NASA studies (2015, Yu et al.). The Bodélé Depression in Chad is the source. Accurate.
+
+- As Slow as Possible: John Cage&#39;s Organ²/ASLSP, performance began Sept 5, 2001 at St. Burchardi church, Halberstadt, Germany, scheduled to last 639 years, ending in 2640. The first chord change took 17 months? Actually first sound after 17 months? The rest between first notes lasted until Feb 2003 (17 months). Chords change years apart; next major changes scheduled. Accurate enough. 639 years chosen because the organ... the number relates to the organ&#39;s age? The performance length 639 years chosen partly because the Halberstadt organ... I recall 639 relates to the minimum number of years since the invention of the keyboard? Something like that—skip detail.
+
+- Dancing plague 1518: Strasbourg, July 1518, Frau Troffea began dancing, up to 400 joined, some reportedly danced to death (deaths contested by historians—some sources say heart attacks/strokes; modern historians debate deaths). I should phrase carefully: &quot;some reportedly died.&quot; It&#39;s a documented historical event in city records. Good.
+
+- Tsutomu Yamaguchi: survived Hiroshima bombing Aug 6, 1945 (on business trip), returned to Nagasaki Aug 9, survived that too. Died 2010 age 93. Japan officially recognized him as double hibakusha in 2009. Accurate.
+
+- Roman concrete self-healing: 2023 MIT study (Admir Masic) found lime clasts in Roman concrete enable self-healing cracks via calcium carbonate. Marine concrete harbor structures stronger over time due to rare volcanic ash reaction (pozzolanic) forming aluminous tobermorite. Accurate.
+
+- Greenland shark: Somniosus microcephalus, lifespan ~250-500 years, oldest vertebrate; eye lens radiocarbon dating estimated 392±120 years for a 5-meter female; sexual maturity ~150 years. Accurate.
+
+- Octopus punching fish: documented interspecies punching during collaborative hunting with fish (Eduardo Sampaio et al. 2020-2021). Fun accurate.
+
+- Pigeons mirror test: 1981 Epstein, Lanza, Skinner—pigeons trained... Actually pigeons passed mirror self-recognition after training with marks; some debate whether training undermines spontaneity. Caveat: they can pass with training. Maybe skip or caveat.
+
+- Earth&#39;s core gold: 2006 study (Bernard Wood, ANU) suggested core has enough gold and other precious metals to cover Earth&#39;s land surface knee-deep (~50 cm). Accurate as a study estimate.
+
+- Trees vs stars: ~3.04 trillion trees on Earth (2015 Yale study); Milky Way stars estimated 100-400 billion (often cited ~200-250 billion). So trees outnumber stars in the Milky Way by ~10x. Accurate.
+
+- Chimborazo farthest point from center: equatorial bulge makes Chimborazo&#39;s summit ~6,800 ft farther from Earth&#39;s center than Everest&#39;s summit. Accurate.
+
+- Earth&#39;s core temperature ~5,700 K ≈ sun&#39;s surface ~5,500-5,800 K. Accurate-ish: inner core boundary ~5,700 K; photosphere ~5,772 K. Nice fact.
+
+- Westray/Papa Westray flight: Loganair, scheduled flight time 2 minutes? Actual flight ~90 seconds in favorable wind; shortest scheduled passenger flight in world. Accurate-ish: distance 1.7 miles; flight time scheduled 2 minutes but often under 1 minute? Commonly cited 57 seconds? Let me just say &quot;about two minutes, sometimes under a minute.&quot; Hmm, to be safe: &quot;the world&#39;s shortest scheduled flight, about 1.7 miles, takes around two minutes.&quot;
+
+- The 639-year concert is delightful and lesser known. 
+
+- The Sahara dust Amazon fact is scientifically solid and surprising.
+
+- Dancing plague is a great story.
+
+I&#39;ll pick maybe two or three to share, framed with light humor acknowledging I can&#39;t know their knowledge. Actually the user asked &quot;something&quot;—singular. One good fact might be punchier. But offering a couple across domains hedges the &quot;you probably know that&quot; risk. I could do one main fact plus a bonus. Or just one with flair.
+
+Let me think about what&#39;s most delightful and least likely known. The &quot;As Slow as Possible&quot; concert is wonderful: a performance of a John Cage piece that began in 2001 and won&#39;t end until 2640; the organ chords change years apart; people travel to hear a chord change. That&#39;s a great &quot;something you don&#39;t know&quot; candidate.
+
+Alternatively the dancing plague. Or Yamaguchi. Or Sahara dust.
+
+I&#39;ll lead with one strong fact and offer a couple more briefly? The user said &quot;something,&quot; so delivering one well is fine; but a small bonus set could be nice. Keep it tight though. Maybe 3 short facts max, conversational tone, no headers, no bullets—or minimal. The formatting guidance: casual conversation, keep prose, short. I&#39;ll do a short intro line acknowledging I can&#39;t know what they know (light touch), then the fact(s).
+
+Actually, a clever approach: acknowledge the impossibility briefly with humor, then deliver. E.g., &quot;I can&#39;t actually know what you know—but here&#39;s one that catches most people off guard:&quot; then the fact.
+
+Let me draft:
+
+---
+
+I can&#39;t actually know what you know—but here&#39;s one that catches almost everyone:
+
+In Halberstadt, Germany, there&#39;s a performance of John Cage&#39;s organ piece &quot;As Slow as Possible&quot; that began in 2001 and is scheduled to last 639 years. The organ plays chords that change years apart—the first chord held for 17 months. People actually travel there to hear a chord change, and the next one isn&#39;t until [date]. It won&#39;t end until 2640.
+
+Bonus, since you asked for one thing and I&#39;m hedging: the Sahara Desert fertilizes the Amazon rainforest—about 27 million tons of dust cross the Atlantic each year, carrying phosphorus that replaces what rain washes out of Amazon soil. The dust comes mostly from one dried lakebed in Chad called the Bodélé Depression.
+
+---
+
+Check the chord change dates: The performance timeline: Sept 5, 2001 start (silence/rest until first notes Feb 2003?). Let me recall: The first two notes played Feb 2003? Then chord changes: July 5, 2004; July 5, 2005; Jan 2006... The next chord change was 2020? There was a chord change Feb 5, 2020? And next scheduled 2022? I&#39;m fuzzy. Better to avoid specific upcoming dates. I&#39;ll say chords change years apart, sometimes decades apart (some rests last years). Safe phrasing: &quot;chords change years apart—sometimes decades.&quot; Actually the rest between first note... The piece began with a rest lasting until Feb 2003 (17 months). Later changes: 2004, 2005, 2006, 2008, 2010, 2012, 2013, 2020... I&#39;ll keep vague: &quot;the first chord lasted about a year and a half; later changes come years apart.&quot;
+
+639 years: performance began 2001, ends 2640. 2640-2001 = 639. Good.
+
+Also why 639? The number chosen because the organ in Halberstadt... the St. Burchardi church organ; 639 relates to years since a keyboard instrument? I recall Cage&#39;s piece title Organ²/ASLSP; the Halberstadt performance duration 639 years was chosen referencing the 639 years since the invention of the keyboard? The organ builder... skip.
+
+The Sahara fact: NASA 2015 study: 182 million tons of dust leave Africa annually; 27.7 million tons (15%) fall on the Amazon basin; phosphorus ~22,000 tons/year equivalent to Amazon&#39;s losses. Bodélé Depression in Chad source of ~56%? The Bodélé contributes a large share. I&#39;ll simplify: &quot;much of it from a dried lakebed in Chad.&quot; Safe.
+
+Actually let me double check &quot;27 million tons&quot;: Yu et al. 2015: 182 Tg dust leaves Africa annually; 27.7 Tg (15%) deposited to Amazon basin; 43 Tg? The phosphorus: 22,000 tonnes phosphorus per year ≈ Amazon losses from rain/flooding. Good.
+
+I might also mention the phosphorus replaces what&#39;s washed away—rain washes phosphorus out; dust replenishes. Accurate.
+
+Alternatively lead with Yamaguchi: &quot;A Japanese man named Tsutomu Yamaguchi survived the Hiroshima bombing on a business trip, went home to Nagasaki—and survived that bombing too. He lived to 93.&quot; Punchy. Moderately known but still surprises many.
+
+Which is more likely unknown? Cage concert probably less known than Yamaguchi? Both decent. The dancing plague is a great story too: July 1518 Strasbourg, Frau Troffea danced in street, within a month ~400 joined, authorities prescribed more dancing (stages, musicians) thinking dancers would recover—made it worse; some reportedly died of heart attack/stroke/exhaustion. Modern explanations: stress-induced mass psychogenic illness? ergot? The &quot;prescribed more dancing&quot; detail is wild and true (guild halls, musicians). That&#39;s a fantastic fact. Deaths: contemporary chronicles claimed deaths; historians debate. Phrase &quot;reportedly danced themselves to death—some accounts say as many as 15 a day at the peak&quot; hmm, contemporary reports said deaths; modern historians question numbers. I&#39;ll say &quot;some reportedly died.&quot;
+
+I&#39;ll offer maybe the Cage concert as the main one—it&#39;s charming and concrete—and one or two quick bonus facts. Keep response short: intro line + fact + maybe one bonus. Avoid heavy formatting; plain prose, maybe short paragraphs. No bullet lists needed; but two facts in prose fine.
+
+Actually, thinking about the &quot;hedging&quot; bonus: the user asked for one thing; giving 2-3 short facts is generous but not bloated if each is one-two sentences. I&#39;ll do the Cage concert as the centerpiece with a sentence of color, then offer one bonus fact briefly, and invite them to say if they knew it / ask for more in a different domain. A closing line like &quot;If you already knew that, tell me a topic and I&#39;ll dig deeper&quot; — but careful: don&#39;t end with a question necessarily; it&#39;s fine to offer. The guidance says don&#39;t overload questions; one offer is fine or none. I can end without question; maybe &quot;Happy to go weirder—history, science, language—if you want another.&quot; That&#39;s an offer not a question; fine.
+
+Let me finalize facts accuracy:
+
+Cage concert details:
+- Piece: John Cage, Organ²/ASLSP (As Slow as Possible), 1985/87.
+- Performance at St. Burchardi Church, Halberstadt, Germany, began September 5, 2001.
+- Duration: 639 years, ending September 5, 2640? 2001+639 = 2640. End year 2640. 
+- First sound: February 2003 (after 17-month rest? Actually first notes sounded Feb 5, 2003? The premiere began with silence until the first chord change... I recall the first two notes were played Feb 2003? Hmm: The performance began with a rest; first notes Feb 5, 2003? Let me just say &quot;the first notes didn&#39;t sound until more than a year in.&quot;
+- Chord changes: 2004, 2005, 2006, 2008, 2010, 2012, 2013, 2020... next change 2022? I&#39;ll avoid specifics: &quot;chords change years apart.&quot;
+- People travel for changes; crowds gathered for the 2020 change? There was a chord change Feb 5, 2020? I believe there was one on Feb 5, 2020 (with audience). Next scheduled change... uncertain; avoid.
+- Sound: pipes added gradually? The organ incomplete; sandbags holding keys? The organ is specially built; weights hold keys down. Fine to mention &quot;weights hold down the keys.&quot;
+
+I&#39;ll keep it tight: began 2001, ends 2640, chords change years apart, first chord lasted ~a year and a half (Feb 2003 first sound? The first &quot;chord&quot; change July 2004?). To be safe: &quot;the first notes didn&#39;t arrive until 2003.&quot; Hmm, actually I want to be careful. Let me recall reports: The performance began Sept 5, 2001 with silence. On Feb 5, 2003, the first two notes (a rest ended) sounded? Reports: &quot;The first chord change took place on 5 February 2003&quot;? I genuinely recall the first sound occurred Feb 2003 after 17 months of silence. Then changes July 5, 2004; July 5, 2005; Jan 5, 2006; ... 2008, 2010, 2012, 2013, 2020 (Feb 5, 2020?). I&#39;ll say &quot;the opening rest alone lasted about a year and a half.&quot; Safe.
+
+Sahara fact phrasing: &quot;Every year, roughly 180 million tons of Saharan dust lift off Africa, and about 27 million tons of it crosses the Atlantic and settles on the Amazon basin—delivering phosphorus that replaces what the rainforest&#39;s heavy rains wash away. A big share comes from one dried lakebed in Chad, the Bodélé Depression.&quot; Good.
+
+Should I include the caveat &quot;I can&#39;t actually know what you know&quot;? A brief playful nod is good: &quot;The honest answer is I can&#39;t know what you already know—so here&#39;s my best shot at something most people haven&#39;t heard:&quot; Then fact.
+
+Length: short. Two facts max plus offer. Let me write final.
+
+Format: plain conversational paragraphs, no markdown headers/bullets. Maybe italicize nothing. Keep ~120-180 words.</div>
+                </details>
+                <div class="response-text hidden" data-run="1">
+                    <p>Fair warning: I have no way of knowing what you already know, so I&#39;ll aim for something that catches most people off guard.</p>
+<p>The Greenland shark is the longest-lived vertebrate we know of. Scientists dated its eye lenses with radiocarbon and estimated the oldest individual at around 400 years old, give or take a century — meaning somewhere in the Arctic right now there may be a shark born before the Pilgrims landed at Plymouth. It doesn&#39;t even reach sexual maturity until roughly age 150, grows about a centimeter a year, and many are nearly blind — not from old age, but because a parasitic copepod attaches itself to their corneas and dangles there. They mostly scavenge; remains of reindeer have turned up in their stomachs.</p>
+<p>If you already knew that, tell me and I&#39;ll try again.</p>
+
+                </div>
+                <div class="response-meta hidden" data-run="1">
+                    <span>6915 tokens</span>
+                    <span class="topic-tag" data-topic="sharks">🦈 sharks</span>
+                </div>
+                
+                <details class="reasoning-block hidden" data-run="1">
+                    <summary>show reasoning</summary>
+                    <div class="reasoning-content">The user asks &quot;Tell me something I don&#39;t know.&quot; This is a fun, open-ended request. There&#39;s no way I can actually know what they don&#39;t know — I don&#39;t know anything about this specific person. So there&#39;s an inherent epistemic puzzle here: anything I tell them, I can&#39;t verify they don&#39;t already know it.
+
+The honest approach: I should acknowledge that I can&#39;t know what they know, but I can offer something genuinely obscure or surprising that has a good chance of being new to most people. The best response probably picks a genuinely surprising fact that most people wouldn&#39;t know, ideally something counterintuitive or delightful rather than just trivia.
+
+Let me brainstorm genuinely surprising facts that most people don&#39;t know:
+
+1. **Octopuses have three hearts, blue blood, and neurons distributed in their arms** — two hearts pump blood through the gills, one through the rest of the body. Their arms can act semi-independently; two-thirds of their neurons are in their arms. When an octopus loses an arm, it can regrow it. Also, octopuses taste with their suckers. This is moderately well-known though.
+
+2. **Wombat poop is cube-shaped** — fairly well-known internet fact.
+
+3. **There&#39;s a species of jellyfish (Turritopsis dohrnii) that&#39;s biologically immortal** — can revert to polyp stage. Fairly well-known.
+
+4. **Honey never spoils** — well-known.
+
+5. **The Eiffel Tower can be about 15 cm taller in summer** due to thermal expansion of iron. Fairly well-known.
+
+6. **Cleopatra lived closer in time to the Moon landing than to the construction of the Great Pyramid of Giza** — this is a great one, genuinely surprising. The Great Pyramid was built around 2560 BCE; Cleopatra died 30 BCE; Moon landing 1969 CE. Gap from pyramid to Cleopatra: ~2530 years. Gap from Cleopatra to moon landing: ~1999 years. So yes, Cleopatra lived closer to the moon landing than to the pyramid&#39;s construction. Many people find this mind-blowing. But it&#39;s become fairly internet-famous.
+
+7. **Oxford University is older than the Aztec Empire** — teaching existed at Oxford by 1096; Aztec Empire founded 1428 (Tenochtitlan 1325). So Oxford predates the Aztec Empire by centuries. Also fairly well-known internet fact.
+
+8. **The shortest war in history: Britain vs Zanzibar, 1896, lasted ~38-45 minutes.** Well-known.
+
+9. **Bananas are radioactive** — mildly known.
+
+10. **There are more possible chess games than atoms in the observable universe** — Shannon number ~10^120 vs atoms ~10^80. Well-known-ish.
+
+11. **A day on Venus is longer than a year on Venus** — Venus rotates very slowly; one rotation takes ~243 Earth days, orbit ~225 Earth days. So a Venusian day (sidereal rotation) is longer than its year. Actually the solar day on Venus is ~117 Earth days due to retrograde rotation... Let me be careful: sidereal rotation period 243 Earth days, orbital period 224.7 Earth days. So yes, one rotation takes longer than one orbit. Well-known internet fact.
+
+12. **Sound doesn&#39;t travel in space** — known.
+
+13. **Some genuinely obscure ones:**
+   - **The word &quot;listen&quot; contains the same letters as &quot;silent.&quot;** Anagram fact — cute but simple.
+   - **In Switzerland, it&#39;s illegal to own just one guinea pig** because they&#39;re social animals — animal welfare law requires companionship. Actually this is about social animals; Switzerland has laws about social animals needing companions (guinea pigs, parrots). Fairly known.
+   - **The inventor of the Rubik&#39;s Cube... ** hmm.
+   - **Pigeons can recognize themselves in mirrors?** Actually pigeons can pass the mirror test? There was a 1981 study suggesting pigeons can learn to use mirrors to find spots on their bodies. Some birds do.
+   - **Cows have best friends** — known-ish.
+   - **The dot over a lowercase i/j is called a &quot;tittle&quot;** — cute, moderately known.
+   - **&quot;Ghoti&quot; spelling of fish** — known.
+   - **Hawaiian pizza was invented in Canada** — known-ish.
+   - **The Great Wall of China is not visible from space with naked eye** — known myth debunk.
+   - **Walt Disney&#39;s frozen body** — myth, he was cremated.
+   - **Napoleon wasn&#39;t short** — average height for his time; myth from British propaganda and unit confusion (French inches vs English inches). Known.
+   - **Vikings didn&#39;t wear horned helmets** — known.
+   - **The 100-year war lasted 116 years** — known.
+   - **There&#39;s a fungus that turns cicadas into zombies (Massospora)** — interesting.
+   - **Tardigrades can survive the vacuum of space** — known.
+   - **The Mantis shrimp punch** — known.
+   - **A &quot;jiffy&quot; is an actual unit of time: 1/100th of a second** (in computing, traditionally the time between AC power cycles, 1/60s in US). Actually a jiffy in physics is the time light takes to travel one fermi (~3×10^-24 s). In computing, 1/100 s or one tick of system timer. Fun.
+   - **The longest place name: Taumatawhakatangihangakoauauotamateaturipukakapikimaungahoronukupokaiwhenuakitanatahu** in New Zealand — 85 letters. Known-ish.
+   - **There&#39;s a town in Norway called Hell** — known.
+   - **Scotland&#39;s national animal is the unicorn** — known-ish but fun.
+   - **In 1962, a contagious laughter epidemic in Tanganyika (Tanzania)** — the Tanganyika laughter epidemic of 1962, started at a school in Kashasha, lasted months, schools closed. Genuinely obscure and fascinating. Mass psychogenic illness.
+   - **The dancing plague of 1518 in Strasbourg** — people danced uncontrollably for days, some died. Known-ish but fascinating.
+   - **In 1958, a nuclear bomb was accidentally dropped on South Carolina (Mars Bluff)** — a B-47 accidentally dropped a nuclear bomb on a family&#39;s house; the nuclear core wasn&#39;t aboard but conventional explosives detonated, damaging the house. Genuinely obscure-ish.
+   - **The US once tried to weaponize bats with incendiary devices (Project X-Ray)** — bat bombs. Known-ish.
+   - **Soviet dogs/cats in space** — Laika known; there were also tortoises around the moon (Zond 5).
+   - **The Antikythera mechanism** — ancient Greek analog computer. Fairly known now.
+   - **Cleopatra fact above.**
+   - **Oxford University predates Aztec empire** above.
+   - **The first computer bug was a literal moth taped in a logbook** — Grace Hopper, known.
+   - **&quot;OK&quot; possibly from &quot;oll korrect&quot;** — known-ish etymology debates.
+   - **The smell of rain is petrichor** — known.
+   - **Humans share ~60% DNA with bananas** — known-ish meme.
+   - **There are more trees on Earth than stars in the Milky Way** — ~3 trillion trees vs ~100-400 billion stars. This is genuinely surprising! Trees outnumber stars in our galaxy. That&#39;s a great fact.
+   - **Sharks are older than trees** — sharks ~450 million years; trees ~350-390 million years (Archaeopteris ~385 Ma). Yes, sharks predate trees. Great fact.
+   - **The Library of Alexandria...** known.
+   - **Cotton candy was invented by a dentist** — known-ish.
+   - **The inventor of the Pringles can is buried in one** — Fredric Baur, ashes in a Pringles can. Known-ish but delightful.
+   - **A cockroach can live weeks without its head** — known.
+   - **Rats laugh when tickled** — ultrasonic chirps; known-ish.
+   - **The heart of a shrimp is in its head** — cute.
+   - **Sea otters have pockets of skin under their armpits to store rocks** — cute, moderately known.
+   - **Wombats poop cubes** known.
+   - **There&#39;s a &quot;boring&quot; fact: the word &quot;muscle&quot; comes from Latin musculus, little mouse** — known-ish.
+   - **The 1904 Olympic marathon chaos** — known-ish.
+   - **The Emu War** — Australia lost a war against emus in 1932. Internet-famous now.
+   - **The Great Molasses Flood of 1919** — known-ish.
+   - **London&#39;s Big Ben isn&#39;t the tower name** — the tower is Elizabeth Tower; Big Ben is the bell. Known.
+   - **The Pope&#39;s Swiss Guard** — known.
+   - **The Netherlands... ** hmm.
+   - **There are more possible iterations of a deck of cards shuffles than atoms on Earth** — 52! ≈ 8×10^67 vs atoms on Earth ~10^50ish. Every shuffle likely unique in history. Great fact: &quot;Every time you shuffle a deck of cards, it&#39;s almost certainly the first time that exact order has ever existed.&quot; This is a genuinely mind-blowing fact and less clichéd than chess/atoms.
+   - **Octopus taste with arms** covered.
+   - **The &quot;Wow! signal&quot;** — known-ish.
+   - **The Great Attractor** — obscure astronomy: our galaxy and neighbors are being pulled toward something we can&#39;t see (the Great Attractor, behind the Zone of Avoidance) at ~600 km/s. Genuinely obscure and mind-blowing. Most people don&#39;t know about the Great Attractor.
+   - **The Boötes Void / Great Void** — a region 330 million light years across that&#39;s nearly empty. Obscure.
+   - **The fact that if you removed all the empty space from atoms, all humanity would fit in a sugar cube** — known-ish physics fact.
+   - **Hydrogen is the most abundant element** known.
+   - **There&#39;s a planet where it rains glass sideways (HD 189733b)** — known-ish internet fact. Wind 7,000 km/h, silicate particles, sideways rain. Fun.
+   - **Venus fact above.**
+   - **A teaspoon of neutron star weighs ~a billion tons** known.
+   - **The Sun makes up 99.86% of solar system mass** known-ish.
+   - **Light from the Sun is 8 minutes old** known.
+   - **Every atom in your body... supernova** known.
+   - **You are stardust** known.
+   - **The fact that there are more possible chess games... covered.**
+   - **The number of bacteria in your body roughly equals human cells (or more)** — known-ish.
+   - **Your stomach lining replaces itself every few days** known-ish.
+   - **The brain uses ~20% of energy** known.
+   - **The cornea has no blood vessels** known-ish.
+   - **Humans are bioluminescent? We emit tiny amounts of light (ultraweak photon emission)** — obscure! Our bodies emit visible photons at extremely low levels due to metabolic reactions; detectable with sensitive cameras. Most people don&#39;t know humans glow faintly. That&#39;s a great obscure fact.
+   - **You can hear the sound of your own blood flow in an anechoic chamber** — people hear their heartbeat, blood flow, joints; longest stay record ~1 hour+ in anechoic chamber because people go crazy. Known-ish.
+   - **The fact that honey... covered.**
+   - **The &quot;dead internet theory&quot;** — no.
+   - **The Voyager Golden Record** known.
+   - **The fact that there&#39;s a species of jellyfish immortal** covered.
+   - **Lobsters... &quot;immortal&quot; myth debunked.**
+   - **The oldest tree: Methuselah ~4,850 years; older clonal colony Pando** known-ish.
+   - **The oldest living organism Pando** known-ish.
+   - **The fact that Greenland sharks can live 400+ years** — obscure-ish, great fact. Greenland shark lifespan ~392 years estimated, oldest vertebrate. They grow ~1 cm/year. They&#39;re also nearly blind due to parasites. Genuinely surprising.
+   - **The immortal jellyfish covered.**
+   - **The fact that turkeys can drown in rain looking up** myth.
+   - **Ostriches don&#39;t bury heads** myth.
+   - **Goldfish memory 3 seconds myth; they can remember months.**
+   - **The fact that the Mona Lisa has no eyebrows** known.
+   - **The shortest commercial flight: Westray to Papa Westray, Scotland, ~90 seconds** — delightful, moderately known.
+   - **The fact that &quot;queueing&quot; has five vowels? &quot;queue&quot; has 4 vowels in a row** cute.
+   - **The longest English word without vowels: rhythms?** known-ish.
+   - **&quot;Bookkeeper&quot; has three consecutive double letters** cute.
+   - **The word &quot;uncopyrightable&quot; is 15 letters without repeating any letter** — cute! &quot;Uncopyrightable&quot; is the longest English word with no repeated letters. Also &quot;dermatoglyphics&quot; (17 letters? d-e-r-m-a-t-o-g-l-y-p-h-i-c-s = 17 letters, no repeats). Dermatoglyphics is longer with no repeats. Fun.
+   - **&quot;Almost&quot; is the longest word with letters in alphabetical order** cute.
+   - **Stewardesses is the longest word typed with left hand only** known-ish.
+   - **Typewriter is the longest word on top row** known-ish.
+
+Okay. The user&#39;s request is playful and open. The best response: pick one or a few genuinely surprising facts, delivered with energy, and acknowledge the epistemic caveat lightly (&quot;I can&#39;t know what you know, but here&#39;s a shot&quot;). Actually, maybe don&#39;t over-hedge; a brief nod to the impossibility is charming, then deliver.
+
+The instruction says &quot;Tell me something I don&#39;t know&quot; — singular &quot;something.&quot; So maybe focus on one strong fact rather than a listicle? A single well-told fact could be more delightful than a barrage. But offering one with a couple of bonus options could also work. The conversational context: this is a chat, casual request. Format: short-to-medium response, conversational, no heavy markdown. Maybe one fact told well, possibly with a fun aside. I could give one primary fact and offer more if they want.
+
+Which fact is best? Criteria: genuinely surprising, obscure enough that most people haven&#39;t heard it, verifiable, told compellingly.
+
+Candidates:
+- Deck of cards shuffle uniqueness: &quot;Every time you shuffle a deck, that exact order has almost certainly never existed before in history.&quot; 52! ≈ 8 × 10^67. Even if everyone on Earth shuffled decks every second since the Big Bang, you wouldn&#39;t cover a fraction. This is mind-blowing, accessible, and most people haven&#39;t internalized it. But it&#39;s somewhat known via internet.
+- Greenland shark 400-year lifespan: obscure, wild. &quot;There&#39;s a shark that can live for around 400 years — it doesn&#39;t even reach sexual maturity until it&#39;s about 150.&quot; That&#39;s genuinely shocking and less memed than immortal jellyfish. Greenland sharks: oldest vertebrate, estimated 392 ± 120 years. Sexual maturity ~150 years. They grow ~1 cm per year. They&#39;re found in Arctic. Also they&#39;re often blind due to a parasite (Ommatokoita elongata) hanging from their eyes. Great fact.
+- Humans glow faintly: ultraweak photon emission. Obscure, delightful.
+- Trees outnumber stars in Milky Way: ~3 trillion trees vs 100–400 billion stars. Surprising inversion. &quot;There are more trees on Earth than stars in the Milky Way.&quot; Most people assume stars. Genuinely surprising and simple. But it&#39;s become fairly internet-famous.
+- Sharks older than trees: sharks ~450 Ma vs trees ~385 Ma (Archaeopteris). &quot;Sharks are older than trees — sharks existed before trees existed, and before Saturn&#39;s rings maybe.&quot; Actually Saturn&#39;s rings possibly young (~100-400 My?). Don&#39;t overreach. Sharks predate trees by ~60+ million years. Also sharks predate the North Star? Polaris... no. Keep simple: sharks older than trees, older than rings of Saturn maybe skip.
+- Great Attractor: obscure astronomy, mind-blowing: &quot;Everything in our galactic neighborhood — hundreds of millions of light-years — is drifting toward a gravitational anomaly we can&#39;t see called the Great Attractor at about 600 km/s.&quot; Most people never heard. Could be great for &quot;something you don&#39;t know&quot; because it&#39;s truly obscure. But verification of numbers: Local Group moving ~600 km/s relative to CMB toward Shapley concentration / Great Attractor region. The Great Attractor is behind the Zone of Avoidance (Milky Way&#39;s plane blocks view). Mass estimated ~10^16 solar masses. Dipole repeller etc. Fine.
+- Tanganyika laughter epidemic 1962: obscure, delightful story. Started at a boarding school in Kashasha, Tanganyika; laughter spread, ~95 of 159 students affected, school closed; spread to other villages; lasted months (up to ~18 months in some accounts). Mass psychogenic illness. Most people never heard. Great storytelling fact.
+- Dancing plague 1518 Strasbourg: better known now.
+- Mars Bluff nuclear bomb 1958: obscure. A B-47 crew accidentally jettisoned/bomb fell through bomb bay doors over South Carolina; conventional explosives detonated, crater, house destroyed, family injured (six people, including children), no nuclear core aboard (it was a training/mission with core not installed? The bomb was &quot;broken arrow&quot; without the nuclear capsule? Actually the Mk 6 bomb carried a nuclear core? In the Mars Bluff incident, the bomb was unarmed — the nuclear capsule was not aboard; the conventional trigger detonated). Good story but details need care.
+- Bat bombs Project X-Ray: known-ish internet.
+- &quot;The first vending machine dispensed holy water&quot; (Hero of Alexandria, ~1st century AD) — delightful obscure fact. Vending machine invented ~2000 years ago to dispense holy water in temples after coin insertion. Great.
+- &quot;The yo-yo is one of the oldest toys, ~2500 years old (Greece)&quot; known-ish.
+- &quot;The oldest known customer complaint is a clay tablet from Babylon ~1750 BCE complaining about copper ingot quality&quot; — delightful, obscure-ish. Ea-nasir! The internet meme &quot;Ea-nasir worst copper.&quot; Internet-famous now among certain circles but still great: &quot;The oldest customer complaint ever found is a 3,750-year-old clay tablet from Ur complaining about substandard copper delivered by a merchant named Ea-nasir — and he apparently had many complaints.&quot; Might be too memed.
+- &quot;Cleopatra lived closer to the Moon landing than to the Great Pyramid&quot; — famous internet fact now but still jaw-dropping for many. Could still work.
+- &quot;Oxford predates Aztec&quot; similar.
+- &quot;The shortest war 38 minutes&quot; known.
+- &quot;In 1518 dancing plague&quot; known-ish.
+- &quot;The 1908 Tunguska event&quot; known.
+- &quot;The Carrington Event 1859&quot; known-ish.
+- &quot;The fact that the Sun is white not yellow&quot; known-ish.
+- &quot;Bananas are berries, strawberries aren&#39;t&quot; known meme.
+- &quot;Peanuts aren&#39;t nuts&quot; known.
+- &quot;Tomacco...&quot; no.
+- &quot;The fact that wombats...&quot; covered.
+- &quot;The fact that a group of flamingos is a flamboyance&quot; cute known-ish.
+- &quot;The fact that the dot over i is a tittle&quot; cute.
+- &quot;The fact that the space between eyebrows is glabella&quot; cute obscure word facts.
+- &quot;The fact that &#39;naked&#39; means unclothed but &#39;nude&#39; means... &quot; no.
+- &quot;The fact that the smell of freshly cut grass is a plant distress chemical signal (green leaf volatiles, cis-3-hexenal etc.) — grass screaming for help&quot; — delightful and semi-known. Grass releases GLVs as distress call; parasitoid wasps use them to find caterpillars. &quot;When you mow the lawn, the grass is screaming.&quot; Great fact, moderately known now.
+- &quot;The fact that trees communicate via mycorrhizal networks (&#39;wood wide web&#39;)&quot; known-ish, contested science.
+- &quot;The fact that there are ~37 trillion cells in your body&quot; known-ish.
+- &quot;The fact that your body replaces... &quot; known.
+- &quot;The fact that you shed ~500 million skin cells/day&quot; known-ish.
+- &quot;The fact that the average person walks the equivalent of 3x around Earth in a lifetime&quot; known-ish.
+- &quot;The fact that there&#39;s enough DNA in your body to stretch Pluto and back ~17 times? Let me compute: human body ~37 trillion cells, diploid genome 2 m per cell → 74 trillion meters? 3.7e13 cells × 2 m = 7.4e13 m = 74 billion km. Pluto distance ~5.9 billion km. 74e9 / 5.9e9 ≈ 12.5 round trips? Each round trip 11.8e9 km → ~6 round trips? Let me recompute: 7.4e13 m = 7.4e10 km. One round trip Earth–Pluto ≈ 2×5.9e9 ≈ 1.18e10 km. 7.4e10/1.18e10 ≈ 6.3 round trips. Hmm, the common claim &quot;stretch to Pluto and back 17 times&quot; uses different cell counts. Skip precise numbers; risky.
+- &quot;The fact that if the Sun were the size of a white blood cell, the Milky Way would be the size of the continental US&quot; — scale fact, cute.
+- &quot;The fact that there are more atoms in a glass of water than glasses of water in all the oceans&quot; — great scale fact: atoms in 250 mL water ≈ 250/18×6e23 ≈ 8e24 atoms; glasses of water in oceans: oceans 1.3e21 L /0.25 L ≈ 5e21 glasses. So yes atoms in one glass &gt;&gt; glasses in oceans by ~1000x. Mind-blowing scale fact, moderately known in physics circles but great for laypeople.
+- &quot;The fact that you can fit all planets between Earth and Moon with room to spare&quot; — average Moon distance 384,400 km; sum of planetary diameters: Mercury 4,879 + Venus 12,104 + Mars 6,792 + Jupiter 142,984 + Saturn 120,536 + Uranus 51,118 + Neptune 49,528 ≈ 388,000 km? Let me add: 4879+12104=16983; +6792=23775; +142984=166759; +120536=287295; +51118=338413; +49528=387941 km. Moon avg distance 384,400 km at perigee 363,300. So sum slightly exceeds average distance but fits within apogee 405,500. The common claim &quot;all planets fit between Earth and Moon&quot; works at apogee. Fun fact, known-ish internet.
+
+I have plenty. The response should be conversational, not a wall of facts. The user said &quot;Tell me something I don&#39;t know&quot; — playful. I&#39;ll acknowledge I can&#39;t know what they know, then deliver one genuinely surprising thing, well told. Maybe end with an offer for more or invite them to say if they knew it. Keep it fun.
+
+Which single fact maximizes &quot;I don&#39;t know this&quot;? For a general audience, the Greenland shark lifespan is excellent: most people haven&#39;t heard it; it&#39;s verified (Science 2016, eye lens radiocarbon dating, 392±120 years, oldest vertebrate); sexual maturity at ~150 years; blind from parasites; slow growth 1 cm/yr. &quot;There&#39;s a shark swimming in the Arctic today that was born around the time the Pilgrims landed — or earlier; some may have been born before Shakespeare died (1616).&quot; If lifespan 392 years from ~1500s... A shark born ~1620 would be ~400 now. &quot;There are Greenland sharks alive today that were born before the Mayflower sailed&quot; — plausible per estimates. Careful: estimates 272–512 years; median ~392. A shark born in 1600s plausible. Good.
+
+Alternatively the deck shuffle fact is more universally mind-blowing with clean math: 52! ≈ 8×10^67; &quot;if you shuffled a deck every second since the Big Bang (13.8 billion years ≈ 4.4×10^17 seconds), you&#39;d have covered 4.4×10^17 of 8×10^67 orders — essentially zero; you&#39;d need 10^50 times longer.&quot; The claim &quot;every shuffle is almost certainly unique in the history of cards&quot; holds if total shuffles ever &lt; 8e67 by huge margin. Even all humans shuffling since 1500s: billions × hours... way below. Solid.
+
+But it&#39;s fairly well-known via internet lists. The user might have heard it. The Greenland shark is less memed. Also &quot;humans glow faintly&quot; is delightfully obscure. Let me pick Greenland shark as primary, maybe mention I can&#39;t know what they know.
+
+Actually, consider tone: The user might be testing. A great response: brief caveat + one killer fact with vivid framing + maybe &quot;want another?&quot; Keep it short-ish. No markdown headers needed; maybe italics not needed. Conversational prose. Length: ~100-180 words. Don&#39;t dump ten facts; the request is singular &quot;something.&quot;
+
+Let me draft:
+
+&quot;Honest caveat: I can&#39;t actually know what you know — but here&#39;s one that catches most people off guard.
+
+There&#39;s a shark in the Arctic called the Greenland shark, and it&#39;s the longest-lived vertebrate we know of. Scientists dated individuals using radiocarbon in their eye lenses and estimated lifespans of around 300–500 years — the oldest confirmed around 392. That means sharks swimming today were likely born in the 1600s, before Newton published anything. They don&#39;t even reach sexual maturity until roughly age 150, grow about a centimeter a year, and many are nearly blind — not from age, but because a parasite dangles from their eyes. They mostly scavenge, and one was found with a reindeer (or moose?) in its stomach.&quot;
+
+Details: Greenland shark stomach contents have included reindeer remains? Reports: remains of polar bears, reindeer, moose found in stomachs — documented in literature (e.g., a Greenland shark with reindeer remains). Commonly cited. Also they eat fish, seals. The parasite Ommatokoita elongata is a copepod attached to cornea, causing blindness. Good.
+
+Age estimate: Science 2016: 28 sharks, eye lens radiocarbon, Greenland sharks grow ~1 cm/yr, largest ~5 m → ~392 years for largest? They estimated longevity at least 272 years, max ~512? The paper: &quot;eye lens nuclei... lifespan of at least 272 years&quot; and estimated average 392 ± 120? Let me recall: Nielsen et al. 2016 Science: estimated ages up to 392 ± 120 years, suggesting lifespan could exceed 400? They said one female estimated 392 years old (±120). Sexual maturity at ~156 years (4.5+ m females? males ~2.9 m?). Commonly reported: &quot;don&#39;t reach sexual maturity until ~150 years old.&quot; Growth ~1 cm per year. Fine.
+
+Born before Mayflower: 1620s → ~400 years ago; a 400-year-old shark born ~1625. OK &quot;before the Mayflower&quot; if born before 1620; estimates span; safe to say &quot;some alive today were probably born before Isaac Newton was (1643)&quot; or &quot;before the Pilgrims landed.&quot; Keep hedged: &quot;may well have been born before the Pilgrims arrived.&quot;
+
+Alternatively simpler: &quot;There are Greenland sharks alive today that were born before the United States existed — possibly before Shakespeare died.&quot; Shakespeare died 1616 → 400+ years. Estimates 272–512; plausible some exceed 400? The max estimate ~512? The paper&#39;s range: 272 to 512 years? I recall &quot;at least 272 years&quot; conservative; largest female 5 m estimated 392 years ±120. So saying &quot;some alive today may be over 400&quot; is within estimates but hedged. Safe phrasing: &quot;the oldest measured was around 400 years old — give or take a century.&quot;
+
+Let me also double-check &quot;reindeer in stomach&quot;: reported Greenland sharks have eaten reindeer, moose, polar bears (carrion). Commonly cited in articles. OK with hedge &quot;remains of reindeer have turned up in their stomachs.&quot;
+
+Alternatively choose the deck shuffle fact to avoid biology errors. But Greenland shark numbers are solid enough with hedging.
+
+Also the caveat: &quot;I don&#39;t know what you know&quot; — one line, playful: &quot;Since I can&#39;t peek at your brain, I&#39;ll aim for something most people haven&#39;t heard.&quot; Then deliver.
+
+Should I ask what they know? No—just deliver; offer more at end lightly or not at all. A short closing like &quot;If you already knew that, I owe you another&quot; adds charm. Keep response tight.
+
+Format: plain conversational paragraphs, no lists, no headers. Maybe 120-170 words. Let me write it.
+
+Draft:
+
+&quot;Fair warning: I have no idea what you know, so I&#39;ll shoot for something that surprises most people.
+
+The Greenland shark is the longest-lived vertebrate we know of. Researchers dated its eye lenses with radiocarbon and estimated the oldest individual at around 400 years old — give or take a century. So somewhere in the Arctic right now there may be a shark born before the Pilgrims landed at Plymouth. It doesn&#39;t even hit sexual maturity until roughly 150, grows about a centimeter a year, and many are nearly blind — not from old age, but because a parasitic copepod attaches itself to their corneas and dangles there. They mostly scavenge; remains of reindeer have turned up in their stomachs.
+
+If you already knew that, tell me and I&#39;ll try again.&quot;
+
+Check facts: eye lens radiocarbon dating — yes, Nielsen et al. 2016 Science, used bomb-pulse radiocarbon in eye lens nuclei. Oldest ~392 years ±120. Sexual maturity ~156 years (females ~4.5m?). Growth ~1 cm/yr. Copepod Ommatokoita elongata on cornea causing blindness — yes, often blind due to the parasite. Reindeer remains in stomach — documented. &quot;Born before Pilgrims landed&quot; 1620 → ~405 years ago; within estimate range hedged &quot;may.&quot; Good.
+
+Maybe add vivid: &quot;swimming in water near freezing, slow.&quot; Keep concise.
+
+One more consideration: The user might prefer something about them? &quot;Tell me something I don&#39;t know&quot; could invite a fact about themselves — but I don&#39;t know them; can&#39;t. The playful fact approach is right.
+
+Length check: aim ~130 words. Good. No markdown needed. Maybe bold nothing. Conversational.</div>
+                </details>
+                <div class="response-text hidden" data-run="2">
+                    <p>Since I can&#39;t peek at what you already know, here&#39;s one with decent odds of being new:</p>
+<p><strong>On Venus, a single day outlasts its entire year.</strong> Venus takes about 243 Earth days to spin once on its axis, but only about 225 Earth days to orbit the sun. So one full rotation outlasts one full trip around the sun — and because it spins backwards, the sun rises in the west and sets in the east there.</p>
+<p>A few quick bonus hits, in case one of these lands:</p>
+<ul>
+<li>Shark-like fish were swimming around tens of millions of years before the first trees appeared (~450 million years ago vs. ~390 million).</li>
+<li>The dot over a lowercase <em>i</em> or <em>j</em> has a name: a <strong>tittle</strong>.</li>
+<li>Harvard University was founded in 1636 — decades before calculus existed.</li>
+</ul>
+<p>Want more? Pick a topic — space, history, biology, language, weird laws — and I&#39;ll dig up something obscure in it.</p>
+
+                </div>
+                <div class="response-meta hidden" data-run="2">
+                    <span>6942 tokens</span>
+                    <span class="topic-tag" data-topic="venus">🪐 venus</span> <span class="topic-tag" data-topic="sharks">🦈 sharks</span>
+                </div>
+                
+                <details class="reasoning-block hidden" data-run="2">
+                    <summary>show reasoning</summary>
+                    <div class="reasoning-content">The user is asking me to tell them something they don&#39;t know. This is a fun, open-ended request. The challenge here is that I don&#39;t know what they already know, so I can&#39;t be certain what will be new information to them.
+
+Let me think about what makes a good response here. I could:
+1. Share an obscure fact that most people don&#39;t know
+2. Ask clarifying questions about their interests
+3. Share something genuinely surprising or counterintuitive
+
+The best approach is probably to just share something interesting and obscure that has a good chance of being new information, while acknowledging that I can&#39;t know for certain what they already know. I could pick something genuinely surprising.
+
+Let me brainstorm some genuinely surprising facts that many people don&#39;t know:
+
+1. Honey never spoils - archaeologists have found 3000-year-old honey in Egyptian tombs that&#39;s still edible. This is fairly well-known though.
+
+2. Octopuses have three hearts and blue blood - fairly well-known.
+
+3. There&#39;s a species of jellyfish (Turritopsis dohrnii) that&#39;s biologically immortal - it can revert to its polyp stage when injured or stressed. This is moderately well-known but still surprising to many.
+
+4. Wombat poop is cube-shaped - this became internet famous, so many know it.
+
+5. Bananas are radioactive - somewhat known.
+
+6. There are more possible chess games than atoms in the observable universe - the Shannon number estimate is 10^120 vs ~10^80 atoms. This is a classic.
+
+7. Cleopatra lived closer in time to the Moon landing than to the construction of the Great Pyramid of Giza. This is a great one - surprising and counterintuitive. Cleopatra died in 30 BCE, Moon landing 1969 CE - about 2000 years. Great Pyramid built around 2560 BCE - Cleopatra lived about 2530 years after that. So yes, she&#39;s closer to the Moon landing. This is a well-known &quot;fact you didn&#39;t know&quot; though.
+
+8. The shortest war in history was between Britain and Zanzibar in 1896, lasting about 38-45 minutes.
+
+9. A day on Venus is longer than a year on Venus - Venus rotates so slowly that its day (rotation period ~243 Earth days) is longer than its orbit around the sun (~225 Earth days). This is genuinely surprising.
+
+10. Sharks existed before trees - sharks have been around ~450 million years, trees ~350-390 million years (depending on what counts as a tree). Actually this is contested - some early tree-like plants existed around 385-390 million years ago, sharks around 450 million. So sharks predate trees by tens of millions of years. This is a fun one.
+
+11. Oxford University is older than the Aztec Empire - Oxford teaching existed by 1096, Aztec Empire founded 1428. Yes.
+
+12. There&#39;s enough DNA in the human body stretched out to reach... various figures. The often-cited one: DNA in all your cells stretched end-to-end would reach Pluto and back multiple times? Let me think - human body has ~37 trillion cells, each with ~2 meters of DNA (if diploid ~6 billion base pairs... actually 2 meters per cell is the standard figure). 37 trillion cells × 2 meters = 74 trillion meters = 74 billion km. Pluto is about 5-7 billion km away on average (varies 4.4-7.3 billion km). So 74 billion km would reach Pluto and back several times. Actually the claim &quot;to Pluto and back&quot; - distance to Pluto ~5.9 billion km average, round trip ~12 billion km. 74 billion km is about 6 round trips. So &quot;enough to reach Pluto and back multiple times&quot; works.
+
+13. The dot over a lowercase i or j is called a &quot;tittle&quot; or &quot;superscript dot.&quot;
+
+14. In Switzerland, it&#39;s illegal to own just one guinea pig because they get lonely - actually this is a real thing, animal rights laws require social animals to have companions. Guinea pigs must be kept in pairs at minimum.
+
+15. The Eiffel Tower can be about 15 cm taller in summer due to thermal expansion.
+
+16. There are more stars in the universe than grains of sand on all Earth&#39;s beaches - estimated ~10^21-10^24 stars vs ~7.5×10^18 grains of sand. This is well-known though.
+
+17. Cows have best friends and get stressed when separated - from a study at Northampton University. Cute fact.
+
+18. The word &quot;muscle&quot; comes from Latin &quot;musculus&quot; meaning &quot;little mouse&quot; because flexed biceps resemble mice under skin.
+
+19. Humans share about 60% of DNA with bananas - well-known meme fact.
+
+20. Napoleon wasn&#39;t actually that short - he was around 5&#39;7&quot; (170 cm), average for his time; the &quot;short&quot; myth came from confusion between French and English units and his guards being tall. Moderately known.
+
+21. Hot water can freeze faster than cold water (Mpemba effect) - debated but real phenomenon observed.
+
+22. There&#39;s a place in Oregon (Crater Lake?) - actually the deepest lake in the US... skip.
+
+23. The Great Wall of China is not visible from space with the naked eye - myth debunking, moderately known.
+
+24. Sound travels differently... skip.
+
+25. A &quot;jiffy&quot; is an actual unit of time - 1/100th of a second in some definitions, or the time light takes to travel one centimeter (~33 picoseconds) in physics.
+
+26. The inventor of the Pringles can... skip.
+
+27. Butterflies taste with their feet - well-known.
+
+28. Honey never spoils - already noted.
+
+29. The shortest commercial flight in the world is in Scotland, Westray to Papa Westray, about 1.7 miles, scheduled flight time 90 seconds but often faster with tailwind. Fun.
+
+30. There&#39;s a species of fungus in Oregon (Armillaria ostoyae, the &quot;Humongous Fungus&quot;) that covers ~9-10 square kilometers and is one of the largest living organisms on Earth, estimated thousands of years old. This is a great one - the largest organism by area.
+
+31. Sea otters have a favorite rock they keep in a pouch under their armpit. Cute.
+
+32. The average person walks the equivalent of three times around the Earth in a lifetime? Let me check: average person walks maybe 100,000+ miles in lifetime? Earth circumference ~24,901 miles. Three times around = ~75,000 miles. Estimates vary; some say a person walks about 115,000 miles in a lifetime, which is ~4.6 times around. So &quot;several times around the Earth&quot; works.
+
+33. Cleopatra fact already covered.
+
+34. The Moon is drifting away from Earth about 3.8 cm per year - and it used to be much closer; early Earth days were shorter (~6 hours?) because the Moon was closer. Fun.
+
+35. Bananas are berries botanically, strawberries aren&#39;t - well-known trivia.
+
+36. There are more possible iterations of a game of chess than atoms in the universe - covered.
+
+37. The &quot;OK&quot; sign... skip.
+
+38. Pigeons can recognize themselves in mirrors? Actually pigeons can pass the mirror test - some studies show pigeons trained can recognize themselves. Magpies can. Skip.
+
+39. Humans glow in visible light - we emit biophotons but very faint, ~1000 times weaker than what naked eyes can detect. Fun fact: human body literally emits visible light, just too dim to see.
+
+40. The reason the sky is blue... skip, too basic.
+
+41. There&#39;s a town in Norway called Hell, and it freezes over in winter - &quot;Hell freezes over&quot; jokes. Fun but maybe too jokey.
+
+42. The US has more people in prison... skip politics.
+
+43. Cats can&#39;t taste sweet - moderately known.
+
+44. A group of flamingos is called a &quot;flamboyance&quot; - fun word fact.
+
+45. The first oranges weren&#39;t orange - original oranges from Southeast Asia were green or had green skins in warm climates; the orange color develops in cooler climates. Actually oranges can stay green when ripe in tropical climates. Fun.
+
+46. Scotland has 421 words for snow? That&#39;s a myth-ish claim; skip.
+
+47. The word &quot;nerd&quot; was coined by Dr. Seuss in &quot;If I Ran the Zoo&quot; (1950). Fun etymology fact.
+
+48. Oxford University older than Aztec Empire - covered.
+
+49. Harvard was founded before calculus? Harvard founded 1636; calculus developed by Newton/Leibniz in 1660s-80s. Yes, Harvard predates calculus by decades. Also, when Harvard was founded, &quot;calculus&quot; existed as Latin word for stone/pebble counting but the math discipline didn&#39;t exist. Fun fact: Harvard University existed before calculus was invented.
+
+50. Nintendo was founded in 1889 as a playing card company - moderately known.
+
+51. The microwave was invented accidentally when Percy Spencer&#39;s chocolate bar melted near a magnetron (Raytheon). Moderately known.
+
+52. Velcro was inspired by burrs stuck to dog fur - well-known.
+
+53. There are more possible shuffles of a deck of cards than atoms on Earth - 52! ≈ 8×10^67 vs atoms on Earth ~10^50ish. Yes, more shuffles than atoms on Earth. Fun.
+
+54. The inventor of the traffic light... skip.
+
+55. In 1518, the &quot;dancing plague&quot; of Strasbourg - people danced uncontrollably for days, some reportedly to death. Genuinely weird historical fact, fascinating. Moderately known among trivia fans.
+
+56. Wilt Chamberlain... skip sports.
+
+57. The Hundred Years&#39; War actually lasted 116 years (1337-1453). Fun.
+
+58. The longest place name in the world: Taumatawhakatangihangakoauauotamateaturipukakapikimaungahoronukupokaiwhenuakitanatahu in New Zealand - a hill. Fun.
+
+59. Octopuses edit their RNA - skip.
+
+60. There&#39;s a jellyfish Turritopsis - covered.
+
+61. The smell of rain &quot;petrichor&quot; - moderately known.
+
+62. The Great Emu War of 1932 in Australia - military failed against emus. Internet-famous now.
+
+63. The longest-running TV show... skip.
+
+64. Your stomach lining replaces itself every few days because stomach acid would digest it otherwise - you&#39;d digest yourself. Fun: your stomach would digest itself without mucus lining; lining renews every ~3-6 days? Actually epithelial cells renew every few days. Fun fact.
+
+65. The Eiffel Tower fact covered.
+
+66. There&#39;s a &quot;world&#39;s loneliest&quot; tree... skip.
+
+67. In space, astronauts can&#39;t burp? They can, actually... skip. Actually in microgravity, gas doesn&#39;t separate from liquid in stomach, so burping is problematic - astronauts can&#39;t burp properly. Fun but uncertain details.
+
+68. Honey fact covered.
+
+69. Sound of the ocean in seashells is ambient noise resonance - myth partially; it&#39;s resonance of ambient sound. Skip.
+
+70. The dot over i/j = tittle. Covered.
+
+71. Sharks older than trees - covered, good one.
+
+72. The Moon fact covered.
+
+73. Venus day longer than year - covered, good one.
+
+74. Wombat cubes - covered.
+
+75. There&#39;s a fungus in Oregon - covered, good one.
+
+76. The &quot;Great Attractor&quot; - gravitational anomaly pulling galaxies including Milky Way toward it, we can&#39;t see it because it&#39;s behind the &quot;Zone of Avoidance&quot; (Milky Way&#39;s plane blocks view). Fun astronomy fact: something invisible is pulling our galaxy.
+
+77. There are more trees on Earth than stars in the Milky Way - ~3 trillion trees vs ~100-400 billion stars. Yes! Fun: more trees than stars in our galaxy.
+
+78. The total weight of ants vs humans... ants biomass ~12 megatons carbon? Humans ~60 megatons? Ants actually comparable to humans in carbon biomass (~12% of human biomass?). The claim &quot;ants outweigh humans&quot; is false actually; ants ~12 Mt C vs humans ~60 Mt C. So humans outweigh ants. Skip or correct.
+
+79. Lightning is hotter than the surface of the sun (~5x hotter, 30,000 K vs 5,500 K). Moderately known.
+
+80. A day on Mercury lasts longer than its year? Mercury&#39;s solar day is ~176 Earth days, year ~88 Earth days. Yes! A day (sunrise to sunrise) is longer than its year. Fun.
+
+81. The Earth&#39;s rotation is slowing - days getting longer by ~1.7 ms per century. Covered partially with Moon.
+
+82. Cleopatra fact - covered.
+
+83. Oxford vs Aztec - covered.
+
+84. Harvard before calculus - covered, fun.
+
+85. The shortest war 38 minutes Britain-Zanzibar - covered.
+
+86. The dancing plague - covered.
+
+87. The Emu War - covered.
+
+88. There&#39;s an island in Japan where rabbits outnumber... skip.
+
+89. The word &quot;ketchup&quot; comes from Chinese? Possibly from Hokkien &quot;kê-tsiap&quot; (brine of fish). Fun etymology.
+
+90. &quot;Salary&quot; from Latin salarium, salt money for Roman soldiers - moderately known etymology.
+
+91. The &quot;Muscle&quot; little mouse fact - covered, cute.
+
+92. Butterflies taste with feet - covered.
+
+93. Cows best friends - covered.
+
+94. Sea otters favorite rock pouch - covered.
+
+95. Pigeons... skip.
+
+96. The shortest flight Westray-Papa Westray - covered.
+
+97. Guinea pig Switzerland law - covered, fun.
+
+98. Norway Hell freezes - covered.
+
+99. First oranges green - covered.
+
+100. Tittle - covered.
+
+I have plenty. Now, how to structure the response?
+
+The request &quot;Tell me something I don&#39;t know&quot; is playful. I should deliver one or a few genuinely surprising facts. Since I don&#39;t know what they know, I might pick something with high surprise value and low prior probability of being known. I could also offer to share more in a category of their interest.
+
+Options:
+- Share one killer fact with brief explanation and why it&#39;s counterintuitive.
+- Share a few facts.
+- Ask what they know first (less fun, defeats purpose).
+
+I think the best response: acknowledge I can&#39;t know what they know, then deliver a genuinely surprising fact (or two), maybe offer more. Keep it engaging, not a wall of text.
+
+Which fact is best? Let me pick ones that are surprising, verifiable, and not too internet-famous:
+
+Candidates:
+A. Venus: a day longer than its year. Counterintuitive, verifiable, not overly meme-famous. Explanation: Venus rotates once every 243 Earth days (retrograde), orbits sun every 225 Earth days; sunrise to sunrise takes ~117 Earth days... wait, let me get this right. Venus rotation period (sidereal) = 243 Earth days retrograde. Orbital period = 224.7 Earth days. Solar day on Venus = ~116.75 Earth days? Let me compute: solar day = 1/(1/224.7 - 1/(-243))... The formula: solar day period = 1/|1/P_rot - 1/P_orb| in days^-1... P_rot = -243 (retrograde), P_orb = 224.7. 1/224.7 - 1/(-243)? Hmm.
+
+Solar day D satisfies: D = 1/(1/P_orb - 1/P_rot_sidereal) with signs. For retrograde rotation, the solar day = 1/(1/224.7 + 1/243) = 1/(0.00445+0.004115) = 1/0.008565 ≈ 116.8 Earth days. Yes, solar day on Venus ≈ 117 Earth days. So a full day-night cycle on Venus takes ~117 Earth days, while its year is ~225 Earth days. So the day is shorter than the year in solar-day terms? Wait: solar day 117 days &lt; year 225 days. Hmm, so &quot;a day longer than a year&quot; refers to sidereal rotation period 243 days &gt; orbital period 225 days. The sidereal rotation (243 Earth days) is longer than its year (225 Earth days). The common phrasing: &quot;Venus rotates so slowly that a single rotation takes longer than its entire orbit around the sun.&quot; That&#39;s the sidereal rotation vs orbital period comparison: 243 &gt; 225. Correct. So phrase it as: Venus takes 243 Earth days to spin once on its axis but only 225 Earth days to orbit the sun — so its &quot;day&quot; (one spin) is longer than its &quot;year&quot; (one orbit). And due to retrograde rotation, sunrise to sunrise is ~117 Earth days. Keep it simple: one spin = 243 Earth days &gt; one orbit = 225 Earth days. Fun.
+
+B. Sharks older than trees: sharks ~450 million years (some say 420-450 Mya for shark lineage; earliest shark-like scales ~450 Mya? Actually earliest shark fossils ~450 Mya? Commonly cited: sharks ~450 million years old; trees ~350-390 Mya (Archaeopteris ~385 Mya, earliest wood ~400?). Trees: earliest known tree Wattieza ~385 Mya, or &quot;trees&quot; broadly ~350-390 Mya. So sharks predate trees by ~60-100 million years. Also sharks older than Saturn&#39;s rings? Saturn&#39;s rings maybe ~100-400 Mya? That&#39;s another fun comparison but contested. Stick with trees: sharks are older than trees — older than the rings of Saturn possibly too, but keep to trees. Also sharks older than the North Star? Polaris... skip. Fun: sharks older than trees, older than grass? Grass ~66-100 Mya? Yes sharks older than grass too. Could say: sharks predate trees, grass, and the rings of Saturn (rings possibly ~10-100 Mya? contested). Keep simple: sharks existed before trees existed on Earth.
+
+C. Humongous fungus Oregon Armillaria ostoyae ~3.8 square miles? Commonly cited: covers 2,200+ acres (~9 km²) in Malheur National Forest, estimated 2,400-8,600 years old, among largest organisms. Fun: largest living organism might be a fungus in Oregon covering ~10 km², mostly underground.
+
+D. More trees than stars in Milky Way: ~3 trillion trees vs ~100-400 billion stars. Fun counterintuitive.
+
+E. Harvard before calculus: founded 1636; calculus invented 1660s-80s. Fun.
+
+F. Oxford older than Aztec Empire: Oxford teaching from 1096; Aztec Triple Alliance 1428. Fun.
+
+G. Cleopatra closer to Moon landing than pyramid: covered.
+
+H. The shortest war: 38 minutes, Anglo-Zanzibar War 1896. Fun.
+
+I. Dancing plague 1518 Strasbourg. Fascinating historical weirdness.
+
+J. Human biophotons: humans emit faint visible light. Fun.
+
+K. Stomach lining renews every few days to avoid digesting itself. Fun.
+
+L. Venus covered.
+
+M. The Great Attractor pulling Milky Way. Fun astronomy.
+
+N. Honey 3000-year-old edible. Moderately known.
+
+O. The dot = tittle. Fun word fact.
+
+P. Switzerland guinea pigs. Fun law fact.
+
+Q. Sea otters rock pouch. Cute.
+
+R. Shortest flight Westray-Papa Westray ~90 seconds scheduled? Actual flight time can be under a minute with tailwind; scheduled 90 seconds? Commonly cited: shortest scheduled flight 1.7 miles, about 90 seconds? Some say flight time as short as 53 seconds? Let me be careful: Loganair Westray-Papa Westray, scheduled 90 seconds? Commonly &quot;about two minutes&quot; or &quot;90 seconds&quot;? The flight distance 2.7 km? Westray to Papa Westray ~1.7 miles (2.7 km), flight time scheduled 90 seconds? Wikipedia: scheduled flight time is ninety seconds? I recall &quot;the flight takes about 90 seconds&quot; hmm, some sources say flight itself can be under a minute. To be safe: &quot;roughly 90 seconds scheduled, sometimes less.&quot; Fine.
+
+S. Nintendo 1889 cards. Moderately known.
+
+T. &quot;Nerd&quot; coined by Dr. Seuss 1950. Fun etymology.
+
+U. Ketchup etymology Chinese fish brine. Fun.
+
+V. Oranges green when ripe in tropics. Fun.
+
+W. Flamboyance of flamingos. Fun word.
+
+X. Muscle = little mouse. Fun etymology.
+
+Y. Hundred Years&#39; War 116 years. Fun.
+
+Z. Taumatawhakatangihangakoauauotamateaturipukakapikimaungahoronukupokaiwhenuakitanatahu. Fun place name (85 letters? The hill name often cited 85 characters). Fun.
+
+AA. Venus covered.
+
+BB. Mercury day-year: solar day 176 Earth days vs year 88 days — day longer than year (sunrise to sunrise longer than orbit). Actually Mercury solar day ~176 days &gt; orbital 88 days. Fun too.
+
+CC. Moon drifting 3.8 cm/year; early Earth day 6 hours? Fun.
+
+DD. More deck shuffles than atoms on Earth: 52! ≈ 8×10^67; atoms on Earth ~1.3×10^50? Estimates atoms in Earth ~10^50-10^51. So yes more shuffles than atoms on Earth. Fun: every shuffle likely unique.
+
+EE. Chess games &gt; atoms universe: Shannon 10^120 vs 10^80. Known but fun.
+
+FF. Eiffel grows 15 cm summer. Fun.
+
+GG. Napoleon average height myth. Moderately known.
+
+HH. Hot water Mpemba. Contested; skip or mention cautiously.
+
+II. Petrichor word coined by scientists 1964. Fun etymology.
+
+JJ. The inventor of the smiley... skip.
+
+KK. &quot;OK&quot; possibly from &quot;oll korrect&quot; 1830s Boston fad abbreviations. Fun etymology: OK from &quot;oll korrect&quot; misspelling fad. Moderately known trivia.
+
+LL. Pigeons mirror test... skip.
+
+MM. Cats sweet blind. Known.
+
+NN. Butterflies feet taste. Known.
+
+OO. Cows friends. Cute.
+
+PP. Octopus three hearts blue blood. Known.
+
+QQ. Immortal jellyfish. Moderately known.
+
+RR. Wombat cubes. Internet famous.
+
+SS. Bananas radioactive. Known-ish.
+
+TT. Bananas berries/strawberries not. Known.
+
+UU. Great Wall visible myth. Known.
+
+VV. Sharks older than trees — good.
+
+WW. Trees count vs stars — good.
+
+XX. Oregon fungus — good.
+
+YY. Venus day/year — good.
+
+ZZ. Great Attractor — good.
+
+I&#39;ll pick a handful with variety: maybe lead with one strong fact, then offer more in different categories? The instruction &quot;Tell me something I don&#39;t know&quot; (singular &quot;something&quot;) suggests one thing, but delivering a small curated set could delight. However, overloading might dilute. Perhaps give one main fact with vivid explanation, then a quick &quot;want more?&quot; or offer categories. Or give 3-5 quick hits. The user asked for &quot;something&quot; — one thing. I&#39;ll give one substantial surprising fact, maybe with a couple bonus quick ones? Hmm.
+
+Format considerations: conversational, medium-short. No heavy markdown needed; maybe minimal. A single fact told well with the counterintuitive twist. Then offer to share more on topics they like. Keep it fun.
+
+Which single fact maximizes &quot;I didn&#39;t know that&quot; probability? Many internet-famous facts are widely known. Let me choose something less meme-y: the Great Attractor? Or Venus day/year? Venus fact is fairly known among space trivia but still surprising to many. The Humongous Fungus is moderately known. Sharks vs trees is fairly viral (&quot;sharks older than trees&quot; was a meme). Cleopatra fact is a meme. Harvard before calculus less meme-y. Oxford vs Aztec less meme-y. Dancing plague moderately meme-y. Guinea pig law moderately viral. Sea otter pouch cute viral. Tittle less known. Petrichor etymology less known. Ketchup etymology less known. Nerd Dr. Seuss less known. Muscle little mouse less known. Flamboyance moderately known. Hell Norway moderately viral. Oranges green less known. Mercury day/year less known. Great Attractor less known. Trees vs stars less known. Biophotons less known. Stomach self-digestion less known. Shortest war moderately known. 52! vs atoms less known but &quot;unique shuffle&quot; meme-ish.
+
+Good picks with high surprise + low meme saturation: 
+- Venus/Mercury day-year
+- Great Attractor
+- Trees &gt; stars in galaxy
+- Harvard before calculus
+- Oxford before Aztec Empire
+- Tittle
+- Muscle little mouse
+- Ketchup etymology
+- Nerd Dr. Seuss
+- Human glow biophotons
+- Stomach lining renewal
+- Oranges green
+
+Maybe structure: &quot;Here&#39;s one:&quot; then the fact with explanation, then offer more by category. Could also do a rapid-fire list of 5 varied ones. The user said &quot;something&quot; singular; a single well-told fact honors it. But a few quick ones could be more fun. I&#39;ll do one main fact and offer more. Actually, let me do a small set — like three quick surprising ones across domains — then invite them to pick a topic for deeper cuts. Hmm, risk: they might know all three. With one fact, higher chance it lands? Eh.
+
+Let me draft with the Great Attractor as the star? Astronomy facts are reliably delightful: &quot;Something invisible is dragging our entire galaxy toward it at ~2 million km/h (600 km/s relative to CMB? Local Group motion ~600 km/s toward Great Attractor region ~150-250 Mly away in Norma constellation), and we can&#39;t see what it is because it&#39;s hidden behind the Milky Way&#39;s own dust and stars. It&#39;s called the Great Attractor.&quot; That&#39;s evocative. The Milky Way + local group moving ~600 km/s toward it; mass estimated ~10^16 solar masses? The Laniakea supercluster discovery 2014 reframed it. Fun: we&#39;re being pulled toward something we&#39;ve never seen.
+
+Alternatively Venus: &quot;A day on Venus lasts longer than its year.&quot; Clean, quotable, counterintuitive. Explanation: spins once every 243 Earth days retrograde; orbits sun in 225 Earth days. Also sunrise-to-sunrise ~117 days. And bonus: on Venus the sun rises in the west. Fun combo.
+
+I might lead with Venus as the headline, then add a couple of quick others in different flavors (biology: sharks older than trees; language: tittle/muscle; history: Harvard before calculus). Then offer more.
+
+Actually keep response tight: one fact + offer. The user can ask for more. But giving 2-3 quick bonus facts adds value without bloat. Let me aim ~120-180 words.
+
+Draft:
+
+&quot;Since I can&#39;t know what you already know, here&#39;s one with decent odds:
+
+A day on Venus lasts longer than its year. Venus takes about 243 Earth days to spin once on its axis, but only about 225 Earth days to orbit the sun. So one full rotation outlasts one full trip around the sun — and because it spins backwards (retrograde), the sun rises in the west and sets in the east there.
+
+Bonus quick hits:
+- Sharks are older than trees — shark lineages go back ~450 million years; trees ~350-390 million.
+- The dot over a lowercase i or j is called a tittle.
+- Harvard University existed for decades before calculus was invented (1636 vs 1660s-80s).
+
+Want more? Tell me a topic — history, biology, space, language — and I&#39;ll dig up something obscure.&quot;
+
+Check facts:
+- Venus sidereal rotation 243.0 Earth days retrograde ✓. Orbital period 224.7 Earth days ✓. So rotation &gt; orbit ✓. Sun rises west sets east due retrograde ✓ (on Venus sun rises in west). Solar day ~117 Earth days — could mention but keep simple; saying &quot;a day&quot; ambiguous: clarify &quot;one spin&quot; vs &quot;sunrise to sunrise&quot;? The classic fact: &quot;Venus&#39;s rotation period is longer than its orbital period.&quot; Fine as stated: &quot;takes longer to spin once on its axis than to orbit the sun.&quot; ✓
+- Sharks ~450 Mya: earliest shark fossils? Commonly cited sharks ~450 million years (Doliodus ~409? Cladoselache ~370?). Hmm. Let me verify: &quot;Sharks are older than trees&quot; meme cites sharks ~450 Mya? Some sources: sharks first appeared ~450 Mya in Ordovician? Actually earliest shark-like scales from Ordovician ~450 Mya? The commonly cited: sharks ~450 million years old. Trees: earliest trees ~385 Mya (Wattieza), or &quot;trees&quot; broadly ~350-390 Mya. So sharks older by ~60-100 My. Safe phrasing: &quot;Shark-like fish were swimming around tens of millions of years before the first trees appeared (~450 vs ~390 million years ago).&quot; Fine with hedged numbers.
+- Tittle ✓ (also called superscript dot; tittle also refers to small diacritic marks generally).
+- Harvard founded 1636 ✓; calculus Newton 1665-66 (method of fluxions) published later; Leibniz 1670s-84. &quot;Decades before&quot; ✓ — Harvard existed ~30+ years before Newton&#39;s breakthroughs. Phrase: &quot;Harvard was founded in 1636 — decades before calculus existed.&quot; ✓
+
+Also maybe include the offer to tailor. Good.
+
+Should I use headers/bullets? Light bullets for bonus facts fine. Keep conversational. Length short-medium. The response above ~150 words good.
+
+One more consideration: the opener &quot;Since I can&#39;t know what you already know&quot; — honest and playful, acknowledges the epistemic challenge. Good.
+
+Maybe make the main fact punchier: lead with the surprising claim, then explain. &quot;On Venus, a single day outlasts its entire year.&quot; Then explain numbers. Good.
+
+Also could add the fun kicker: sun rises in the west. Included.
+
+Alternatively swap main fact to Great Attractor for freshness... Venus fact is classic but many know &quot;day longer than year on Venus&quot; from trivia lists. Hmm. The user asked something they don&#39;t know — unknowable. I&#39;ll go with Venus but maybe pick less-saturated bonus facts. Sharks older than trees is also meme-y (&quot;sharks older than trees&quot; viral). Replace with: stomach lining renews every few days or you&#39;d digest yourself? That&#39;s fun and less meme-y. Or human biophotons glow. Or guinea pig law. Let me pick bonus: tittle (language), Harvard before calculus (history), and maybe &quot;the smell of rain has a name coined in 1964, petrichor&quot; — moderately known among word nerds. Or &quot;muscle = little mouse.&quot; I&#39;ll include muscle little mouse instead of sharks? Sharks vs trees is cool though. Keep sharks but hedge dates; it&#39;s fine even if meme-y — user may not know.
+
+Final structure:
+- One-liner acknowledging.
+- Venus fact with numbers + west sunrise kicker.
+- Three quick bonus bullets (sharks/trees, tittle, Harvard/calculus).
+- Offer: pick a topic for more.
+
+Word count fine. No headers needed; bullets okay.</div>
+                </details>
+            </div>
+        </div>
+        <nav class="model-nav">
+            <a href="/m/recursive-flint-v1.1-free/">← Recursive: Flint 1.1 (free)</a>
+            <a href="/">all models</a>
+            <a href="/m/meta-muse-glimmer-1.5/">Meta: Muse Glimmer 1.5 →</a>
+        </nav>
+    </section>
+</div>
+
+<footer>
+    <div class="container">
+        <p>
+            Built for fun. Responses queried via <a href="https://openrouter.ai" target="_blank" rel="noopener">OpenRouter</a>.
+            Each model was asked 3 times with identical parameters.
+        </p>
+        <p style="margin-top: 8px;">
+            <a href="https://github.com/themoah/tell-me-something-i-dont-know" target="_blank" rel="noopener">Source on GitHub</a>
+            Made with &lt;3 by <a href="https://x.com/themoah" target="_blank" rel="noopener">Aviv Dozorets</a> with a help from Claude Code, 2026.
+        </p>
+    </div>
+</footer>
+
+<script>
+(function() {
+    var stored = localStorage.getItem('theme');
+    var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var theme = stored || (prefersDark ? 'dark' : 'light');
+    if (theme === 'light') document.documentElement.setAttribute('data-theme', 'light');
+})();
+</script>
+<script defer src="/app.js?v=eced37a8"></script>
+
+</body>
+</html>

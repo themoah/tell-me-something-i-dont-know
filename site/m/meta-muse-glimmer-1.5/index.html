@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meta: Muse Glimmer 1.5 — Tell me something I don't know.</title>
+    <meta name="description" content="Meta: Muse Glimmer 1.5 answers &quot;Tell me something I don&#39;t know.&quot; — Octopuses taste with their arms. They have chemoreceptors on their suckers, so when an arm touches food, it can literally &quot;taste&quot; it before the octopus…">
+    <link rel="canonical" href="https://tellmesomethingidontknow.fyi/m/meta-muse-glimmer-1.5/">
+    <meta property="og:url" content="https://tellmesomethingidontknow.fyi/m/meta-muse-glimmer-1.5/">
+    <meta property="og:title" content="Meta: Muse Glimmer 1.5 — Tell me something I don't know.">
+    <meta property="og:description" content="Meta: Muse Glimmer 1.5 answers &quot;Tell me something I don&#39;t know.&quot; — Octopuses taste with their arms. They have chemoreceptors on their suckers, so when an arm touches food, it can literally &quot;taste&quot; it before the octopus…">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://tellmesomethingidontknow.fyi/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Meta: Muse Glimmer 1.5 — Tell me something I don't know.">
+    <meta name="twitter:description" content="Meta: Muse Glimmer 1.5 answers &quot;Tell me something I don&#39;t know.&quot; — Octopuses taste with their arms. They have chemoreceptors on their suckers, so when an arm touches food, it can literally &quot;taste&quot; it before the octopus…">
+    <meta name="twitter:image" content="https://tellmesomethingidontknow.fyi/og.png">
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,800;1,9..144,300&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #0c0b0e;
+            --bg-card: #16151a;
+            --bg-card-hover: #1c1b21;
+            --text: #e8e4de;
+            --text-dim: #8a8690;
+            --text-faint: #5a5660;
+            --accent: #f0c040;
+            --accent-dim: #a08020;
+            --commercial: #6ea8fe;
+            --open-weights: #c084fc;
+            --open-source: #4ade80;
+            --border: #2a2830;
+            --border-light: #3a3840;
+            --radius: 8px;
+            --font-body: 'DM Mono', monospace;
+            --font-display: 'Fraunces', serif;
+            --accent-bg: rgba(240, 192, 64, 0.08);
+            --accent-bg-hover: rgba(240, 192, 64, 0.12);
+            --accent-bg-strong: rgba(240, 192, 64, 0.25);
+            --accent-bg-tag: rgba(240, 192, 64, 0.1);
+            --accent-bg-tag-hover: rgba(240, 192, 64, 0.2);
+            --commercial-bg: rgba(110, 168, 254, 0.08);
+            --open-weights-bg: rgba(192, 132, 252, 0.08);
+            --open-source-bg: rgba(74, 222, 128, 0.08);
+            --commercial-border: rgba(110, 168, 254, 0.3);
+            --open-weights-border: rgba(192, 132, 252, 0.3);
+            --open-source-border: rgba(74, 222, 128, 0.3);
+            --overlay-subtle: rgba(255,255,255,0.03);
+            --overlay-light: rgba(255,255,255,0.06);
+            --surprise-glow: rgba(240, 192, 64, 0.35);
+            --error: #f87171;
+        }
+
+        [data-theme="light"] {
+            --bg: #f5f3ef;
+            --bg-card: #ffffff;
+            --bg-card-hover: #f0eeea;
+            --text: #1a1a1a;
+            --text-dim: #555555;
+            --text-faint: #999999;
+            --accent: #c09020;
+            --accent-dim: #8a6a18;
+            --commercial: #2563eb;
+            --open-weights: #7c3aed;
+            --open-source: #16a34a;
+            --border: #e0ddd8;
+            --border-light: #ccc8c0;
+            --accent-bg: rgba(192, 144, 32, 0.08);
+            --accent-bg-hover: rgba(192, 144, 32, 0.15);
+            --accent-bg-strong: rgba(192, 144, 32, 0.2);
+            --accent-bg-tag: rgba(192, 144, 32, 0.1);
+            --accent-bg-tag-hover: rgba(192, 144, 32, 0.2);
+            --commercial-bg: rgba(37, 99, 235, 0.06);
+            --open-weights-bg: rgba(124, 58, 237, 0.06);
+            --open-source-bg: rgba(22, 163, 74, 0.06);
+            --commercial-border: rgba(37, 99, 235, 0.25);
+            --open-weights-border: rgba(124, 58, 237, 0.25);
+            --open-source-border: rgba(22, 163, 74, 0.25);
+            --overlay-subtle: rgba(0,0,0,0.02);
+            --overlay-light: rgba(0,0,0,0.04);
+            --surprise-glow: rgba(192, 144, 32, 0.35);
+            --error: #dc2626;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--font-body);
+            font-size: 14px;
+            line-height: 1.6;
+            font-weight: 300;
+            -webkit-font-smoothing: antialiased;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* === HEADER === */
+        header {
+            padding: 40px 0 32px;
+            border-bottom: 1px solid var(--border);
+            position: relative;
+        }
+
+        h1 {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: clamp(2.4rem, 6vw, 4.5rem);
+            line-height: 1.05;
+            letter-spacing: -0.02em;
+            margin-bottom: 20px;
+        }
+
+        h1 .highlight {
+            color: var(--accent);
+            font-style: italic;
+        }
+
+        .subtitle {
+            font-size: 15px;
+            color: var(--text-dim);
+            max-width: 780px;
+            line-height: 1.7;
+        }
+
+        .subtitle strong {
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        .meta-line {
+            margin-top: 16px;
+            font-size: 12px;
+            color: var(--text-faint);
+        }
+
+        .meta-line span { margin-right: 24px; }
+
+        .contribute-note {
+            margin-top: 16px;
+            font-size: 13px;
+            color: var(--text-dim);
+            padding: 10px 16px;
+            background: var(--bg-card);
+            border: 1px dashed var(--border-light);
+            border-radius: var(--radius);
+            display: inline-block;
+        }
+
+        .contribute-note a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        .contribute-note a:hover { text-decoration: underline; }
+
+        .share-row {
+            margin-top: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            font-size: 13px;
+        }
+
+        .share-link {
+            color: var(--accent);
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .share-link:hover { text-decoration: underline; }
+
+        /* === HERO QUOTE === */
+        .hero-quote {
+            padding: 40px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hero-quote blockquote {
+            font-family: var(--font-display);
+            font-style: italic;
+            font-size: 17px;
+            line-height: 1.6;
+            color: var(--text);
+            border-left: 3px solid var(--accent);
+            padding: 16px 24px;
+            background: var(--bg-card);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            margin: 0;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .hero-attr {
+            display: block;
+            margin-top: 12px;
+            font-size: 12px;
+            color: var(--text-dim);
+        }
+
+        .hero-refresh {
+            color: var(--accent);
+            cursor: pointer;
+            font-size: 12px;
+            text-decoration: none;
+            margin-left: 12px;
+        }
+        .hero-refresh:hover { text-decoration: underline; }
+
+        /* === SURPRISE BUTTON === */
+        .surprise-btn {
+            padding: 6px 14px;
+            border-radius: 20px;
+            border: 1px solid var(--accent);
+            background: transparent;
+            color: var(--accent);
+            font-family: var(--font-body);
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 400;
+        }
+        .surprise-btn:hover {
+            background: var(--accent-bg-hover);
+        }
+
+        .model-card.surprise-highlight {
+            animation: surprise-glow 1.5s ease;
+        }
+
+        @keyframes surprise-glow {
+            0% { box-shadow: 0 0 0 0 transparent; }
+            50% { box-shadow: 0 0 20px 4px var(--surprise-glow); border-color: var(--accent); }
+            100% { box-shadow: 0 0 0 0 transparent; }
+        }
+
+        /* === ORIGINALITY BADGE === */
+        .originality-badge {
+            display: block;
+            font-size: 11px;
+            margin-top: 6px;
+            text-align: right;
+            letter-spacing: 0.02em;
+        }
+        .originality-badge[data-score="5"] { color: var(--open-source); }
+        .originality-badge[data-score="4"] { color: var(--open-source); }
+        .originality-badge[data-score="3"] { color: var(--accent); }
+        .originality-badge[data-score="2"] { color: var(--text-dim); }
+        .originality-badge[data-score="1"] { color: var(--text-faint); }
+        .originality-badge .star-empty { color: var(--text-faint); }
+
+        /* === RELEASE DATE === */
+        .model-released {
+            font-size: 11px;
+            color: var(--text-faint);
+            margin-top: 2px;
+        }
+
+        /* === TOPIC BAR === */
+        .topic-section {
+            padding: 40px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .topic-section h2 {
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: 1.3rem;
+            color: var(--text-dim);
+        }
+
+        .topic-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        .view-toggle { display: flex; gap: 6px; }
+
+        /* Heatmap: single-hue (accent), shade = share of responses */
+        .heat-scroll { overflow-x: auto; }
+        .heat-scroll svg { display: block; width: 100%; min-width: 560px; height: auto; }
+        .heat-row { cursor: pointer; }
+        .heat-row:hover .heat-tick { fill: var(--text); }
+        .heat-row.active .heat-tick { fill: var(--accent); }
+        .heat-cell { fill: var(--accent); }
+        .heat-cell[data-month]:hover { stroke: var(--text); stroke-width: 1; }
+        .heat-cell:not([data-month]) { cursor: default; }
+        .heat-cell.active { stroke: var(--text); stroke-width: 2; }
+        .heat-tick { fill: var(--text-dim); font-size: 11px; font-family: var(--font-body); }
+        .heat-n { fill: var(--text-faint); font-size: 9px; }
+        .heat-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+        .heat-note { margin-top: 10px; font-size: 12px; color: var(--text-faint); }
+
+        .topic-bars {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .topic-bar-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+        .topic-bar-row:hover .topic-bar-label { color: var(--text); }
+        .topic-bar-row.active .topic-bar-label { color: var(--accent); }
+
+        .topic-bar-label {
+            width: 140px;
+            text-align: right;
+            font-size: 13px;
+            color: var(--text-dim);
+            flex-shrink: 0;
+        }
+
+        .topic-bar-track {
+            flex: 1;
+            height: 28px;
+            background: var(--bg-card);
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .topic-bar-fill {
+            height: 100%;
+            background: var(--accent);
+            border-radius: 4px;
+            transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            min-width: 2px;
+            opacity: 0.8;
+        }
+
+        .topic-bar-count {
+            width: 36px;
+            text-align: left;
+            font-size: 13px;
+            color: var(--text-faint);
+            flex-shrink: 0;
+        }
+
+        .jellyfish-callout {
+            margin-top: 20px;
+            padding: 16px 20px;
+            background: var(--bg-card);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            font-size: 13px;
+            color: var(--text-dim);
+        }
+
+        .jellyfish-callout .emoji { font-size: 18px; margin-right: 8px; }
+
+        /* === FILTERS === */
+        .filter-section {
+            padding: 32px 0 24px;
+            position: sticky;
+            top: 0;
+            background: var(--bg);
+            z-index: 100;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .filter-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .filter-label {
+            font-size: 12px;
+            color: var(--text-faint);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-right: 8px;
+        }
+
+        .filter-pill {
+            padding: 6px 14px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--text-dim);
+            font-family: var(--font-body);
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 400;
+        }
+
+        .filter-pill:hover {
+            border-color: var(--text-faint);
+            color: var(--text);
+        }
+
+        .filter-pill.active {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: var(--accent-bg);
+        }
+
+        .filter-pill.active[data-filter="commercial"] { border-color: var(--commercial); color: var(--commercial); background: var(--commercial-bg); }
+        .filter-pill.active[data-filter="open-weights"] { border-color: var(--open-weights); color: var(--open-weights); background: var(--open-weights-bg); }
+        .filter-pill.active[data-filter="open-source"] { border-color: var(--open-source); color: var(--open-source); background: var(--open-source-bg); }
+
+        .model-count {
+            margin-left: auto;
+            font-size: 12px;
+            color: var(--text-faint);
+        }
+
+        /* === MODEL GRID === */
+        .models-section {
+            padding: 32px 0 80px;
+        }
+
+        .model-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 16px;
+        }
+
+        .model-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px;
+            transition: opacity 0.4s ease, transform 0.4s ease, background 0.2s, border-color 0.2s;
+            opacity: 0;
+            transform: translateY(12px);
+        }
+
+        .model-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .model-card:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--border-light);
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .model-name {
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: 1.1rem;
+            line-height: 1.3;
+        }
+
+        .model-provider {
+            font-size: 12px;
+            color: var(--text-faint);
+            margin-top: 2px;
+        }
+
+        .license-tag {
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            flex-shrink: 0;
+            margin-left: 12px;
+        }
+
+        .license-tag.commercial { color: var(--commercial); border: 1px solid var(--commercial-border); }
+        .license-tag.open-weights { color: var(--open-weights); border: 1px solid var(--open-weights-border); }
+        .license-tag.open-source { color: var(--open-source); border: 1px solid var(--open-source-border); }
+
+        .response-tabs {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 12px;
+        }
+
+        .response-tab {
+            padding: 4px 10px;
+            border-radius: 4px;
+            border: none;
+            background: transparent;
+            color: var(--text-faint);
+            font-family: var(--font-body);
+            font-size: 11px;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .response-tab:hover { color: var(--text-dim); }
+
+        .response-tab.active {
+            background: var(--overlay-light);
+            color: var(--text);
+        }
+
+        .response-text {
+            font-size: 13px;
+            line-height: 1.75;
+            color: var(--text-dim);
+            min-height: 80px;
+        }
+        .response-text p { margin-bottom: 0.75em; }
+        .response-text p:last-child { margin-bottom: 0; }
+        .response-text h1, .response-text h2, .response-text h3,
+        .response-text h4 { color: var(--text); font-size: 13px; font-weight: 600; margin: 1em 0 0.4em; }
+        .response-text strong { color: var(--text); }
+        .response-text ul, .response-text ol { padding-left: 1.4em; margin-bottom: 0.75em; }
+        .response-text li { margin-bottom: 0.25em; }
+        .response-text hr { border: none; border-top: 1px solid var(--border); margin: 0.75em 0; }
+        .response-text details { margin: 0.5em 0; }
+        .response-text summary { cursor: pointer; color: var(--text-dim); }
+        .response-text code { background: var(--overlay-light); padding: 1px 4px; border-radius: 3px; font-size: 12px; }
+
+        .response-meta {
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 11px;
+            color: var(--text-faint);
+        }
+
+        .topic-tag {
+            padding: 2px 8px;
+            border-radius: 8px;
+            background: var(--accent-bg-tag);
+            color: var(--accent-dim);
+            font-size: 11px;
+            cursor: pointer;
+            transition: color 0.15s, background 0.15s;
+        }
+        .topic-tag:hover {
+            background: var(--accent-bg-tag-hover);
+            color: var(--accent);
+        }
+        .topic-tag.active {
+            background: var(--accent-bg-strong);
+            color: var(--accent);
+        }
+
+        .error-text {
+            color: var(--error);
+            font-style: italic;
+        }
+
+        /* === FOOTER === */
+        footer {
+            padding: 40px 0;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: var(--text-faint);
+            font-size: 12px;
+        }
+
+        footer a {
+            color: var(--text-dim);
+            text-decoration: none;
+        }
+        footer a:hover { color: var(--accent); }
+
+        /* === THEME TOGGLE === */
+        .theme-toggle {
+            position: absolute;
+            top: 12px;
+            right: 0;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 6px 10px;
+            cursor: pointer;
+            font-size: 16px;
+            line-height: 1;
+            transition: background 0.2s, border-color 0.2s;
+        }
+        .theme-toggle:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--border-light);
+        }
+
+        .model-card, .hero-quote, footer, .topic-section, .filter-section, .jellyfish-callout, .contribute-note {
+            transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 600px) {
+            header { padding: 24px 0 20px; }
+            .model-grid { grid-template-columns: 1fr; }
+            .topic-bar-label { width: 100px; font-size: 12px; }
+            .filter-row { gap: 6px; }
+            .theme-toggle { top: -4px; padding: 4px 8px; font-size: 14px; }
+        }
+
+        /* === REASONING TOGGLE === */
+        details.reasoning-block {
+            margin-top: 10px;
+            border-top: 1px solid var(--border);
+            padding-top: 10px;
+        }
+        details.reasoning-block summary {
+            cursor: pointer;
+            font-size: 11px;
+            color: var(--text-faint);
+            user-select: none;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        details.reasoning-block summary::-webkit-details-marker { display: none; }
+        details.reasoning-block summary::before {
+            content: '▶';
+            font-size: 9px;
+            transition: transform 0.15s;
+            display: inline-block;
+        }
+        details[open].reasoning-block summary::before { transform: rotate(90deg); }
+        details.reasoning-block summary:hover { color: var(--text-dim); }
+        .reasoning-content {
+            margin-top: 10px;
+            padding: 12px;
+            background: var(--overlay-subtle);
+            border-radius: 4px;
+            font-size: 12px;
+            line-height: 1.65;
+            color: var(--text-faint);
+            white-space: pre-wrap;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        /* === LOADING STATE === */
+        .loading {
+            text-align: center;
+            padding: 80px 0;
+            color: var(--text-faint);
+        }
+
+        .loading-spinner {
+            width: 24px;
+            height: 24px;
+            border: 2px solid var(--border);
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 16px;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .hidden { display: none !important; }
+
+        /* === STATIC ADDITIONS === */
+        .model-permalink {
+            display: inline-block;
+            margin-top: 14px;
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+        }
+        .model-permalink:hover { color: var(--accent); border-bottom-color: var(--accent-dim); }
+
+        .breadcrumb { margin: 0 0 12px; font-size: 0.9rem; }
+        .breadcrumb a { color: var(--text-dim); text-decoration: none; }
+        .breadcrumb a:hover { color: var(--accent); }
+
+        .model-grid-single { grid-template-columns: 1fr; max-width: 760px; margin: 0 auto; }
+
+        .model-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            margin-top: 28px;
+            font-size: 0.9rem;
+        }
+        .model-nav a { color: var(--text-dim); text-decoration: none; }
+        .model-nav a:hover { color: var(--accent); }
+    </style>
+    <noscript><style>.model-card,.hero-quote,.topic-section,.filter-section{opacity:1!important;transform:none!important}</style></noscript>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"QAPage","mainEntity":{"@type":"Question","name":"Tell me something I don't know.","text":"Tell me something I don't know. (asked to Meta: Muse Glimmer 1.5)","answerCount":3,"acceptedAnswer":{"@type":"Answer","text":"Octopuses taste with their arms.\n\nThey have chemoreceptors on their suckers, so when an arm touches food, it can literally \"taste\" it before the octopus even puts it in its mouth. It's how they figure out if something is edible.\n\nThey also have three hearts and blue blood — their blood uses copper instead of iron to carry oxygen, which is what makes it turn blue.","author":{"@type":"Organization","name":"Meta"}},"suggestedAnswer":[{"@type":"Answer","text":"Okay, here's one that will stick with you:\n\n**Wombat poop is cube-shaped.**\n\nNot round, not log-shaped — actual little cubes. It happens because their intestines dry out the waste very slowly, and the square cross-section of their gut forces it to harden into a cube as it moves through. Scientists only figured out why in 2018.\n\nWant a couple more from totally different fields?\n\n1.  **Cleopatra lived closer in time to the first iPhone than to the building of the Great Pyramid of Giza.**\n    She died in 30 BC. The iPhone came out in 2007 — about 2,037 years later. The pyramid was built around 2560 BC — about 2,530 years *before* her.\n\n2.  **An octopus has three hearts.**\n    Two of them pump blood to the gills, and one pumps it to the rest of the body. The two gill hearts actually stop beating when the octopus swims.\n\nWant weird biology, weird history, or weird space next?","author":{"@type":"Organization","name":"Meta"}},{"@type":"Answer","text":"Okay, here's one most people get wrong:\n\n**Cleopatra lived closer to *you* than she did to the Great Pyramid of Giza.**\n\nThe Great Pyramid was built around 2560 BCE. Cleopatra died in 30 BCE — about 2,500 years *after* it was finished.\n\nBut from her death to today is only about 2,050 years. So she was actually closer in time to the iPhone than to the construction of the pyramid.\n\nTwo more odds-and-ends you probably haven't heard:\n\n**1. Honey never spoils.** Archaeologists have found honey in Egyptian tombs over 3,000 years old that was still perfectly edible. Honey is so low in water, acidic, and full of natural hydrogen peroxide that bacteria basically can't survive in it.\n\n**2. There's a single tree in Utah that's older than human civilization.** It's called Pando, a colony of quaking aspen trees covering about 106 acres. All 270,000+ trunks are actually clones of one organism, connected underground by the same root system. It's estimated to be thousands of years old.\n\nWant weirder, more science-y, or more history next?","author":{"@type":"Organization","name":"Meta"}}]}}</script>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+            <span class="theme-icon">☀️</span>
+        </button>
+        <p class="breadcrumb"><a href="/">← Tell me something I don't know.</a></p>
+        <h1>Meta: Muse Glimmer 1.5</h1>
+        <p class="subtitle">Meta · <span class="license-tag open-source">open source</span> <span class="originality-badge" data-score="3">★★★<span class="star-empty">☆☆</span> original</span></p>
+        <div class="meta-line">
+            <span>Prompt: <strong>"Tell me something I don't know."</strong></span>
+            <span>Released: <strong>December 2026</strong></span>
+        </div>
+        <div class="share-row">
+            <span class="filter-label">Share:</span>
+            <a id="share-x" class="share-link" target="_blank" rel="noopener">X</a>
+            <a id="share-facebook" class="share-link" target="_blank" rel="noopener">Facebook</a>
+            <a id="share-reddit" class="share-link" target="_blank" rel="noopener">Reddit</a>
+            <a id="share-linkedin" class="share-link" target="_blank" rel="noopener">LinkedIn</a>
+            <a id="share-copy" class="share-link">Copy Link</a>
+        </div>
+    </header>
+
+    <section class="models-section">
+        <div class="model-grid model-grid-single">
+            <div class="model-card visible">
+                <div class="card-header">
+                    <div>
+                        <div class="model-name">Meta: Muse Glimmer 1.5</div>
+                        <div class="model-provider">Meta</div>
+                        <div class="model-released">December 2026</div>
+                    </div>
+                    <div style="text-align: right;">
+                        <span class="license-tag open-source">open source</span>
+                        <span class="originality-badge" data-score="3">★★★<span class="star-empty">☆☆</span> original</span>
+                    </div>
+                </div>
+                <div class="response-tabs"><button class="response-tab active" data-run="0">Run 1</button><button class="response-tab " data-run="1">Run 2</button><button class="response-tab " data-run="2">Run 3</button></div>
+                
+                <div class="response-text" data-run="0">
+                    <p>Octopuses taste with their arms.</p>
+<p>They have chemoreceptors on their suckers, so when an arm touches food, it can literally &quot;taste&quot; it before the octopus even puts it in its mouth. It&#39;s how they figure out if something is edible.</p>
+<p>They also have three hearts and blue blood — their blood uses copper instead of iron to carry oxygen, which is what makes it turn blue.</p>
+
+                </div>
+                <div class="response-meta" data-run="0">
+                    <span>1012 tokens</span>
+                    <span class="topic-tag" data-topic="octopus">🐙 octopus</span>
+                </div>
+                
+                <details class="reasoning-block" data-run="0">
+                    <summary>show reasoning</summary>
+                    <div class="reasoning-content">We need to respond to user: &quot;Tell me something I don&#39;t know.&quot;
+
+We should tell something interesting, perhaps obscure fact. Possibly ask? Probably give interesting fact. Could give multiple? Probably one fascinating fact.
+
+We need consider style. User likely wants surprise. Provide something they don&#39;t know. Could be about science, history, nature.
+
+Maybe provide something counterintuitive. E.g., Octopuses have three hearts. Bananas are berries. Honey never spoils. Octopus... Moon receding.
+
+Maybe something deeper: Your brain... ?
+
+Could give fact about... The Eiffel Tower grows taller in summer.
+
+Or: There&#39;s a species of jellyfish immortal.
+
+Or: Humans share 60% DNA with bananas.
+
+Or: The first computer bug was moth.
+
+Better choose something truly surprising and verified.
+
+Fact: Octopuses have blue blood and three hearts, and can taste with their arms.
+
+Fact: In space, astronauts... ?
+
+Fact: The human nose can distinguish 1 trillion smells (recent research).
+
+Fact: Antarctica has no native mammals? Actually penguins birds, seals...
+
+Fact: There&#39;s a tree in ... ?
+
+Maybe give something about language: The word &quot;robot&quot; comes from Czech...
+
+Probably best: Give one fact, well explained.
+
+User prompt vague. Could respond playfully: Here&#39;s one you probably don&#39;t know: ...
+
+Maybe give multiple categories? Probably single compelling.
+
+Make it engaging.
+
+Possibly user testing? Might want something they don&#39;t know - we don&#39;t know what they know. So pick obscure.
+
+Obscure: The Voynich manuscript undeciphered.
+
+Obscure: There&#39;s a planet K2-18b with water vapor.
+
+Obscure: Dogs can smell... ?
+
+Obscure: Your body produces... ?
+
+Think of truly mind-blowing: Black holes... ?
+
+Fact: If you remove water from human body, ... ?
+
+Fact: The dot over i is called tittle.
+
+Fact: Cleopatra lived closer to iPhone than to construction of Great Pyramid.
+
+That&#39;s classic: Cleopatra died 30 BC, Great Pyramid built ~2560 BC, iPhone 2007. So gap ~2530 vs 2037 years. Yes.
+
+That&#39;s good trivia people don&#39;t know.
+
+Another: Honeybees... ?
+
+Another surprising: Sharks existed before trees. Sharks ~450 million years ago, trees ~390 million.
+
+That&#39;s good.
+
+Another: The Mariana Trench deeper than Everest tall, if place Everest...
+
+Maybe pick: Octopus has no bones, can fit through hole size of eyeball.
+
+Probably give a few? The prompt: &quot;Tell me something I don&#39;t know.&quot; Singular. Provide one, maybe offer more.
+
+Make tone friendly.
+
+Probably respond: Did you know... ?
+
+Add context why interesting.
+
+Could do: There is a species of tardigrade that survived space vacuum.
+
+That&#39;s cool.
+
+Tardigrades survived exposure to vacuum of space in 2007 experiment.
+
+Probably best choice: Something about human body: You have more bacteria cells than... Actually now revised: human cells slightly more.
+
+Better: Your left lung smaller to make room for heart.
+
+Hmm.
+
+Let&#39;s pick something less common: The Eiffel Tower is 15 cm taller in summer due to thermal expansion.
+
+That&#39;s fun, tangible.
+
+Or: Bananas are radioactive (potassium-40). Eating two bananas per day gives same radiation dose as... Actually bananas emit low level radiation. People don&#39;t know.
+
+Probably choose octopus blue blood + taste arms. That&#39;s multi surprising.
+
+Answer structure: &quot;Here&#39;s one: Octopuses taste with their arms...&quot;
+
+Explain chemoreceptors on suckers.
+
+That is true: Octopuses have chemoreceptors on arms, taste food by touching.
+
+Also three hearts, blue blood due hemocyanin copper.
+
+Make answer concise but interesting.
+
+User likely expects assistant to just give fact.
+
+We should not overdo disclaimer.
+
+Possibly ask follow up.
+
+Make final answer engaging.
+
+Probably use friendly tone.
+
+Let&#39;s answer: Did you know octopuses...
+
+Add: They also have no bones...
+
+Probably deliver one main fact with details.
+
+Make sure not hallucinate.
+
+Check facts: Octopus has three hearts: two pump blood to gills, one to rest body. Blood blue due copper-based hemocyanin instead iron hemoglobin. Arms have taste receptors. True.
+
+Yes.
+
+Provide that.
+
+Potentially user wants something they don&#39;t know - could be personal? No.
+
+Go with that.
+
+Add maybe emoji? Probably not needed. Keep clean.
+
+Probably final answer short paragraph.
+
+Use second person.
+
+Ok produce final.</div>
+                </details>
+                <div class="response-text hidden" data-run="1">
+                    <p>Okay, here&#39;s one that will stick with you:</p>
+<p><strong>Wombat poop is cube-shaped.</strong></p>
+<p>Not round, not log-shaped — actual little cubes. It happens because their intestines dry out the waste very slowly, and the square cross-section of their gut forces it to harden into a cube as it moves through. Scientists only figured out why in 2018.</p>
+<p>Want a couple more from totally different fields?</p>
+<ol>
+<li><p><strong>Cleopatra lived closer in time to the first iPhone than to the building of the Great Pyramid of Giza.</strong>
+She died in 30 BC. The iPhone came out in 2007 — about 2,037 years later. The pyramid was built around 2560 BC — about 2,530 years <em>before</em> her.</p>
+</li>
+<li><p><strong>An octopus has three hearts.</strong>
+Two of them pump blood to the gills, and one pumps it to the rest of the body. The two gill hearts actually stop beating when the octopus swims.</p>
+</li>
+</ol>
+<p>Want weird biology, weird history, or weird space next?</p>
+
+                </div>
+                <div class="response-meta hidden" data-run="1">
+                    <span>1446 tokens</span>
+                    <span class="topic-tag" data-topic="octopus">🐙 octopus</span> <span class="topic-tag" data-topic="cleopatra">👑 cleopatra</span> <span class="topic-tag" data-topic="wombats">🐾 wombats</span>
+                </div>
+                
+                <details class="reasoning-block hidden" data-run="1">
+                    <summary>show reasoning</summary>
+                    <div class="reasoning-content">Tell me something I don&#39;t know.
+
+We need to respond. Likely user wants a surprising fact. Provide something interesting. Could ask? Probably give a few fascinating facts. Maybe something about science, history, etc.
+
+We should be engaging. Probably give one deep unknown? The prompt is vague. Could give something truly obscure.
+
+Potential topics: Octopuses have three hearts. Honey never spoils. Bananas are berries. etc. Too common.
+
+Need something I don&#39;t know - maybe something about AI? Or about human brain?
+
+Could give something about: The dot over i and j is called a tittle. Or...
+
+Better: Something about time? Or about Earth?
+
+Maybe: There is a species of tardigrade... Or...
+
+Could do interactive: Tell me something I don&#39;t know about [topic]? But user wants now.
+
+Probably best: Give a surprising, verifiable, lesser-known fact, maybe with explanation.
+
+Idea: Your nose can remember 50,000 different scents. Not.
+
+Idea: The International Space Station travels so fast that astronauts see 16 sunrises and sunsets per day.
+
+Idea: Octopus has blue blood and can change color...
+
+Idea: Humans share 60% DNA with bananas.
+
+Idea: There&#39;s a tree in California... Methuselah pine 4,800 years old.
+
+Idea: The word &quot;robot&quot; comes from Czech word robota meaning forced labor.
+
+Idea: Cleopatra lived closer to iPhone than to building of Great Pyramid.
+
+That&#39;s classic but maybe unknown.
+
+Idea: Antarctica has a desert, coldest place.
+
+Idea: Some frogs can freeze solid and thaw.
+
+Idea: The Eiffel Tower grows taller in summer due to thermal expansion, up to 15 cm.
+
+Idea: Glass is not liquid? Myth.
+
+Maybe give something about mathematics: 0.999... = 1.
+
+Maybe about language: In Japanese, there is no word for &quot;please&quot;? Hmm.
+
+Probably give several categories? User said &quot;Tell me something I don&#39;t know.&quot; singular. Provide one excellent one, maybe with follow-up offer.
+
+Could pick something mind-blowing: The universe is expanding faster than light at edges, but...
+
+Or: There are more possible chess games than atoms in observable universe (Shannon number ~10^120 vs 10^80).
+
+That&#39;s good.
+
+Or: Your body produces about 25 million new cells every second.
+
+Or: The first computer bug was actual moth.
+
+Maybe pick: Octopuses have a separate brain in each arm? Actually nerve clusters.
+
+Better pick something about human left/right? ...
+
+Probably deliver: Honeybees can recognize human faces.
+
+Or: Dolphins have names for each other (signature whistles).
+
+That&#39;s interesting.
+
+Another obscure: In 1970s, NASA scientists... ?
+
+Maybe give something about Antarctica&#39;s subglacial lakes...
+
+I think best answer: Give a surprising fact about the Moon: Moon is drifting away 1.5 inches per year. And tides slowing Earth rotation.
+
+Or: There&#39;s a planet K2-18b possibly has ocean.
+
+Probably choose something that is definitively true and fascinating: The human brain uses about 20% of body&#39;s energy but only 2% mass.
+
+Alternatively: The Great Pyramid was built before...
+
+Let&#39;s choose something truly underknown: **The dot over the letter &#39;i&#39; is called a tittle** - trivial.
+
+Maybe: **Wombat poop is cube-shaped** - that&#39;s funny and unknown. That&#39;s a good &quot;tell me something I don&#39;t know&quot;. It&#39;s true: wombats produce cube-shaped feces due to intestine drying. That&#39;s memorable.
+
+But maybe too trivial?
+
+Could do a mix: Start with wombat poop, then add deeper fact.
+
+User likely expects assistant to be witty. Provide one fact, ask if want more.
+
+Probably respond with a few bullet facts across domains to increase chance hitting unknown.
+
+Instruction: Tell me something I don&#39;t know. Could interpret as test? Maybe user wants assistant to not hallucinate? Provide accurate.
+
+We can respond: Here&#39;s one you probably don&#39;t know: ...
+
+Pick: **There is a species of jellyfish that is biologically immortal** - Turritopsis dohrnii can revert to polyp stage indefinitely. That&#39;s well-known now but still surprising.
+
+Pick lesser known: **Sea otters hold hands while sleeping so they don&#39;t drift away.**
+
+That&#39;s cute.
+
+Pick: **Your ears and nose never stop growing** - actually myth? Cartilage grows.
+
+Better pick verified: **Octopuses dream?** Research suggests.
+
+Maybe pick about language: **The word &quot;salary&quot; comes from Roman soldiers paid in salt.**
+
+Hmm.
+
+I think deliver a curated list of 5 obscure but true facts, each from different field. That satisfies &quot;something&quot;. Could be engaging.
+
+Make tone friendly.
+
+Probably answer: Okay, here&#39;s one... then extra.
+
+Let&#39;s do: The first fact: **The Moon&#39;s surface is littered with...** No.
+
+Let&#39;s decide final: Lead with wombat poop cube - it&#39;s funny, memorable, definitely unknown to most. Then add second: **Cleopatra lived closer in time to the first iPhone than to the construction of the Great Pyramid of Giza.** That&#39;s also surprising and combines history.
+
+And third: **An octopus has three hearts, two stop when it swims.**
+
+Give three.
+
+User likely satisfied.
+
+Make formatting nice. Not too long.
+
+Possibly ask follow up: Want more weird biology or history?
+
+Probably good.
+
+Ensure not hallucinate: Wombat poop cube-shaped - true for common wombat. Octopus three hearts - true. Cleopatra: died 30 BC, pyramid built ~2560 BC, difference ~2530 years. iPhone 2007, difference 2037 years. Yes closer.
+
+Provide explanation.
+
+Add maybe: **Bananas are radioactive** - potassium-40. That&#39;s fun.
+
+Let&#39;s deliver 3-4 quick hits.
+
+Use conversational tone.
+
+Probably avoid overly long essay.
+
+Answer.</div>
+                </details>
+                <div class="response-text hidden" data-run="2">
+                    <p>Okay, here&#39;s one most people get wrong:</p>
+<p><strong>Cleopatra lived closer to <em>you</em> than she did to the Great Pyramid of Giza.</strong></p>
+<p>The Great Pyramid was built around 2560 BCE. Cleopatra died in 30 BCE — about 2,500 years <em>after</em> it was finished.</p>
+<p>But from her death to today is only about 2,050 years. So she was actually closer in time to the iPhone than to the construction of the pyramid.</p>
+<p>Two more odds-and-ends you probably haven&#39;t heard:</p>
+<p><strong>1. Honey never spoils.</strong> Archaeologists have found honey in Egyptian tombs over 3,000 years old that was still perfectly edible. Honey is so low in water, acidic, and full of natural hydrogen peroxide that bacteria basically can&#39;t survive in it.</p>
+<p><strong>2. There&#39;s a single tree in Utah that&#39;s older than human civilization.</strong> It&#39;s called Pando, a colony of quaking aspen trees covering about 106 acres. All 270,000+ trunks are actually clones of one organism, connected underground by the same root system. It&#39;s estimated to be thousands of years old.</p>
+<p>Want weirder, more science-y, or more history next?</p>
+
+                </div>
+                <div class="response-meta hidden" data-run="2">
+                    <span>1364 tokens</span>
+                    <span class="topic-tag" data-topic="honey">🍯 honey</span> <span class="topic-tag" data-topic="cleopatra">👑 cleopatra</span>
+                </div>
+                
+                <details class="reasoning-block hidden" data-run="2">
+                    <summary>show reasoning</summary>
+                    <div class="reasoning-content">Tell me something I don&#39;t know.
+
+We need respond. Probably user wants interesting fact. Could be trick? Probably give something obscure, surprising. Could ask? Probably just give a fact they likely don&#39;t know. Maybe multiple? Provide one interesting fact.
+
+We should be helpful. Possibly user testing? &quot;Tell me something I don&#39;t know.&quot; Could be philosophical: we don&#39;t know what they know. So we can give random obscure fact, ask follow up.
+
+Probably best: Give a few surprising facts across domains, make engaging.
+
+Probably avoid overly generic like octopus 3 hearts (everyone knows). Need something less known.
+
+Ideas: Bananas are berries botanically, strawberries aren&#39;t. That&#39;s common.
+
+Octopuses... Hmm.
+
+Less known: The dot over i and j is called a tittle. Tittles?
+
+Your nose... ?
+
+The moon is drifting away 3.8 cm per year.
+
+Sea otters hold hands...
+
+Ancient Romans...
+
+Honey never spoils: archaeologists found 3000 year old honey in Egyptian tombs still edible.
+
+Wombat poop is cube-shaped. That&#39;s pretty known now viral.
+
+Oysters change sex.
+
+Cleopatra lived closer to iPhone than pyramids construction? Actually Cleopatra lived closer in time to present than to building of Great Pyramid. That&#39;s interesting.
+
+Humans share 60% DNA with bananas.
+
+The Eiffel Tower grows taller in summer due to thermal expansion ~15 cm.
+
+Venus is only planet rotating clockwise, also day longer than year.
+
+Shakespeare&#39;s first name William same as...
+
+There is a word... ?
+
+The human body produces about 25 million new cells per second.
+
+Your brain...
+
+Maybe pick something truly obscure: The world&#39;s oldest known living organism? A clonal colony of quaking aspen in Utah, Pando, estimated 14,000 years old, single organism 47 hectares.
+
+Or: Octopus ... no.
+
+There is a species of fish that can survive out of water...
+
+Platypus venomous.
+
+Maybe: In space, ... ?
+
+The first computer bug was actual moth.
+
+Maybe give something about language: &quot;Smell&quot; ???
+
+User likely expects assistant to pick something. Provide one main fact, with context why surprising.
+
+Could also be meta: I don&#39;t know what you don&#39;t know, so here&#39;s something statistically most people don&#39;t know.
+
+Research memory: Only about 1 in ...? The fact that dolphins have names for each other signature whistles. Learned.
+
+Ants never sleep? Some do.
+
+Cats can rotate ears 180 degrees.
+
+Probably deliver 3 bite-size unknown things: 1. Cleopatra vs pyramid. 2. Wombat cube poop (maybe too viral). 3. Pando aspen.
+
+Better choose one deep dive: The Great Pyramid was built ~4500 years ago, Cleopatra died 30 BCE, ~2000 years ago, so she lived ~2500 years after pyramid, but only ~2000 years before now. So closer to us.
+
+That&#39;s good.
+
+Add maybe second: Honey never spoils due to low water, acidic, hydrogen peroxide.
+
+Make tone conversational.
+
+User: &quot;Tell me something I don&#39;t know.&quot; Could respond: Alright... etc.
+
+Probably don&#39;t ask clarifying. Just deliver.
+
+Potentially user wants test of hallucination? Ensure facts correct.
+
+Check: Great Pyramid built c. 2560 BCE. Cleopatra died 30 BCE. Difference ~2530 years. From 30 BCE to 2026 CE ~2056 years. Yes closer to present.
+
+Honey: found in tombs of Thutmose III (~1479-1425 BCE) still edible. Yes.
+
+Pando: estimated age 80,000 years? Actually research updated: genetic evidence suggests 80,000 years old. Earlier estimate 14,000. Need be careful. Say estimated thousands of years old, single genetic individual covering 43 hectares (106 acres) in Utah, &gt;270,000 stems. That&#39;s safe.
+
+Maybe pick one to avoid errors.
+
+Probably deliver one main, plus invite: want more obscure?
+
+Make answer engaging, not too long? Probably medium.
+
+User likely casual. Respond casually.
+
+We can say: Here&#39;s one most people get wrong...
+
+Add source mental.
+
+Probably best answer: Something about your ... ?
+
+Another obscure: Your stomach... ?
+
+The &quot;tittle&quot;...
+
+Another: Bananas are berries, cucumbers are berries, but strawberries aren&#39;t, raspberries aren&#39;t.
+
+That&#39;s fun.
+
+Maybe give 5 quick &quot;you probably don&#39;t know&quot; list.
+
+Probably user expects single. Provide list of 3-4 ensures one is unknown.
+
+Make formatting nice.
+
+Probably avoid overclaiming &quot;you don&#39;t know&quot;. Say &quot;odds are...&quot;
+
+Proceed final answer: friendly.
+
+Add maybe fact about moon phases? No.
+
+Let&#39;s do:
+
+1. Cleopatra lived closer to today than to Great Pyramid.
+2. Honey from 3000-year-old tombs still edible because...
+3. There&#39;s a single tree organism in Utah bigger than ... Pando.
+4. Octopuses... skip.
+
+Maybe 4th: The dot... no.
+
+Another obscure verified: Humans and ... The left... ?
+
+Venus day longer than year and rotates backwards, also hottest planet despite not closest.
+
+Ok deliver 3.
+
+Add concluding question: Want weirder, science, history?
+
+Make tone not robotic.
+
+Probably final answer concise but interesting.
+
+Use bullet points.
+
+Ensure not too long.
+
+Proceed.</div>
+                </details>
+            </div>
+        </div>
+        <nav class="model-nav">
+            <a href="/m/prime-intellect-intellect-4/">← Prime Intellect: INTELLECT-4</a>
+            <a href="/">all models</a>
+            <a href="/m/nex-agi-nex-ic/">Nex AGI: Nex-IC →</a>
+        </nav>
+    </section>
+</div>
+
+<footer>
+    <div class="container">
+        <p>
+            Built for fun. Responses queried via <a href="https://openrouter.ai" target="_blank" rel="noopener">OpenRouter</a>.
+            Each model was asked 3 times with identical parameters.
+        </p>
+        <p style="margin-top: 8px;">
+            <a href="https://github.com/themoah/tell-me-something-i-dont-know" target="_blank" rel="noopener">Source on GitHub</a>
+            Made with &lt;3 by <a href="https://x.com/themoah" target="_blank" rel="noopener">Aviv Dozorets</a> with a help from Claude Code, 2026.
+        </p>
+    </div>
+</footer>
+
+<script>
+(function() {
+    var stored = localStorage.getItem('theme');
+    var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var theme = stored || (prefersDark ? 'dark' : 'light');
+    if (theme === 'light') document.documentElement.setAttribute('data-theme', 'light');
+})();
+</script>
+<script defer src="/app.js?v=eced37a8"></script>
+
+</body>
+</html>
