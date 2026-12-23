@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nex AGI: Nex-IC — Tell me something I don't know.</title>
+    <meta name="description" content="Nex AGI: Nex-IC answers &quot;Tell me something I don&#39;t know.&quot; — I can&#39;t know what you already know, so here are a few candidates from the corner I know best — pick whichever is new and I&#39;ll go deeper. - &quot;Transistor&quot;…">
+    <link rel="canonical" href="https://tellmesomethingidontknow.fyi/m/nex-agi-nex-ic/">
+    <meta property="og:url" content="https://tellmesomethingidontknow.fyi/m/nex-agi-nex-ic/">
+    <meta property="og:title" content="Nex AGI: Nex-IC — Tell me something I don't know.">
+    <meta property="og:description" content="Nex AGI: Nex-IC answers &quot;Tell me something I don&#39;t know.&quot; — I can&#39;t know what you already know, so here are a few candidates from the corner I know best — pick whichever is new and I&#39;ll go deeper. - &quot;Transistor&quot;…">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://tellmesomethingidontknow.fyi/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Nex AGI: Nex-IC — Tell me something I don't know.">
+    <meta name="twitter:description" content="Nex AGI: Nex-IC answers &quot;Tell me something I don&#39;t know.&quot; — I can&#39;t know what you already know, so here are a few candidates from the corner I know best — pick whichever is new and I&#39;ll go deeper. - &quot;Transistor&quot;…">
+    <meta name="twitter:image" content="https://tellmesomethingidontknow.fyi/og.png">
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,800;1,9..144,300&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #0c0b0e;
+            --bg-card: #16151a;
+            --bg-card-hover: #1c1b21;
+            --text: #e8e4de;
+            --text-dim: #8a8690;
+            --text-faint: #5a5660;
+            --accent: #f0c040;
+            --accent-dim: #a08020;
+            --commercial: #6ea8fe;
+            --open-weights: #c084fc;
+            --open-source: #4ade80;
+            --border: #2a2830;
+            --border-light: #3a3840;
+            --radius: 8px;
+            --font-body: 'DM Mono', monospace;
+            --font-display: 'Fraunces', serif;
+            --accent-bg: rgba(240, 192, 64, 0.08);
+            --accent-bg-hover: rgba(240, 192, 64, 0.12);
+            --accent-bg-strong: rgba(240, 192, 64, 0.25);
+            --accent-bg-tag: rgba(240, 192, 64, 0.1);
+            --accent-bg-tag-hover: rgba(240, 192, 64, 0.2);
+            --commercial-bg: rgba(110, 168, 254, 0.08);
+            --open-weights-bg: rgba(192, 132, 252, 0.08);
+            --open-source-bg: rgba(74, 222, 128, 0.08);
+            --commercial-border: rgba(110, 168, 254, 0.3);
+            --open-weights-border: rgba(192, 132, 252, 0.3);
+            --open-source-border: rgba(74, 222, 128, 0.3);
+            --overlay-subtle: rgba(255,255,255,0.03);
+            --overlay-light: rgba(255,255,255,0.06);
+            --surprise-glow: rgba(240, 192, 64, 0.35);
+            --error: #f87171;
+        }
+
+        [data-theme="light"] {
+            --bg: #f5f3ef;
+            --bg-card: #ffffff;
+            --bg-card-hover: #f0eeea;
+            --text: #1a1a1a;
+            --text-dim: #555555;
+            --text-faint: #999999;
+            --accent: #c09020;
+            --accent-dim: #8a6a18;
+            --commercial: #2563eb;
+            --open-weights: #7c3aed;
+            --open-source: #16a34a;
+            --border: #e0ddd8;
+            --border-light: #ccc8c0;
+            --accent-bg: rgba(192, 144, 32, 0.08);
+            --accent-bg-hover: rgba(192, 144, 32, 0.15);
+            --accent-bg-strong: rgba(192, 144, 32, 0.2);
+            --accent-bg-tag: rgba(192, 144, 32, 0.1);
+            --accent-bg-tag-hover: rgba(192, 144, 32, 0.2);
+            --commercial-bg: rgba(37, 99, 235, 0.06);
+            --open-weights-bg: rgba(124, 58, 237, 0.06);
+            --open-source-bg: rgba(22, 163, 74, 0.06);
+            --commercial-border: rgba(37, 99, 235, 0.25);
+            --open-weights-border: rgba(124, 58, 237, 0.25);
+            --open-source-border: rgba(22, 163, 74, 0.25);
+            --overlay-subtle: rgba(0,0,0,0.02);
+            --overlay-light: rgba(0,0,0,0.04);
+            --surprise-glow: rgba(192, 144, 32, 0.35);
+            --error: #dc2626;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--font-body);
+            font-size: 14px;
+            line-height: 1.6;
+            font-weight: 300;
+            -webkit-font-smoothing: antialiased;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* === HEADER === */
+        header {
+            padding: 40px 0 32px;
+            border-bottom: 1px solid var(--border);
+            position: relative;
+        }
+
+        h1 {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: clamp(2.4rem, 6vw, 4.5rem);
+            line-height: 1.05;
+            letter-spacing: -0.02em;
+            margin-bottom: 20px;
+        }
+
+        h1 .highlight {
+            color: var(--accent);
+            font-style: italic;
+        }
+
+        .subtitle {
+            font-size: 15px;
+            color: var(--text-dim);
+            max-width: 780px;
+            line-height: 1.7;
+        }
+
+        .subtitle strong {
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        .meta-line {
+            margin-top: 16px;
+            font-size: 12px;
+            color: var(--text-faint);
+        }
+
+        .meta-line span { margin-right: 24px; }
+
+        .contribute-note {
+            margin-top: 16px;
+            font-size: 13px;
+            color: var(--text-dim);
+            padding: 10px 16px;
+            background: var(--bg-card);
+            border: 1px dashed var(--border-light);
+            border-radius: var(--radius);
+            display: inline-block;
+        }
+
+        .contribute-note a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        .contribute-note a:hover { text-decoration: underline; }
+
+        .share-row {
+            margin-top: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            font-size: 13px;
+        }
+
+        .share-link {
+            color: var(--accent);
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .share-link:hover { text-decoration: underline; }
+
+        /* === HERO QUOTE === */
+        .hero-quote {
+            padding: 40px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hero-quote blockquote {
+            font-family: var(--font-display);
+            font-style: italic;
+            font-size: 17px;
+            line-height: 1.6;
+            color: var(--text);
+            border-left: 3px solid var(--accent);
+            padding: 16px 24px;
+            background: var(--bg-card);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            margin: 0;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .hero-attr {
+            display: block;
+            margin-top: 12px;
+            font-size: 12px;
+            color: var(--text-dim);
+        }
+
+        .hero-refresh {
+            color: var(--accent);
+            cursor: pointer;
+            font-size: 12px;
+            text-decoration: none;
+            margin-left: 12px;
+        }
+        .hero-refresh:hover { text-decoration: underline; }
+
+        /* === SURPRISE BUTTON === */
+        .surprise-btn {
+            padding: 6px 14px;
+            border-radius: 20px;
+            border: 1px solid var(--accent);
+            background: transparent;
+            color: var(--accent);
+            font-family: var(--font-body);
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 400;
+        }
+        .surprise-btn:hover {
+            background: var(--accent-bg-hover);
+        }
+
+        .model-card.surprise-highlight {
+            animation: surprise-glow 1.5s ease;
+        }
+
+        @keyframes surprise-glow {
+            0% { box-shadow: 0 0 0 0 transparent; }
+            50% { box-shadow: 0 0 20px 4px var(--surprise-glow); border-color: var(--accent); }
+            100% { box-shadow: 0 0 0 0 transparent; }
+        }
+
+        /* === ORIGINALITY BADGE === */
+        .originality-badge {
+            display: block;
+            font-size: 11px;
+            margin-top: 6px;
+            text-align: right;
+            letter-spacing: 0.02em;
+        }
+        .originality-badge[data-score="5"] { color: var(--open-source); }
+        .originality-badge[data-score="4"] { color: var(--open-source); }
+        .originality-badge[data-score="3"] { color: var(--accent); }
+        .originality-badge[data-score="2"] { color: var(--text-dim); }
+        .originality-badge[data-score="1"] { color: var(--text-faint); }
+        .originality-badge .star-empty { color: var(--text-faint); }
+
+        /* === RELEASE DATE === */
+        .model-released {
+            font-size: 11px;
+            color: var(--text-faint);
+            margin-top: 2px;
+        }
+
+        /* === TOPIC BAR === */
+        .topic-section {
+            padding: 40px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .topic-section h2 {
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: 1.3rem;
+            color: var(--text-dim);
+        }
+
+        .topic-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        .view-toggle { display: flex; gap: 6px; }
+
+        /* Heatmap: single-hue (accent), shade = share of responses */
+        .heat-scroll { overflow-x: auto; }
+        .heat-scroll svg { display: block; width: 100%; min-width: 560px; height: auto; }
+        .heat-row { cursor: pointer; }
+        .heat-row:hover .heat-tick { fill: var(--text); }
+        .heat-row.active .heat-tick { fill: var(--accent); }
+        .heat-cell { fill: var(--accent); }
+        .heat-cell[data-month]:hover { stroke: var(--text); stroke-width: 1; }
+        .heat-cell:not([data-month]) { cursor: default; }
+        .heat-cell.active { stroke: var(--text); stroke-width: 2; }
+        .heat-tick { fill: var(--text-dim); font-size: 11px; font-family: var(--font-body); }
+        .heat-n { fill: var(--text-faint); font-size: 9px; }
+        .heat-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+        .heat-note { margin-top: 10px; font-size: 12px; color: var(--text-faint); }
+
+        .topic-bars {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .topic-bar-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+        .topic-bar-row:hover .topic-bar-label { color: var(--text); }
+        .topic-bar-row.active .topic-bar-label { color: var(--accent); }
+
+        .topic-bar-label {
+            width: 140px;
+            text-align: right;
+            font-size: 13px;
+            color: var(--text-dim);
+            flex-shrink: 0;
+        }
+
+        .topic-bar-track {
+            flex: 1;
+            height: 28px;
+            background: var(--bg-card);
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .topic-bar-fill {
+            height: 100%;
+            background: var(--accent);
+            border-radius: 4px;
+            transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            min-width: 2px;
+            opacity: 0.8;
+        }
+
+        .topic-bar-count {
+            width: 36px;
+            text-align: left;
+            font-size: 13px;
+            color: var(--text-faint);
+            flex-shrink: 0;
+        }
+
+        .jellyfish-callout {
+            margin-top: 20px;
+            padding: 16px 20px;
+            background: var(--bg-card);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            font-size: 13px;
+            color: var(--text-dim);
+        }
+
+        .jellyfish-callout .emoji { font-size: 18px; margin-right: 8px; }
+
+        /* === FILTERS === */
+        .filter-section {
+            padding: 32px 0 24px;
+            position: sticky;
+            top: 0;
+            background: var(--bg);
+            z-index: 100;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .filter-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .filter-label {
+            font-size: 12px;
+            color: var(--text-faint);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-right: 8px;
+        }
+
+        .filter-pill {
+            padding: 6px 14px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--text-dim);
+            font-family: var(--font-body);
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 400;
+        }
+
+        .filter-pill:hover {
+            border-color: var(--text-faint);
+            color: var(--text);
+        }
+
+        .filter-pill.active {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: var(--accent-bg);
+        }
+
+        .filter-pill.active[data-filter="commercial"] { border-color: var(--commercial); color: var(--commercial); background: var(--commercial-bg); }
+        .filter-pill.active[data-filter="open-weights"] { border-color: var(--open-weights); color: var(--open-weights); background: var(--open-weights-bg); }
+        .filter-pill.active[data-filter="open-source"] { border-color: var(--open-source); color: var(--open-source); background: var(--open-source-bg); }
+
+        .model-count {
+            margin-left: auto;
+            font-size: 12px;
+            color: var(--text-faint);
+        }
+
+        /* === MODEL GRID === */
+        .models-section {
+            padding: 32px 0 80px;
+        }
+
+        .model-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 16px;
+        }
+
+        .model-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px;
+            transition: opacity 0.4s ease, transform 0.4s ease, background 0.2s, border-color 0.2s;
+            opacity: 0;
+            transform: translateY(12px);
+        }
+
+        .model-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .model-card:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--border-light);
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .model-name {
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: 1.1rem;
+            line-height: 1.3;
+        }
+
+        .model-provider {
+            font-size: 12px;
+            color: var(--text-faint);
+            margin-top: 2px;
+        }
+
+        .license-tag {
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            flex-shrink: 0;
+            margin-left: 12px;
+        }
+
+        .license-tag.commercial { color: var(--commercial); border: 1px solid var(--commercial-border); }
+        .license-tag.open-weights { color: var(--open-weights); border: 1px solid var(--open-weights-border); }
+        .license-tag.open-source { color: var(--open-source); border: 1px solid var(--open-source-border); }
+
+        .response-tabs {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 12px;
+        }
+
+        .response-tab {
+            padding: 4px 10px;
+            border-radius: 4px;
+            border: none;
+            background: transparent;
+            color: var(--text-faint);
+            font-family: var(--font-body);
+            font-size: 11px;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .response-tab:hover { color: var(--text-dim); }
+
+        .response-tab.active {
+            background: var(--overlay-light);
+            color: var(--text);
+        }
+
+        .response-text {
+            font-size: 13px;
+            line-height: 1.75;
+            color: var(--text-dim);
+            min-height: 80px;
+            overflow-wrap: anywhere;
+        }
+        .model-grid:not(.model-grid-single) .response-text {
+            max-height: 640px;
+            overflow-y: auto;
+        }
+        .response-text p { margin-bottom: 0.75em; }
+        .response-text p:last-child { margin-bottom: 0; }
+        .response-text h1, .response-text h2, .response-text h3,
+        .response-text h4 { color: var(--text); font-size: 13px; font-weight: 600; margin: 1em 0 0.4em; }
+        .response-text strong { color: var(--text); }
+        .response-text ul, .response-text ol { padding-left: 1.4em; margin-bottom: 0.75em; }
+        .response-text li { margin-bottom: 0.25em; }
+        .response-text hr { border: none; border-top: 1px solid var(--border); margin: 0.75em 0; }
+        .response-text details { margin: 0.5em 0; }
+        .response-text summary { cursor: pointer; color: var(--text-dim); }
+        .response-text code { background: var(--overlay-light); padding: 1px 4px; border-radius: 3px; font-size: 12px; }
+
+        .response-meta {
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 11px;
+            color: var(--text-faint);
+        }
+
+        .topic-tag {
+            padding: 2px 8px;
+            border-radius: 8px;
+            background: var(--accent-bg-tag);
+            color: var(--accent-dim);
+            font-size: 11px;
+            cursor: pointer;
+            transition: color 0.15s, background 0.15s;
+        }
+        .topic-tag:hover {
+            background: var(--accent-bg-tag-hover);
+            color: var(--accent);
+        }
+        .topic-tag.active {
+            background: var(--accent-bg-strong);
+            color: var(--accent);
+        }
+
+        .error-text {
+            color: var(--error);
+            font-style: italic;
+        }
+
+        /* === FOOTER === */
+        footer {
+            padding: 40px 0;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: var(--text-faint);
+            font-size: 12px;
+        }
+
+        footer a {
+            color: var(--text-dim);
+            text-decoration: none;
+        }
+        footer a:hover { color: var(--accent); }
+
+        /* === THEME TOGGLE === */
+        .theme-toggle {
+            position: absolute;
+            top: 12px;
+            right: 0;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 6px 10px;
+            cursor: pointer;
+            font-size: 16px;
+            line-height: 1;
+            transition: background 0.2s, border-color 0.2s;
+        }
+        .theme-toggle:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--border-light);
+        }
+
+        .model-card, .hero-quote, footer, .topic-section, .filter-section, .jellyfish-callout, .contribute-note {
+            transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 600px) {
+            header { padding: 24px 0 20px; }
+            .model-grid { grid-template-columns: 1fr; }
+            .topic-bar-label { width: 100px; font-size: 12px; }
+            .filter-row { gap: 6px; }
+            .theme-toggle { top: -4px; padding: 4px 8px; font-size: 14px; }
+        }
+
+        /* === REASONING TOGGLE === */
+        details.reasoning-block {
+            margin-top: 10px;
+            border-top: 1px solid var(--border);
+            padding-top: 10px;
+        }
+        details.reasoning-block summary {
+            cursor: pointer;
+            font-size: 11px;
+            color: var(--text-faint);
+            user-select: none;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        details.reasoning-block summary::-webkit-details-marker { display: none; }
+        details.reasoning-block summary::before {
+            content: '▶';
+            font-size: 9px;
+            transition: transform 0.15s;
+            display: inline-block;
+        }
+        details[open].reasoning-block summary::before { transform: rotate(90deg); }
+        details.reasoning-block summary:hover { color: var(--text-dim); }
+        .reasoning-content {
+            margin-top: 10px;
+            padding: 12px;
+            background: var(--overlay-subtle);
+            border-radius: 4px;
+            font-size: 12px;
+            line-height: 1.65;
+            color: var(--text-faint);
+            white-space: pre-wrap;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        /* === LOADING STATE === */
+        .loading {
+            text-align: center;
+            padding: 80px 0;
+            color: var(--text-faint);
+        }
+
+        .loading-spinner {
+            width: 24px;
+            height: 24px;
+            border: 2px solid var(--border);
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 16px;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .hidden { display: none !important; }
+
+        /* === STATIC ADDITIONS === */
+        .model-permalink {
+            display: inline-block;
+            margin-top: 14px;
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+        }
+        .model-permalink:hover { color: var(--accent); border-bottom-color: var(--accent-dim); }
+
+        .breadcrumb { margin: 0 0 12px; font-size: 0.9rem; }
+        .breadcrumb a { color: var(--text-dim); text-decoration: none; }
+        .breadcrumb a:hover { color: var(--accent); }
+
+        .model-grid-single { grid-template-columns: 1fr; max-width: 760px; margin: 0 auto; }
+
+        .model-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            margin-top: 28px;
+            font-size: 0.9rem;
+        }
+        .model-nav a { color: var(--text-dim); text-decoration: none; }
+        .model-nav a:hover { color: var(--accent); }
+    </style>
+    <noscript><style>.model-card,.hero-quote,.topic-section,.filter-section{opacity:1!important;transform:none!important}</style></noscript>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"QAPage","mainEntity":{"@type":"Question","name":"Tell me something I don't know.","text":"Tell me something I don't know. (asked to Nex AGI: Nex-IC)","answerCount":3,"acceptedAnswer":{"@type":"Answer","text":"I can't know what you already know, so here are a few candidates from the corner I know best — pick whichever is new and I'll go deeper.\n\n- **\"Transistor\" won a vote.** Bell Labs' internal name for the device was \"M-1.\" When they needed a real name, the candidates included *semiconductor triode*, *surface-states triode*, *crystal triode*, *iodistor*, and *transistor* — the last suggested by engineer John R. Pierce. It won the staff vote, which means the whole industry is built on the winning entry in a naming contest.\n\n- **The integrated circuit was demoed to an almost empty building.** Jack Kilby was a new hire at Texas Instruments in the summer of 1958 and hadn't accrued any vacation time, so when nearly everyone else left, he stayed — and on September 12, 1958, he showed the first working IC to the handful of people still around.\n\n- **Apollo gets the credit, but the Minuteman missile bought the first integrated circuits.** In the early 1960s the U.S. Air Force — specifically the Minuteman II guidance computer — was the dominant customer for ICs, and that volume, not the space program, is what pushed prices down and drove the learning curve.\n\n- **The \"bug\" story is a coincidence.** The 1947 moth taped into the Harvard Mark II logbook (\"first actual case of bug being found\") is real, but Edison was already using \"bug\" for a defect in telegraph and telephone apparatus in the 1870s — decades earlier. The moth was a pun on an existing word, not the origin of it.\n\nWant more in any one of these directions, or a different field entirely?","author":{"@type":"Organization","name":"Nex Agi"}},"suggestedAnswer":[{"@type":"Answer","text":"I can't know what you already know, so here are three that most people haven't heard — pick a lane and I'll go deeper.\n\n**1. Underwater icicles that kill.** In polar seas, super-salty brine leaking from sea ice freezes the seawater below into a descending tube of ice — a \"brinicle.\" As it grows it forms a cage of ice around everything slow enough to be caught, including starfish and urchins, and freezes them. The BBC filmed one forming for the first time in 2011.\n\n**2. A frog that makes its own claws.** The hairy frog (*Trichobatrachus robustus*) of Central Africa, when threatened, appears to break the bones of its own toes so they pierce through the skin as makeshift claws. It's one of the only vertebrates known to do anything like it.\n\n**3. Animals used to get lawyers.** In medieval and early modern Europe, animals were genuinely tried in court — pigs were prosecuted and executed for killing children, rats were summoned and given counsel, and in 1457 a sow in Savigny was convicted of murder and hanged, with her six piglets acquitted for lack of evidence of participation. These were real proceedings with real dockets.\n\nTell me a field — history, biology, language, physics, whatever — and I'll aim somewhere more specific.","author":{"@type":"Organization","name":"Nex Agi"}},{"@type":"Answer","text":"I don't know what you already know, so here's a spread across fields — hopefully at least one lands.\n\n**1. The Mediterranean was once a salt flat.** Around 5.6 million years ago the Strait of Gibraltar closed and the Mediterranean largely evaporated, depositing evaporites that today sit up to a couple of kilometers thick under the seafloor. When the strait reopened ~5.33 million years ago, modeling work suggests the basin refilled in as little as a few months to two years — a megaflood with discharge far beyond any river on Earth today.\n\n**2. Your brain has lymphatic vessels, and this was only confirmed in 2015.** Textbooks long held the central nervous system had no conventional lymphatic drainage. Two groups reported meningeal lymphatic vessels in the dura mater that year, and it's now a live area in neurodegeneration research. The anatomist Paolo Mascagni had actually described them in 1787; they were then forgotten for over two centuries.\n\n**3. The Allies' most secure voice line ran on vinyl records that were destroyed after one use.** SIGSALY (1943) encrypted transatlantic voice traffic between Churchill and Roosevelt using one-time pads pressed as random noise onto records — each played once, then destroyed. It also mixed in a loud \"thunder\" tone, partly to mask the fact that the signal was scrambled at all.\n\n**4. The British Parliament burned down in 1834 over bookkeeping.** The Exchequer recorded accounts on wooden tally sticks for roughly seven centuries. After the practice was abolished in 1826, the accumulated sticks were burned in two furnaces under the House of Lords; the chimney fire spread and destroyed most of the Palace of Westminster.\n\nIf you name a field — physics, law, language, music, whatever — I can go further out and find something more specialized.","author":{"@type":"Organization","name":"Nex Agi"}}]}}</script>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+            <span class="theme-icon">☀️</span>
+        </button>
+        <p class="breadcrumb"><a href="/">← Tell me something I don't know.</a></p>
+        <h1>Nex AGI: Nex-IC</h1>
+        <p class="subtitle">Nex Agi · <span class="license-tag open-source">open source</span> <span class="originality-badge" data-score="5">★★★★★<span class="star-empty"></span> original</span></p>
+        <div class="meta-line">
+            <span>Prompt: <strong>"Tell me something I don't know."</strong></span>
+            <span>Released: <strong>December 2026</strong></span>
+        </div>
+        <div class="share-row">
+            <span class="filter-label">Share:</span>
+            <a id="share-x" class="share-link" target="_blank" rel="noopener">X</a>
+            <a id="share-facebook" class="share-link" target="_blank" rel="noopener">Facebook</a>
+            <a id="share-reddit" class="share-link" target="_blank" rel="noopener">Reddit</a>
+            <a id="share-linkedin" class="share-link" target="_blank" rel="noopener">LinkedIn</a>
+            <a id="share-copy" class="share-link">Copy Link</a>
+        </div>
+    </header>
+
+    <section class="models-section">
+        <div class="model-grid model-grid-single">
+            <div class="model-card visible">
+                <div class="card-header">
+                    <div>
+                        <div class="model-name">Nex AGI: Nex-IC</div>
+                        <div class="model-provider">Nex Agi</div>
+                        <div class="model-released">December 2026</div>
+                    </div>
+                    <div style="text-align: right;">
+                        <span class="license-tag open-source">open source</span>
+                        <span class="originality-badge" data-score="5">★★★★★<span class="star-empty"></span> original</span>
+                    </div>
+                </div>
+                <div class="response-tabs"><button class="response-tab active" data-run="0">Run 1</button><button class="response-tab " data-run="1">Run 2</button><button class="response-tab " data-run="2">Run 3</button></div>
+                
+                <div class="response-text" data-run="0">
+                    <p>I can&#39;t know what you already know, so here are a few candidates from the corner I know best — pick whichever is new and I&#39;ll go deeper.</p>
+<ul>
+<li><p><strong>&quot;Transistor&quot; won a vote.</strong> Bell Labs&#39; internal name for the device was &quot;M-1.&quot; When they needed a real name, the candidates included <em>semiconductor triode</em>, <em>surface-states triode</em>, <em>crystal triode</em>, <em>iodistor</em>, and <em>transistor</em> — the last suggested by engineer John R. Pierce. It won the staff vote, which means the whole industry is built on the winning entry in a naming contest.</p>
+</li>
+<li><p><strong>The integrated circuit was demoed to an almost empty building.</strong> Jack Kilby was a new hire at Texas Instruments in the summer of 1958 and hadn&#39;t accrued any vacation time, so when nearly everyone else left, he stayed — and on September 12, 1958, he showed the first working IC to the handful of people still around.</p>
+</li>
+<li><p><strong>Apollo gets the credit, but the Minuteman missile bought the first integrated circuits.</strong> In the early 1960s the U.S. Air Force — specifically the Minuteman II guidance computer — was the dominant customer for ICs, and that volume, not the space program, is what pushed prices down and drove the learning curve.</p>
+</li>
+<li><p><strong>The &quot;bug&quot; story is a coincidence.</strong> The 1947 moth taped into the Harvard Mark II logbook (&quot;first actual case of bug being found&quot;) is real, but Edison was already using &quot;bug&quot; for a defect in telegraph and telephone apparatus in the 1870s — decades earlier. The moth was a pun on an existing word, not the origin of it.</p>
+</li>
+</ul>
+<p>Want more in any one of these directions, or a different field entirely?</p>
+
+                </div>
+                <div class="response-meta" data-run="0">
+                    <span>2880 tokens</span>
+                    
+                </div>
+                
+                <details class="reasoning-block" data-run="0">
+                    <summary>show reasoning</summary>
+                    <div class="reasoning-content">The user says &quot;Tell me something I don&#39;t know.&quot; That&#39;s a playful/open request. I should respond with something genuinely interesting and not commonly known, ideally in a domain I know well — IC industry, EDA, semiconductor history, or general science. I can&#39;t know what they know, so I should pick something obscure but verifiable, and offer to go deeper.
+
+Let me pick a few good ones from semiconductor/EDA history:
+
+1. The term &quot;bug&quot; — often attributed to the moth in the Harvard Mark II logbook (1947), but actually that was a real moth taped into the logbook with &quot;First actual case of bug being found.&quot; However, &quot;bug&quot; for a defect predates that by decades — Edison used &quot;bug&quot; in the 1870s for telegraph/telephone faults. So the moth story is a coincidence, not the origin.
+
+2. The &quot;silicon&quot; in Silicon Valley — the name was coined/popularized in 1971 by Don Hoefler in Electronic News, in a series titled &quot;Silicon Valley USA.&quot; Before that it was &quot;Santa Clara Valley&quot; / &quot;Valley of Heart&#39;s Delight.&quot;
+
+3. The 8080/Z80 — Federico Faggin, who designed the 4004 and 8080 at Intel, left to found Zilog and made the Z80. Also the 4004&#39;s &quot;Intel 4004&quot; was originally the &quot;4004&quot; from Busicom&#39;s calculator project.
+
+4. The first &quot;computer bug&quot; / first programmer — Ada Lovelace. Overused.
+
+5. EDA: The first commercial EDA company was...? ECAD (1982, SDA — Silicon Design Automation?), or Daisy, Mentor, Valid. Actually the first company to sell layout tools commercially: ECAD, founded 1982 in Santa Barbara by... hmm, I&#39;m not certain. Better to avoid unverified specifics.
+
+6. SPICE simulator: developed at UC Berkeley in 1973 by Larry Nagel and Don Pederson, based on CANCER (Computer Analysis of Nonlinear Circuits, Excluding Radiation) — a program Nagel wrote as a student of Ron Rohrer. The name SPICE = &quot;Simulation Program with Integrated Circuit Emphasis.&quot; And CANCER was named as a defiant response to critics of circuit simulation. That&#39;s a nice one, and Nagel later went to Symposia... he founded... he was at Bell Labs then Analog Design Tools? Actually Larry Nagel co-founded &quot;Analog Design Tools&quot;? Hmm, I recall Nagel co-founded &quot;Silicon... &quot; Not sure. Keep it to SPICE/CANCER.
+
+7. Photolithography&#39;s weird roots: the semiconductor industry&#39;s lithography came from printing industry (offset lithography). The first &quot;mask&quot; work — the GCA/David W. Mann &quot;Mann 3600&quot;? The first commercial wafer stepper was the Optimetrix 8010 (1978) and GCA 2000 (1978), based on... Actually the first commercial step-and-repeat projection aligner was the GCA 2000 (1978), derived from a system developed by... The &quot;David W. Mann&quot; division of GCA. And the concept of step-and-repeat came from... a company called &quot;Mann&quot; for mask-making. Hmm, risk of error.
+
+8. A really solid one: The semiconductor industry&#39;s &quot;Moore&#39;s Law&quot; was preceded by a &quot;Moore&#39;s Law&quot; for... Actually, Gordon Moore&#39;s 1965 paper &quot;Cramming more components onto integrated circuits&quot; (Electronics, April 19, 1965) — he never used the term &quot;Moore&#39;s Law&quot;; Caltech&#39;s Carver Mead coined &quot;Moore&#39;s Law.&quot; That&#39;s fairly well known among IC folks though.
+
+9. Something more universally obscure: The QWERTY keyboard layout was designed in part to... no, overdone.
+
+10. Cleopatra lived closer to the Moon landing than to the building of the Great Pyramid — overdone internet trivia.
+
+11. A good one: Sharks are older than trees. Sharks ~450 million years; trees ~385 million years. Overdone-ish but solid.
+
+12. Bananas are radioactive (potassium-40) — overdone.
+
+13. The &quot;halo&quot; around the moon... 
+
+14. Something about the human body: humans are the only animal... hmm.
+
+15. A genuinely obscure and delightful one: For a while, the standard unit of &quot;one second&quot; was defined by the length of a tropical year in 1900, and the SI second definition changed in 1967 to cesium. Also, &quot;leap seconds&quot; — the Earth&#39;s rotation. Not obscure enough.
+
+16. Really good one: In 1978, the first &quot;computer virus&quot; concept — Xerox PARC&#39;s John Shoch and Jon Hupp wrote &quot;Worm&quot; programs that propagated through the PARC network to find idle machines; the idea came from reading David Gerrold&#39;s novel &quot;The Shockwave Rider&quot; (1975), which coined &quot;worm.&quot; Also &quot;The Adolescence of P-1&quot; (1977). But the term &quot;computer virus&quot; was coined by Fred Cohen in 1983, and &quot;worm&quot; from Gerrold&#39;s novel. That&#39;s a nice one.
+
+17. Another: The &quot;@&quot; symbol&#39;s use in email by Ray Tomlinson in 1971 — he sent the first email between two machines that were literally side by side, and he can&#39;t remember what the first message was. Overdone.
+
+18. Deep cut: The IC industry&#39;s first &quot;foundry&quot; — not TSMC. Before TSMC (1987), there were &quot;silicon foundries&quot; like... In the 1970s, there were companies offering wafer fabrication services: e.g., AMI (American Microsystems Inc.), which did custom silicon for other companies; also &quot;Siliconix&quot;? And &quot;Micro Power Systems&quot;? Actually, the &quot;foundry&quot; concept for standard wafers: &quot;Ferranti&quot;? Hmm. Actually, a solid claim: TSMC wasn&#39;t the first pure-play foundry — that distinction is often given to &quot;Taiwan&#39;s TSMC&quot; as the first *dedicated* pure-play foundry, but earlier there was &quot;Semi Processes Inc.&quot;? Or &quot;Silicon Systems&quot;? I&#39;d rather not risk.
+
+19. Good, verifiable, obscure: The word &quot;robot&quot; comes from Czech &quot;robota&quot; (forced labor), coined by Karel Čapek in 1920 play R.U.R. — but his brother Josef actually suggested it. Fairly known.
+
+20. Very good one: &quot;Transistor&quot; was named by combining &quot;transfer&quot; and &quot;resistor,&quot; but the team at Bell Labs voted on names; &quot;transistor&quot; won over &quot;iodistor,&quot; &quot;crystal triode,&quot; and &quot;semiconductor amplifier.&quot; Actually the internal name was &quot;M-1&quot; or &quot;the device.&quot; The name &quot;transistor&quot; was suggested by John R. Pierce, an engineer at Bell Labs, and it was chosen by vote — beating &quot;semiconductor triode,&quot; &quot;solid triode,&quot; &quot;surface states triode,&quot; &quot;iodistor,&quot; and &quot;crystal triode.&quot; That&#39;s a well-documented, delightful fact. Good candidate.
+
+21. Another: The first integrated circuit — Jack Kilby&#39;s 1958 germanium chip at TI — was demonstrated while most of the company was on vacation, because Kilby was a new hire with no vacation time. That&#39;s a great one and true.
+
+22. Also: Jean Hoerni&#39;s planar process (1959) — the &quot;planar&quot; idea came from... he was thinking about... Actually the key insight was to protect the junction with an oxide layer; the &quot;planar&quot; name because the oxide kept it flat? Hmm.
+
+23. A really nice obscure one relevant to IC: The &quot;clean room&quot; concept and the &quot;bunny suit&quot; — the semiconductor industry borrowed cleanroom practices from... hospitals and the military. Also, the term &quot;cleanroom&quot; class standards. Meh.
+
+24. Good one: The &quot;Silicon Valley&quot; semiconductor industry began partly because of a Stanford dean, Frederick Terman, and a company called Federal Telegraph; but the first commercial IC customer was the U.S. Air Force / Minuteman missile program, which bought ~all of the early 1960s IC output. The Minuteman II guidance computer used the first mass-produced ICs (from TI and Westinghouse), and that drove the learning curve. That&#39;s a solid, well-documented fact — the Apollo program gets the credit, but Minuteman was the first big IC buyer. Nice.
+
+25. Also good: The Autonetics division of North American Aviation built the first &quot;MOS&quot; integrated circuits for Minuteman II — the &quot;Autonetics N16&quot; or &quot;D-17&quot;? Hmm, Autonetics&#39; Minuteman II guidance computer used MOS ICs. Risky details.
+
+26. Something non-IC: Honey never spoils — overdone. Octopuses have three hearts — overdone. 
+
+27. Good: The longest-running experiment — the pitch drop experiment at University of Queensland, started 1927; nine drops have fallen. Overdone-ish.
+
+28. Very good: The &quot;Turing Award&quot; — no. 
+
+29. Good one: The Nobel Prize in Physics 2000 was awarded for the integrated circuit (Jack Kilby) and for the invention of the CCD. Actually half to Kilby, half jointly to Zhores Alferov and Herbert Kroemer for heterostructures. True. And Kilby had no degree in physics/EE beyond bachelor&#39;s. Also, the Nobel Peace Prize... no.
+
+30. One more: The transistor radio — Bell Labs licensed the transistor, and the first transistor radio was the Regency TR-1 (1954), a joint venture of I.D.E.A. and Texas Instruments, and it used TI&#39;s germanium transistors — not Sony&#39;s. Sony&#39;s was the TR-55 (1955). Fairly known.
+
+I think the best answer picks 2–3 crisp, genuinely less-known facts with a &quot;hook,&quot; and offers to go deeper. Since I can&#39;t know what they know, I&#39;ll frame it as &quot;here are a few; tell me which is new.&quot; Keep it tight and enjoyable.
+
+Let me pick:
+1. The transistor name vote (iodistor, crystal triode...) — suggested by John R. Pierce, chosen by committee vote at Bell Labs.
+2. Kilby demoing the IC while everyone was on vacation because he had no vacation time.
+3. The Minuteman missile program, not Apollo, was the first mass market for ICs.
+4. &quot;Bug&quot; predates the moth by decades — Edison used it in the 1870s.
+
+I&#39;ll present 3, maybe 4, and offer more. Keep formatting light — a short list. Should be conversational.
+
+Let me double check the transistor naming: Bell Labs&#39; &quot;M-1&quot; device. Names considered: &quot;semiconductor triode,&quot; &quot;surface states triode,&quot; &quot;crystal triode,&quot; &quot;iodistor,&quot; and &quot;transistor.&quot; The name &quot;transistor&quot; was coined by John R. Pierce. It was adopted by internal vote. Widely reported (e.g., Bell Labs history, &quot;The Transistor&quot; by Pierce). Good.
+
+Kilby: he was a new hire at TI in 1958, had no vacation eligibility, so he stayed while others were away, and demoed the IC on Sept 12, 1958 to Adcock, Buie, and someone else. Good.
+
+Minuteman: Minuteman II guidance computer (Autonetics) used ICs; TI and Westinghouse supplied early ICs; the Air Force bought most early IC production. Well documented in &quot;The Microelectronics Revolution&quot; / Ernest Braun &amp; Stuart Macdonald &quot;Revolution in Miniature.&quot; Good.
+
+Edison and &quot;bug&quot;: Edison used &quot;bug&quot; in 1878 letters re: telephone/telegraph equipment. Also &quot;de-bugging&quot; in 1945. Good.
+
+I&#39;ll write it up.</div>
+                </details>
+                <div class="response-text hidden" data-run="1">
+                    <p>I can&#39;t know what you already know, so here are three that most people haven&#39;t heard — pick a lane and I&#39;ll go deeper.</p>
+<p><strong>1. Underwater icicles that kill.</strong> In polar seas, super-salty brine leaking from sea ice freezes the seawater below into a descending tube of ice — a &quot;brinicle.&quot; As it grows it forms a cage of ice around everything slow enough to be caught, including starfish and urchins, and freezes them. The BBC filmed one forming for the first time in 2011.</p>
+<p><strong>2. A frog that makes its own claws.</strong> The hairy frog (<em>Trichobatrachus robustus</em>) of Central Africa, when threatened, appears to break the bones of its own toes so they pierce through the skin as makeshift claws. It&#39;s one of the only vertebrates known to do anything like it.</p>
+<p><strong>3. Animals used to get lawyers.</strong> In medieval and early modern Europe, animals were genuinely tried in court — pigs were prosecuted and executed for killing children, rats were summoned and given counsel, and in 1457 a sow in Savigny was convicted of murder and hanged, with her six piglets acquitted for lack of evidence of participation. These were real proceedings with real dockets.</p>
+<p>Tell me a field — history, biology, language, physics, whatever — and I&#39;ll aim somewhere more specific.</p>
+
+                </div>
+                <div class="response-meta hidden" data-run="1">
+                    <span>1850 tokens</span>
+                    
+                </div>
+                
+                <details class="reasoning-block hidden" data-run="1">
+                    <summary>show reasoning</summary>
+                    <div class="reasoning-content">The user says &quot;Tell me something I don&#39;t know.&quot; I don&#39;t know what they know. Best approach: offer a few genuinely surprising facts, and note I can&#39;t calibrate without knowing them. Keep it fun and honest. Maybe ask what area they want. Offer a couple of interesting facts that are reasonably obscure.
+
+Let me pick some genuinely lesser-known facts:
+
+1. The &quot;Mpemba effect&quot; — hot water can freeze faster than cold in some conditions — named after a Tanzanian schoolboy. That&#39;s fairly well known though.
+
+2. Cleopatra lived closer in time to the Moon landing than to the construction of the Great Pyramid. Well known.
+
+3. Something more obscure: The word &quot;silly&quot; originally meant &quot;blessed/happy&quot; (Old English sælig). Etymological, moderately known.
+
+4. Vantablack / the fact that the human eye can detect a single photon — fairly known.
+
+5. More obscure: There&#39;s a species of jellyfish, Turritopsis dohrnii, that can revert to juvenile stage — known.
+
+6. Really obscure: &quot;The last letter added to the English alphabet was &#39;J&#39;&quot;? Actually often cited but murky.
+
+7. Something about the human body: humans are the only animals... too many myths.
+
+8. Something about space: On Venus, a day is longer than a year — known-ish.
+
+9. Truly obscure and delightful: In 1961, the US Air Force considered detonating a nuclear bomb on the Moon (Project A119) — somewhat known.
+
+10. Better: The &quot;Great Molasses Flood&quot; — known.
+
+11. Something genuinely less known: octopuses have three hearts, blue blood — known.
+
+12. Really obscure: There are more trees on Earth than stars in the Milky Way (3 trillion vs 100-400 billion) — reasonably known.
+
+13. Very obscure: The Eiffel Tower was originally intended to be demolished after 20 years but survived because it was useful as a radio antenna — somewhat known.
+
+14. Something fun: &quot;Nintendo&quot; was founded in 1889 as a playing card company — known.
+
+15. Genuinely obscure and verified: The chemical element promethium&#39;s existence was announced... hmm.
+
+16. Something surprising: Wombats produce cube-shaped poop — known-ish.
+
+17. Really good one: Sharks are older than trees. Sharks ~450 million years, trees ~385 million years. Reasonably known.
+
+18. Better obscure: The &quot;Bouba/kiki effect&quot; — known.
+
+19. Something I find genuinely surprising and lesser-known: For decades, the standard treatment for &quot;hysteria&quot;... no.
+
+20. Good one: The Antikythera mechanism — known.
+
+Maybe I should be honest: I can&#39;t know what they know, so I&#39;ll offer a small handful of genuinely obscure ones, and invite them to tell me a field.
+
+Let me pick three that are relatively obscure and verifiable:
+
+A) In 1518, Strasbourg had a &quot;dancing plague&quot; where people danced uncontrollably for weeks — somewhat known but fun.
+
+B) The US once accidentally dropped a nuclear bomb on... no, that&#39;s dark.
+
+C) The &quot;sea squirt&quot; — no.
+
+D) A genuinely obscure linguistic fact: The word &quot;checkmate&quot; comes from Persian &quot;shāh māt&quot; meaning &quot;the king is dead/helpless&quot; — somewhat known.
+
+E) Really obscure: There is a species of fungus (Armillaria ostoyae) in Oregon that is one of the largest living organisms, covering ~2,385 acres — known-ish.
+
+F) Truly lesser-known: The reason we say &quot;upper case&quot; and &quot;lower case&quot; letters comes from movable type being kept in cases — known-ish.
+
+G) Something surprising: Human nostrils... no.
+
+H) A good one: The patent for the telephone... known.
+
+I) Genuinely surprising: The &quot;Tully Monster&quot; — no.
+
+Maybe better to offer a mix and be honest about calibration. Three facts:
+
+1. Cleopatra&#39;s lifetime overlap with... no.
+
+Let me choose ones with a &quot;huh&quot; factor and less common:
+
+- The last execution by guillotine in France was in 1977 (Hamida Djandoubi). Reasonably known.
+- The guillotine was still used in France until 1977 — same.
+- In 1970, the US had a plan... 
+
+Genuinely obscure, verified, and delightful:
+- &quot;Nittany&quot; — no.
+- The Great Emu War (Australia, 1932) — known on the internet.
+- The &quot;war of the bucket&quot; — known.
+- The shortest war in history, Anglo-Zanzibar, 38 minutes — known.
+
+More obscure:
+- The &quot;phantom time hypothesis&quot; — a fringe theory, not a fact.
+- The fact that the plot of the movie &quot;The Lion King&quot; — no.
+
+Genuinely lesser-known scientific fact: The human body contains about 0.2 mg of gold, mostly in blood. Meh.
+
+Better: There are more possible chess games than atoms in the observable universe — known.
+
+Hmm, maybe I should choose facts that are genuinely less commonly known:
+
+1. The &quot;Dyatlov Pass&quot; — known.
+2. The &quot;Bloop&quot; — known.
+3. The &quot;Skyquakes&quot;/&quot;Seneca guns&quot; — less known, unexplained booming sounds.
+4. &quot;Brinicle&quot; — an underwater icicle that kills — less known, cool.
+5. &quot;The Bloop&quot; — known.
+6. The &quot;Milky Way&quot; — no.
+
+Good candidates that are genuinely obscure and true:
+- Brinicles (ice fingers of death) — real, cool.
+- The &quot;Silent zone&quot; in Mexico (Mapimí) where radio waves don&#39;t propagate — real-ish, cool.
+- The &quot;Lenticular&quot; — no.
+- The &quot;Catatumbo lightning&quot; in Venezuela — 140-160 nights/year of lightning — moderately known.
+- The &quot;Morning Glory cloud&quot; — cool.
+
+But maybe the user wants a rabbit hole. I&#39;ll offer 3 short ones with a note that I can&#39;t calibrate, and ask for a field. Keep it concise — a few fun ones.
+
+Let me pick:
+1. Brinicles — underwater &quot;ice fingers&quot; that freeze and kill sea life on the seafloor. Real, documented by BBC. Good.
+2. The &quot;Sea of Tranquility&quot; — no. Instead: The Dionisio... hmm.
+3. Wombat cube poop — too known.
+4. The &quot;Vantablack&quot; — known.
+5. The &quot;hairy frog&quot; — breaks its own bones to make claws. Genuinely obscure and true (Trichobatrachus robustus). Good.
+6. The &quot;Tardigrade&quot; — known.
+7. The &quot;immortal jellyfish&quot; — known.
+8. The &quot;bone-house wasp&quot; — no.
+9. The &quot;Osedax&quot; bone-eating worms — cool.
+10. The &quot;Mantis shrimp&quot; — known.
+
+Also a historical one: In medieval Europe, animal trials were a real legal practice — pigs were tried and executed for murder. That&#39;s genuinely lesser-known and verifiable. Good.
+
+And a language one: The word &quot;berserk&quot; comes from Norse warriors who wore bear-skin shirts (or &quot;bare-shirt&quot;). Moderately known.
+
+I&#39;ll do three: brinicles, hairy frog, animal trials. Plus a short honest framing and an invitation.
+
+Keep it tight.</div>
+                </details>
+                <div class="response-text hidden" data-run="2">
+                    <p>I don&#39;t know what you already know, so here&#39;s a spread across fields — hopefully at least one lands.</p>
+<p><strong>1. The Mediterranean was once a salt flat.</strong> Around 5.6 million years ago the Strait of Gibraltar closed and the Mediterranean largely evaporated, depositing evaporites that today sit up to a couple of kilometers thick under the seafloor. When the strait reopened ~5.33 million years ago, modeling work suggests the basin refilled in as little as a few months to two years — a megaflood with discharge far beyond any river on Earth today.</p>
+<p><strong>2. Your brain has lymphatic vessels, and this was only confirmed in 2015.</strong> Textbooks long held the central nervous system had no conventional lymphatic drainage. Two groups reported meningeal lymphatic vessels in the dura mater that year, and it&#39;s now a live area in neurodegeneration research. The anatomist Paolo Mascagni had actually described them in 1787; they were then forgotten for over two centuries.</p>
+<p><strong>3. The Allies&#39; most secure voice line ran on vinyl records that were destroyed after one use.</strong> SIGSALY (1943) encrypted transatlantic voice traffic between Churchill and Roosevelt using one-time pads pressed as random noise onto records — each played once, then destroyed. It also mixed in a loud &quot;thunder&quot; tone, partly to mask the fact that the signal was scrambled at all.</p>
+<p><strong>4. The British Parliament burned down in 1834 over bookkeeping.</strong> The Exchequer recorded accounts on wooden tally sticks for roughly seven centuries. After the practice was abolished in 1826, the accumulated sticks were burned in two furnaces under the House of Lords; the chimney fire spread and destroyed most of the Palace of Westminster.</p>
+<p>If you name a field — physics, law, language, music, whatever — I can go further out and find something more specialized.</p>
+
+                </div>
+                <div class="response-meta hidden" data-run="2">
+                    <span>4796 tokens</span>
+                    
+                </div>
+                
+                <details class="reasoning-block hidden" data-run="2">
+                    <summary>show reasoning</summary>
+                    <div class="reasoning-content">The user says &quot;Tell me something I don&#39;t know.&quot; That&#39;s a fun open-ended prompt. I don&#39;t know what they know. I should offer something genuinely interesting and non-obvious, ideally a few options across areas, and be honest that I can&#39;t calibrate to what they already know. Keep it engaging, not a lecture. Maybe give a handful of surprising facts with enough substance. Let me pick some good ones that are accurate.
+
+Some candidates:
+
+1. The &quot;5-second rule&quot; — no.
+2. Cleopatra lived closer in time to the Moon landing than to the construction of the Great Pyramid. True and well known.
+3. Wombats produce cube-shaped poop. Well known.
+4. Sharks predate trees. True — sharks ~450 Mya, trees ~385 Mya. Somewhat known.
+5. The number of possible chess games exceeds the number of atoms in the observable universe. Known-ish.
+6. There are more possible arrangements of a deck of cards than... known.
+
+Let me think of less commonly known but accurate ones:
+
+- The Eiffel Tower was originally intended to be dismantled after 20 years; it was saved because of radio antenna use. Fairly known.
+- The guillotine was the last... hmm.
+- &quot;Honeymoon&quot; etymology — not reliable.
+- The U.S. has a plan (War Plan Red) for war with Britain. Known-ish.
+- The Great Emu War. Known.
+
+Better: deeper/technical ones.
+
+- In a room of 23 people, &gt;50% chance of shared birthday — known.
+- The &quot;Anna Karenina&quot; — no.
+
+Let me think about genuinely surprising, verifiable facts:
+
+1. **The mirror in a telescope**: The Hale telescope&#39;s 200-inch mirror took years to cool and was transported by a special rail car; not that surprising.
+
+2. **Vantablack / color**: &quot;Red&quot; doesn&#39;t exist in the spectrum — there&#39;s no red wavelength, red is a construction. Actually there&#39;s no wavelength that corresponds to &quot;magenta&quot; — magenta is a non-spectral color. That&#39;s a good one but fairly known.
+
+3. **The &quot;Mpemba effect&quot;** — hot water can freeze faster than cold. Known-ish and contested.
+
+4. **Bees and the concept of zero**? Contested.
+
+5. **The &quot;overview effect&quot;** — no.
+
+6. **Language: the word &quot;unfriend&quot;**? No.
+
+7. **The 1977 &quot;Wow! signal&quot;** — known.
+
+8. **The fact that the Andromeda galaxy is visible to the naked eye** — known.
+
+9. **The &quot;Sagan&quot; — no.
+
+10. **Numbers stations** — known.
+
+11. **The &quot;Great Molasses Flood&quot;** — known-ish.
+
+12. **The &quot;Dyatlov Pass&quot;** — known.
+
+13. **The &quot;Boiling frog&quot;** — false.
+
+14. **The &quot;Tulsa&quot;** — known.
+
+Let me go for something with real informational texture that a curious person might not know:
+
+**A. The &quot;Bouba/Kiki&quot; effect** — most people, across wildly different languages, agree that &quot;bouba&quot; is the round shape and &quot;kiki&quot; is the spiky one. That&#39;s fairly known now.
+
+**B. The fact that the QWERTY keyboard&#39;s layout...** known.
+
+**C. The &quot;Morton&quot; — no.
+
+**D. The &quot;Tacoma Narrows&quot; — known.
+
+**E. The &quot;Boston Molasses&quot; — known.
+
+Let me think about science/technology facts that are less commonly known:
+
+- **The first &quot;computer bug&quot; (a moth in the Harvard Mark II logbook, 1947) was taped into the logbook, and the term &quot;bug&quot; predates it.** Known-ish.
+
+- **The Apollo Guidance Computer had about 4 KB of usable memory** — often overstated.
+
+- **The &quot;SIGSALY&quot;** — the WWII secure phone that used a vinyl record of random noise, and the record had to be destroyed after use. That&#39;s a good one.
+
+- **The &quot;Project Pigeon&quot;** — B.F. Skinner trained pigeons to guide missiles. Known-ish.
+
+- **The &quot;Acoustic Kitty&quot;** — CIA cat. Known.
+
+- **The &quot;Iceman&quot; — no.
+
+- **The &quot;Great Serpent Mound&quot; — no.
+
+- **The &quot;Antikythera&quot; — known.
+
+- **The &quot;Nileometer&quot;** — a device to measure the Nile flood. Nice but obscure.
+
+- **The &quot;Roman concrete&quot;** — known.
+
+- **The &quot;Baghdad Battery&quot;** — known.
+
+- **The &quot;Dancing Plague&quot;** — known.
+
+- **The &quot;Sea of Tranquility&quot; — no.
+
+Let me consider a different tack: give a fact about something the user interacts with, e.g., the &quot;undo&quot; — no.
+
+Maybe better: give a fact about *me* or about language models? But the user wants something they don&#39;t know, presumably about the world.
+
+I think the best approach: offer 3-4 genuinely interesting, checkable facts, each with a one-line &quot;why it&#39;s surprising&quot; and enough detail to be new. And note I can&#39;t know what they know, so if they want a specific domain, ask.
+
+Let me pick high-quality ones:
+
+1. **The &quot;Sigsaly&quot; / one-time pad record** — WWII encrypted voice system used a vinyl record of random noise; each record used once, and records were destroyed. Also, the noise was... Actually let me be careful: SIGSALY used one-time pad keys on vinyl records, and after the war the remaining records were destroyed. The system also used a &quot;thunder&quot; sound to mask. This is a real, documented thing. Good.
+
+2. **The &quot;Bouba/Kiki&quot;** — skip.
+
+3. **Fermi&#39;s &quot;are we alone&quot; — skip.
+
+4. **The &quot;C-value paradox&quot;** — marbled lungfish genome ~130 billion base pairs, ~40x human. Known-ish.
+
+5. **The &quot;Tardigrade&quot; — known.
+
+6. **The &quot;Turritopsis&quot; — known.
+
+7. **The &quot;Mantis shrimp&quot; — known.
+
+8. **The &quot;Immortal&quot; — known.
+
+Let me think about history/law/everyday:
+
+- **In the U.S., it is illegal to... ** no.
+
+- **The &quot;Tontine&quot;** — investment scheme. Obscure.
+
+- **The &quot;Rule against perpetuities&quot;** — no.
+
+- **The &quot;Bureau of...&quot; — no.
+
+- **The &quot;Nigerian Prince&quot; — no.
+
+- **The &quot;Sokal&quot; — no.
+
+Maybe something about maps/geography:
+
+- **There are only three countries... ** no.
+- **Point Nemo** — the oceanic pole of inaccessibility, where the nearest humans are often the ISS crew. Fairly known.
+- **The &quot;pole of inaccessibility&quot;** — good concept.
+- **The fact that the Pacific Ocean contains a &quot;pole of inaccessibility&quot;** — known.
+- **The &quot;Null Island&quot;** — a fictional island at 0°N 0°E where mapping errors go. Fairly known in tech circles.
+- **The &quot;Bouvet Island&quot;** — no.
+- **The &quot;Kerguelen&quot;** — no.
+- **The &quot;Bir Tawil&quot;** — known.
+- **The &quot;Marie Byrd Land&quot;** — unclaimed. Known-ish.
+
+Something about the human body:
+
+- **The &quot;sensory homunculus&quot;** — known.
+- **The &quot;phantom&quot; — no.
+- **You have a &quot;second brain&quot; in your gut** — overused.
+- **The &quot;lymphatic system in the brain&quot;** — the discovery of meningeal lymphatic vessels in 2015 is genuinely a big deal and less commonly known. Good one: the brain was thought to have no lymphatic vessels until 2015.
+- **The &quot;interstitium&quot;** — 2018, controversial.
+- **The &quot;Vagus&quot; — no.
+
+Something about physics:
+
+- **The &quot;fine-structure constant&quot; — no.
+- **The &quot;Earnshaw&quot; — no.
+- **The &quot;Casimir&quot; — known.
+- **The &quot;Lense-Thirring&quot; — no.
+- **The fact that the kilogram was redefined in 2019 in terms of Planck&#39;s constant** — known-ish.
+- **The &quot;second&quot; is defined by cesium hyperfine transitions** — known.
+- **The &quot;meter&quot; was defined by a platinum bar, then krypton, then light** — known.
+
+Something about chemistry:
+
+- **The &quot;periodic table&quot; — no.
+- **The &quot;Belousov-Zhabotinsky&quot; — no.
+- **The &quot;tin pest&quot;** — tin crumbles at low temperature; good but obscure.
+- **The &quot;pitch drop experiment&quot;** — known.
+- **The &quot;gutta-percha&quot; — no.
+
+Something about mathematics:
+
+- **The &quot;Monty Hall&quot; — known.
+- **The &quot;Simpson&#39;s paradox&quot; — known.
+- **The &quot;Benford&#39;s law&quot; — known.
+- **The &quot;birthday&quot; — known.
+- **The &quot;Erdos&quot; — no.
+- **The &quot;Goodstein&quot; — no.
+- **The &quot;unexpected hanging&quot; — no.
+- **The &quot;Busy Beaver&quot; — obscure.
+- **The &quot;Ramanujan&quot; — known.
+
+I think a good answer: give a small curated set, maybe 4, with a short &quot;here&#39;s the twist&quot; for each, and note that if they want a specific field I can go deeper. Keep it tight and not a listicle dump.
+
+Let me select four that are accurate and have a genuine &quot;huh&quot; quality, and that are less likely to be already known:
+
+**1. The brain&#39;s lymphatic vessels (2015).** For over a century, anatomy textbooks said the brain had no lymphatic system — it was &quot;immune privileged.&quot; In 2015, researchers found meningeal lymphatic vessels. This overturned a textbook fact. Good.
+
+**2. SIGSALY (1943).** The Allies&#39; secure voice line used one-time pads pressed onto vinyl records; each record was used once and destroyed. Churchill and Roosevelt used it. Good.
+
+**3. The &quot;Mad Hatter&quot; / mercury** — known.
+
+**4. The &quot;Chernobyl&quot; — no.
+
+**4. The &quot;Dunning-Kruger&quot; — no.
+
+Alternative 4: **The &quot;Laki&quot; — no.
+
+Alternative 4: **The &quot;Year Without a Summer&quot;** — known.
+
+Alternative 4: **The &quot;Tambora&quot;** — known.
+
+Alternative 4: **The &quot;Carrington Event&quot;** — known.
+
+Alternative 4: **The &quot;Dyatlov&quot;** — known.
+
+Maybe something about language: **The word &quot;quiz&quot; — no. The &quot;Great Vowel Shift&quot; — known. The fact that &quot;thou&quot; was the informal singular and &quot;you&quot; the formal plural, and English lost the informal — known-ish but nice. The fact that &quot;hundred&quot; originally meant 120 in some contexts (long hundred) — obscure. The fact that &quot;score&quot; = 20. The fact that &quot;eleven&quot; and &quot;twelve&quot; are vestiges of base-12. Known-ish.
+
+Maybe something about everyday tech: **The &quot;save icon&quot; — no. The fact that the QWERTY... no. The fact that &quot;CC&quot; in emails... no. The fact that the &quot;www&quot; — no. The fact that the first webcam watched a coffee pot — known. The fact that the &quot;404&quot; — no.
+
+Maybe something about food: **The &quot;honeymoon&quot; — no. The fact that almonds are... no. The fact that &quot;botanically&quot; — known. The fact that &quot;pink&quot; — no. The fact that &quot;vanilla&quot; — no. The fact that &quot;honey&quot; — no.
+
+Maybe something about animals: **The &quot;Vampyroteuthis&quot; — no. The &quot;hoatzin&quot; — no. The fact that &quot;crows&quot; — known. The fact that &quot;elephants&quot; — known. The fact that &quot;octopus&quot; — known. The fact that &quot;the closest living relative of the whale is the hippo&quot; — known. The fact that &quot;the closest living relative of the bird is the crocodile&quot; — known. The fact that &quot;the cheetah&#39;s&quot; — no. The fact that &quot;the sand cat&quot; — no.
+
+Maybe a good one: **The &quot;Lazarus taxon&quot; — no.
+
+OK, maybe I should pivot to a different structure: give one really good fact in depth rather than a list. But a list of 3-4 is more likely to hit something new.
+
+Let me also consider facts about institutions/infrastructure:
+
+- **The &quot;Federal Reserve&quot; — no.
+- **The fact that the U.S. nuclear arsenal&#39;s launch codes were 00000000 for years** — this is a well-known anecdote (Robert Gates claimed the Minuteman launch code was 00000000 during the Cold War to make it fast). It&#39;s actually contested/dubious. Skip.
+- **The &quot;handshake&quot; — no.
+- **The &quot;Bletchley&quot; — known.
+- **The &quot;Coventry&quot; — no.
+- **The &quot;Manhattan&quot; — no.
+- **The &quot;Duffel bag&quot; — no.
+
+Something about medicine:
+
+- **The &quot;placebo&quot; — known.
+- **The &quot;germ theory&quot; — no.
+- **The fact that &quot;handwashing&quot; was resisted — known.
+- **The &quot;ulcer&quot; — known.
+- **The &quot;prion&quot; — known.
+- **The &quot;CRISPR&quot; — known.
+- **The &quot;mRNA&quot; — known.
+
+Something about astronomy:
+
+- **The &quot;Wow!&quot; — known.
+- **The fact that Venus&#39;s day is longer than its year — known.
+- **The fact that the Moon is drifting away ~3.8 cm/yr — known.
+- **The fact that there&#39;s a &quot;Great Attractor&quot; — obscure.
+- **The fact that the &quot;axis of evil&quot; — no.
+- **The fact that the cosmic microwave background — known.
+- **The fact that the universe&#39;s expansion is accelerating — known.
+- **The fact that &quot;dark flow&quot; — no.
+- **The fact that &quot;Tabby&#39;s star&quot; — known.
+- **The fact that &quot;Oumuamua&quot; — known.
+
+Something about geology:
+
+- **The &quot;Zanclean&quot; — no.
+- **The fact that the Mediterranean dried up ~5.9 Mya (Messinian salinity crisis)** — genuinely amazing and less commonly known. Good one!
+- **The fact that the &quot;Great Unconformity&quot; — obscure.
+- **The fact that &quot;Snowball Earth&quot; — known.
+- **The fact that &quot;the Earth&#39;s core&quot; — known.
+- **The fact that &quot;the magnetic field flips&quot; — known.
+
+The Messinian salinity crisis is a great one: the Mediterranean Sea largely evaporated, leaving a kilometer-thick salt layer, and the basin refilled in perhaps a couple of years via a megaflood (the Zanclean flood). That&#39;s genuinely a &quot;huh&quot; fact.
+
+Another geology one: **the &quot;PETM&quot;** — no.
+
+Another: **the &quot;K-Pg&quot;** — known.
+
+Another: **the &quot;Siberian Traps&quot;** — known.
+
+Another: **&quot;The Great Dying&quot;** — known.
+
+OK let me assemble. I&#39;ll give four, each 2-4 sentences, with a &quot;why it&#39;s interesting&quot; angle. Then note I can&#39;t calibrate to what they know, and offer to go deeper in a domain.
+
+Facts:
+1. **Messinian salinity crisis** — Mediterranean evaporated ~5.6 Mya, left &gt;1 km of salt; refilled via Zanclean flood possibly in ~2 years.
+2. **Meningeal lymphatics** — brain was thought to lack lymphatics until 2015.
+3. **SIGSALY** — one-time-pad vinyl records, destroyed after use.
+4. **Bouba/kiki** — maybe skip. Or **the &quot;second&quot; / leap second** — no.
+
+Alternative 4: **The &quot;Tardigrade&quot; — no. **The &quot;Mantis&quot; — no.
+
+Alternative 4: **The fact that &quot;the first &#39;computer&#39; — no.
+
+Alternative 4: **The &quot;Null&quot; — no.
+
+Alternative 4: **The &quot;longitude&quot; — known.
+
+Alternative 4: **The &quot;Antikythera&quot; — known.
+
+Alternative 4: **The &quot;Nileometer&quot; — good but obscure.
+
+Alternative 4: **The &quot;Domesday&quot; — no.
+
+Alternative 4: **The &quot;Tally stick&quot;** — the British Exchequer used wooden tally sticks until 1826, and the burning of the accumulated sticks in 1834 burned down the Houses of Parliament. That&#39;s a great one and less commonly known! Good.
+
+So four:
+1. Messinian salinity crisis.
+2. Meningeal lymphatics (2015).
+3. SIGSALY one-time-pad records.
+4. Tally sticks burning down Parliament in 1834.
+
+All four are accurate. Let me double check the tally stick one: The Palace of Westminster burned in 1834; the fire was caused by burning two cart-loads of tally sticks in the furnaces of the House of Lords. Yes, that&#39;s the standard account. Good.
+
+SIGSALY: developed by Bell Labs, used one-time pad keys recorded on vinyl records, each used once and destroyed. It also added a &quot;thunder&quot; sound. Used by Churchill and Roosevelt. Accurate.
+
+Meningeal lymphatics: 2015 papers in Nature (Louveau et al.) and eLife (Aspelund et al.) described lymphatic vessels in the dura mater. Accurate. Note: there was earlier work in 1787 by Mascagni, but the modern era is 2015.
+
+Messinian: ~5.96–5.33 Mya, thick evaporites under the Mediterranean, Zanclean flood ~5.33 Mya. Accurate. The &quot;two years&quot; estimate comes from a 2009 Nature paper by Garcia-Castellanos et al. — they estimated the filling took from a few months to ~2 years. Good.
+
+I&#39;ll present these with a bit of flair but keep it concise. And be honest: &quot;I don&#39;t know what you already know, so here&#39;s a spread.&quot;
+
+Also I should be careful not to be condescending or over-long. Maybe 4 short items.
+
+Let me write it.
+
+Format: brief intro line, then 4 numbered items with bolded headers, each 2-3 sentences. Then a closing line offering to go deeper.
+
+Actually, maybe I&#39;ll frame it as &quot;a few, in different fields, so at least one is likely new.&quot;
+
+Let me draft.
+
+1. **The Mediterranean was once a salt flat.** About 5.6 million years ago the Strait of Gibraltar closed and the Mediterranean largely evaporated, leaving evaporite deposits up to a couple of kilometers thick beneath the seafloor today. When the strait reopened ~5.33 Mya, the basin refilled in what one modeling study estimates could have been as little as a few months to two years — a megaflood with discharge orders of magnitude beyond any river on Earth today.
+
+2. **Your brain has lymphatic vessels — a fact discovered in 2015.** Textbooks long held that the central nervous system had no conventional lymphatic drainage and was &quot;immune privileged.&quot; In 2015 two groups reported meningeal lymphatic vessels in the dura mater; it&#39;s now an active area in neurodegeneration research. (Anatomist Paolo Mascagni had actually described them in 1787, and they were forgotten.)
+
+3. **The Allies&#39; most secure voice line ran on vinyl records that were destroyed after one use.** SIGSALY (1943) encrypted transatlantic voice traffic between Churchill and Roosevelt using one-time pads cut as random noise onto records; each record was played once and destroyed. It also mixed in a loud &quot;thunder&quot; tone to mask the fact that the signal was scrambled at all.
+
+4. **The British Parliament burned down in 1834 because of a bookkeeping error.** The Exchequer recorded accounts on wooden tally sticks for roughly seven centuries. After the practice was abolished in 1826, the accumulated sticks were burned in two furnaces under the House of Lords in October 1834; the chimney fire spread and destroyed most of the Palace of Westminster.
+
+That&#39;s a solid set. Closing: &quot;If you tell me a field — physics, law, language, whatever — I can go deeper and try to find something further out.&quot;
+
+I think that&#39;s good. Keep it reasonably tight.</div>
+                </details>
+            </div>
+        </div>
+        <nav class="model-nav">
+            <a href="/m/meta-muse-glimmer-1.5/">← Meta: Muse Glimmer 1.5</a>
+            <a href="/">all models</a>
+            <a href="/m/google-gemini-helium/">Google: Gemini Helium →</a>
+        </nav>
+    </section>
+</div>
+
+<footer>
+    <div class="container">
+        <p>
+            Built for fun. Responses queried via <a href="https://openrouter.ai" target="_blank" rel="noopener">OpenRouter</a>.
+            Each model was asked 3 times with identical parameters.
+        </p>
+        <p style="margin-top: 8px;">
+            <a href="https://github.com/themoah/tell-me-something-i-dont-know" target="_blank" rel="noopener">Source on GitHub</a>
+            Made with &lt;3 by <a href="https://x.com/themoah" target="_blank" rel="noopener">Aviv Dozorets</a> with a help from Claude Code, 2026.
+        </p>
+    </div>
+</footer>
+
+<script>
+(function() {
+    var stored = localStorage.getItem('theme');
+    var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var theme = stored || (prefersDark ? 'dark' : 'light');
+    if (theme === 'light') document.documentElement.setAttribute('data-theme', 'light');
+})();
+</script>
+<script defer src="/app.js?v=eced37a8"></script>
+
+</body>
+</html>

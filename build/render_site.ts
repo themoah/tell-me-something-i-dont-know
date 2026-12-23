@@ -22,8 +22,6 @@ import { fileURLToPath } from 'url';
 import { marked } from 'marked';
 import { primaryTopic } from './query_models.ts';
 
-marked.use({ async: false });
-
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const SITE_DIR = path.join(__dirname, '..', 'site');
 const DATA_FILE = path.join(SITE_DIR, 'data.json');
@@ -142,6 +140,42 @@ export function escapeHtml(str: unknown): string {
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#39;');
+}
+
+/** Allow only http(s), mailto/tel, or same-origin relative URLs from model markdown. */
+export function sanitizeMarkdownUrl(href: unknown): string {
+    const raw = String(href ?? '').trim();
+    if (!raw) return '';
+    const compact = raw.replace(/[\u0000-\u0020]+/g, '').toLowerCase();
+    const allowed = compact.startsWith('http://')
+        || compact.startsWith('https://')
+        || compact.startsWith('mailto:')
+        || compact.startsWith('tel:')
+        || compact.startsWith('//')
+        || compact.startsWith('/')
+        || compact.startsWith('#')
+        || compact.startsWith('./')
+        || compact.startsWith('../');
+    return allowed ? raw : '#';
+}
+
+marked.use({
+    async: false,
+    walkTokens(token) {
+        if (token.type === 'link' || token.type === 'image') {
+            token.href = sanitizeMarkdownUrl(token.href);
+        }
+    },
+    renderer: {
+        html(token) {
+            return escapeHtml(token.text);
+        },
+    },
+});
+
+/** Render untrusted model markdown as HTML without allowing raw HTML or script URLs. */
+export function renderMarkdown(content: string): string {
+    return marked.parse(content || '') as string;
 }
 
 /** Stable, URL-safe slug from an OpenRouter model id.
@@ -493,7 +527,7 @@ function renderRunBlocks(runs: Run[]) {
                 </details>` : '';
         responsesHTML += `
                 <div class="response-text${hidden}" data-run="${i}">
-                    ${marked.parse(run.content || '') as string}
+                    ${renderMarkdown(run.content || '')}
                 </div>
                 <div class="response-meta${hidden}" data-run="${i}">
                     <span>${run.tokens_completion} tokens</span>

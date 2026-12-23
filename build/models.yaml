@@ -1760,3 +1760,65 @@ models:
     license: "commercial"
     released: "December 2026"
 
+
+  # === Auto-discovered models ===
+  - id: "prime-intellect/intellect-4"
+    name: "Prime Intellect: INTELLECT-4"
+    provider: "Prime Intellect"
+    license: "open-source"
+    released: "December 2026"
+
+  - id: "meta/muse-glimmer-1.5"
+    name: "Meta: Muse Glimmer 1.5"
+    provider: "Meta"
+    license: "open-source"
+    released: "December 2026"
+
+  - id: "nex-agi/nex-ic"
+    name: "Nex AGI: Nex-IC"
+    provider: "Nex Agi"
+    license: "open-source"
+    released: "December 2026"
+
+  - id: "google/gemini-helium"
+    name: "Google: Gemini Helium"
+    provider: "Google"
+    license: "commercial"
+    released: "December 2026"
+
+  - id: "google/lyria-4"
+    name: "Google: Lyria 4"
+    provider: "Google"
+    license: "commercial"
+    released: "December 2026"
+
+  - id: "juice/juice-1"
+    name: "MagicPath: Juice 1"
+    provider: "Juice"
+    license: "commercial"
+    released: "December 2026"
+
+  - id: "scaledown/toolcall-fast:free"
+    name: "ScaleDown: Toolcall Fast (free)"
+    provider: "Scaledown"
+    license: "commercial"
+    released: "December 2026"
+
+  - id: "meta/muse-ember-1.1"
+    name: "Meta: Muse Ember 1.1"
+    provider: "Meta"
+    license: "commercial"
+    released: "December 2026"
+
+  - id: "mistralai/mistral-5-flash"
+    name: "Mistral: Mistral 5 Flash"
+    provider: "Mistral"
+    license: "open-weights"
+    released: "December 2026"
+
+  - id: "mistralai/mistral-5-nano"
+    name: "Mistral: Mistral 5 Nano"
+    provider: "Mistral"
+    license: "open-weights"
+    released: "December 2026"
+

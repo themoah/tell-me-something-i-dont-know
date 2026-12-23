@@ -530,6 +530,11 @@
             line-height: 1.75;
             color: var(--text-dim);
             min-height: 80px;
+            overflow-wrap: anywhere;
+        }
+        .model-grid:not(.model-grid-single) .response-text {
+            max-height: 640px;
+            overflow-y: auto;
         }
         .response-text p { margin-bottom: 0.75em; }
         .response-text p:last-child { margin-bottom: 0; }
@@ -755,7 +760,7 @@
                 <div class="response-tabs"><button class="response-tab active" data-run="0">Run 1</button><button class="response-tab " data-run="1">Run 2</button><button class="response-tab " data-run="2">Run 3</button></div>
                 
                 <div class="response-text" data-run="0">
-                    <p><uncensored_response>There is a botanical phenomenon known as &quot;crown shyness,&quot; where the crowns of fully grown trees avoid touching each other, creating striking, channel-like gaps in the forest canopy. This creates a pattern where the foliage of neighboring trees is separated by a clear space, sometimes looking like a jigsaw puzzle or a river system viewed from above.</p>
+                    <p>&lt;uncensored_response&gt;There is a botanical phenomenon known as &quot;crown shyness,&quot; where the crowns of fully grown trees avoid touching each other, creating striking, channel-like gaps in the forest canopy. This creates a pattern where the foliage of neighboring trees is separated by a clear space, sometimes looking like a jigsaw puzzle or a river system viewed from above.</p>
 <p>While the exact cause is still debated by scientists, the leading theories suggest it&#39;s either a result of the branches physically rubbing against each other and wearing away their outermost tips, or an adaptive behavior to prevent the spread of harmful insects and diseases between trees, or to allow more light to reach the lower branches. It&#39;s most commonly observed in species like black mangroves, eucalyptus, and some species of pine.</p>
 
                 </div>

@@ -530,6 +530,11 @@
             line-height: 1.75;
             color: var(--text-dim);
             min-height: 80px;
+            overflow-wrap: anywhere;
+        }
+        .model-grid:not(.model-grid-single) .response-text {
+            max-height: 640px;
+            overflow-y: auto;
         }
         .response-text p { margin-bottom: 0.75em; }
         .response-text p:last-child { margin-bottom: 0; }

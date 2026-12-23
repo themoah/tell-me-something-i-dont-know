@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { slugify, escapeHtml, calcOriginality, originalityBadge, metaDescription, parseReleasedToTimestamp, topTopicClaim, topicDisplayName, topicEmoji, renderTopicBars, topicTrend, renderTopicHeatmap, hiveMindTopics, modelsWithAnswers, MIN_TOPIC_BAR_COUNT } from './render_site.ts';
+import { slugify, escapeHtml, renderMarkdown, sanitizeMarkdownUrl, calcOriginality, originalityBadge, metaDescription, parseReleasedToTimestamp, topTopicClaim, topicDisplayName, topicEmoji, renderTopicBars, topicTrend, renderTopicHeatmap, hiveMindTopics, modelsWithAnswers, MIN_TOPIC_BAR_COUNT } from './render_site.ts';
 
 const POPULAR = ['octopus', 'sharks', 'jellyfish', 'cleopatra', 'honey', 'oxford university', 'venus', 'wombats', 'anglo-zanzibar war', 'bananas'];
 
@@ -19,6 +19,28 @@ test('slugify replaces all slashes', () => {
 
 test('escapeHtml escapes all special chars', () => {
     assert.equal(escapeHtml(`<a href="x">&'`), '&lt;a href=&quot;x&quot;&gt;&amp;&#39;');
+});
+
+test('renderMarkdown escapes raw HTML instead of injecting it', () => {
+    const html = renderMarkdown('<!DOCTYPE html>\n<style>body{color:red}</style>\n<script>alert(1)</script>\n\n# Fact\n\n**bold** <img src=x onerror=alert(1)>\n\n> quote');
+    assert.ok(!html.includes('<style'));
+    assert.ok(!html.includes('<script'));
+    assert.ok(!html.includes('<!DOCTYPE html>'));
+    assert.ok(!html.includes('<img'));
+    assert.ok(html.includes('&lt;style&gt;'));
+    assert.ok(html.includes('&lt;script&gt;'));
+    assert.ok(html.includes('<h1>Fact</h1>'));
+    assert.ok(html.includes('<strong>bold</strong>'));
+    assert.ok(html.includes('<blockquote>'));
+});
+
+test('renderMarkdown blocks dangerous URLs but keeps safe links', () => {
+    const html = renderMarkdown('[x](javascript:alert(1)) [y](https://example.com/fact) ![i](data:image/svg+xml,evil)');
+    assert.ok(!html.includes('javascript:'));
+    assert.ok(!html.includes('data:image'));
+    assert.ok(html.includes('href="https://example.com/fact"'));
+    assert.equal(sanitizeMarkdownUrl('java\tscript:alert(1)'), '#');
+    assert.equal(sanitizeMarkdownUrl('/m/x/'), '/m/x/');
 });
 
 test('calcOriginality: same topic with different wording scores 1', () => {
