@@ -1822,3 +1822,35 @@ models:
     license: "open-weights"
     released: "December 2026"
 
+
+  # === Auto-discovered models ===
+  - id: "moonshotai/kimi-k3.2-flash"
+    name: "MoonshotAI: Kimi K3.2 Flash"
+    provider: "Moonshotai"
+    license: "commercial"
+    released: "December 2026"
+
+  - id: "anthropic/claude-opus-5.6"
+    name: "Anthropic: Claude Opus 5.6"
+    provider: "Anthropic"
+    license: "commercial"
+    released: "December 2026"
+
+  - id: "anthropic/claude-sonnet-5.6"
+    name: "Anthropic: Claude Sonnet 5.6"
+    provider: "Anthropic"
+    license: "commercial"
+    released: "December 2026"
+
+  - id: "subquadratic/subq-savant-1.5"
+    name: "Subquadratic: SubQ Savant 1.5"
+    provider: "Subquadratic"
+    license: "commercial"
+    released: "December 2026"
+
+  - id: "tencent/hy4.1-flash"
+    name: "Tencent: Hy4.1 flash"
+    provider: "Tencent"
+    license: "open-weights"
+    released: "December 2026"
+
