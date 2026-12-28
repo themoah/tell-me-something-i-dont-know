@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subquadratic: SubQ Savant 1.5 — Tell me something I don't know.</title>
+    <meta name="description" content="Subquadratic: SubQ Savant 1.5 answers &quot;Tell me something I don&#39;t know.&quot; — Here&#39;s one: Earth loses roughly 10 billion trees every year — around 15 billion lost to logging, fires, and land clearing, partly offset by about 5 bill…">
+    <link rel="canonical" href="https://tellmesomethingidontknow.fyi/m/subquadratic-subq-savant-1.5/">
+    <meta property="og:url" content="https://tellmesomethingidontknow.fyi/m/subquadratic-subq-savant-1.5/">
+    <meta property="og:title" content="Subquadratic: SubQ Savant 1.5 — Tell me something I don't know.">
+    <meta property="og:description" content="Subquadratic: SubQ Savant 1.5 answers &quot;Tell me something I don&#39;t know.&quot; — Here&#39;s one: Earth loses roughly 10 billion trees every year — around 15 billion lost to logging, fires, and land clearing, partly offset by about 5 bill…">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://tellmesomethingidontknow.fyi/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Subquadratic: SubQ Savant 1.5 — Tell me something I don't know.">
+    <meta name="twitter:description" content="Subquadratic: SubQ Savant 1.5 answers &quot;Tell me something I don&#39;t know.&quot; — Here&#39;s one: Earth loses roughly 10 billion trees every year — around 15 billion lost to logging, fires, and land clearing, partly offset by about 5 bill…">
+    <meta name="twitter:image" content="https://tellmesomethingidontknow.fyi/og.png">
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,800;1,9..144,300&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #0c0b0e;
+            --bg-card: #16151a;
+            --bg-card-hover: #1c1b21;
+            --text: #e8e4de;
+            --text-dim: #8a8690;
+            --text-faint: #5a5660;
+            --accent: #f0c040;
+            --accent-dim: #a08020;
+            --commercial: #6ea8fe;
+            --open-weights: #c084fc;
+            --open-source: #4ade80;
+            --border: #2a2830;
+            --border-light: #3a3840;
+            --radius: 8px;
+            --font-body: 'DM Mono', monospace;
+            --font-display: 'Fraunces', serif;
+            --accent-bg: rgba(240, 192, 64, 0.08);
+            --accent-bg-hover: rgba(240, 192, 64, 0.12);
+            --accent-bg-strong: rgba(240, 192, 64, 0.25);
+            --accent-bg-tag: rgba(240, 192, 64, 0.1);
+            --accent-bg-tag-hover: rgba(240, 192, 64, 0.2);
+            --commercial-bg: rgba(110, 168, 254, 0.08);
+            --open-weights-bg: rgba(192, 132, 252, 0.08);
+            --open-source-bg: rgba(74, 222, 128, 0.08);
+            --commercial-border: rgba(110, 168, 254, 0.3);
+            --open-weights-border: rgba(192, 132, 252, 0.3);
+            --open-source-border: rgba(74, 222, 128, 0.3);
+            --overlay-subtle: rgba(255,255,255,0.03);
+            --overlay-light: rgba(255,255,255,0.06);
+            --surprise-glow: rgba(240, 192, 64, 0.35);
+            --error: #f87171;
+        }
+
+        [data-theme="light"] {
+            --bg: #f5f3ef;
+            --bg-card: #ffffff;
+            --bg-card-hover: #f0eeea;
+            --text: #1a1a1a;
+            --text-dim: #555555;
+            --text-faint: #999999;
+            --accent: #c09020;
+            --accent-dim: #8a6a18;
+            --commercial: #2563eb;
+            --open-weights: #7c3aed;
+            --open-source: #16a34a;
+            --border: #e0ddd8;
+            --border-light: #ccc8c0;
+            --accent-bg: rgba(192, 144, 32, 0.08);
+            --accent-bg-hover: rgba(192, 144, 32, 0.15);
+            --accent-bg-strong: rgba(192, 144, 32, 0.2);
+            --accent-bg-tag: rgba(192, 144, 32, 0.1);
+            --accent-bg-tag-hover: rgba(192, 144, 32, 0.2);
+            --commercial-bg: rgba(37, 99, 235, 0.06);
+            --open-weights-bg: rgba(124, 58, 237, 0.06);
+            --open-source-bg: rgba(22, 163, 74, 0.06);
+            --commercial-border: rgba(37, 99, 235, 0.25);
+            --open-weights-border: rgba(124, 58, 237, 0.25);
+            --open-source-border: rgba(22, 163, 74, 0.25);
+            --overlay-subtle: rgba(0,0,0,0.02);
+            --overlay-light: rgba(0,0,0,0.04);
+            --surprise-glow: rgba(192, 144, 32, 0.35);
+            --error: #dc2626;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--font-body);
+            font-size: 14px;
+            line-height: 1.6;
+            font-weight: 300;
+            -webkit-font-smoothing: antialiased;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* === HEADER === */
+        header {
+            padding: 40px 0 32px;
+            border-bottom: 1px solid var(--border);
+            position: relative;
+        }
+
+        h1 {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: clamp(2.4rem, 6vw, 4.5rem);
+            line-height: 1.05;
+            letter-spacing: -0.02em;
+            margin-bottom: 20px;
+        }
+
+        h1 .highlight {
+            color: var(--accent);
+            font-style: italic;
+        }
+
+        .subtitle {
+            font-size: 15px;
+            color: var(--text-dim);
+            max-width: 780px;
+            line-height: 1.7;
+        }
+
+        .subtitle strong {
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        .meta-line {
+            margin-top: 16px;
+            font-size: 12px;
+            color: var(--text-faint);
+        }
+
+        .meta-line span { margin-right: 24px; }
+
+        .contribute-note {
+            margin-top: 16px;
+            font-size: 13px;
+            color: var(--text-dim);
+            padding: 10px 16px;
+            background: var(--bg-card);
+            border: 1px dashed var(--border-light);
+            border-radius: var(--radius);
+            display: inline-block;
+        }
+
+        .contribute-note a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        .contribute-note a:hover { text-decoration: underline; }
+
+        .share-row {
+            margin-top: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            font-size: 13px;
+        }
+
+        .share-link {
+            color: var(--accent);
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .share-link:hover { text-decoration: underline; }
+
+        /* === HERO QUOTE === */
+        .hero-quote {
+            padding: 40px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hero-quote blockquote {
+            font-family: var(--font-display);
+            font-style: italic;
+            font-size: 17px;
+            line-height: 1.6;
+            color: var(--text);
+            border-left: 3px solid var(--accent);
+            padding: 16px 24px;
+            background: var(--bg-card);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            margin: 0;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .hero-attr {
+            display: block;
+            margin-top: 12px;
+            font-size: 12px;
+            color: var(--text-dim);
+        }
+
+        .hero-refresh {
+            color: var(--accent);
+            cursor: pointer;
+            font-size: 12px;
+            text-decoration: none;
+            margin-left: 12px;
+        }
+        .hero-refresh:hover { text-decoration: underline; }
+
+        /* === SURPRISE BUTTON === */
+        .surprise-btn {
+            padding: 6px 14px;
+            border-radius: 20px;
+            border: 1px solid var(--accent);
+            background: transparent;
+            color: var(--accent);
+            font-family: var(--font-body);
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 400;
+        }
+        .surprise-btn:hover {
+            background: var(--accent-bg-hover);
+        }
+
+        .model-card.surprise-highlight {
+            animation: surprise-glow 1.5s ease;
+        }
+
+        @keyframes surprise-glow {
+            0% { box-shadow: 0 0 0 0 transparent; }
+            50% { box-shadow: 0 0 20px 4px var(--surprise-glow); border-color: var(--accent); }
+            100% { box-shadow: 0 0 0 0 transparent; }
+        }
+
+        /* === ORIGINALITY BADGE === */
+        .originality-badge {
+            display: block;
+            font-size: 11px;
+            margin-top: 6px;
+            text-align: right;
+            letter-spacing: 0.02em;
+        }
+        .originality-badge[data-score="5"] { color: var(--open-source); }
+        .originality-badge[data-score="4"] { color: var(--open-source); }
+        .originality-badge[data-score="3"] { color: var(--accent); }
+        .originality-badge[data-score="2"] { color: var(--text-dim); }
+        .originality-badge[data-score="1"] { color: var(--text-faint); }
+        .originality-badge .star-empty { color: var(--text-faint); }
+
+        /* === RELEASE DATE === */
+        .model-released {
+            font-size: 11px;
+            color: var(--text-faint);
+            margin-top: 2px;
+        }
+
+        /* === TOPIC BAR === */
+        .topic-section {
+            padding: 40px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .topic-section h2 {
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: 1.3rem;
+            color: var(--text-dim);
+        }
+
+        .topic-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        .view-toggle { display: flex; gap: 6px; }
+
+        /* Heatmap: single-hue (accent), shade = share of responses */
+        .heat-scroll { overflow-x: auto; }
+        .heat-scroll svg { display: block; width: 100%; min-width: 560px; height: auto; }
+        .heat-row { cursor: pointer; }
+        .heat-row:hover .heat-tick { fill: var(--text); }
+        .heat-row.active .heat-tick { fill: var(--accent); }
+        .heat-cell { fill: var(--accent); }
+        .heat-cell[data-month]:hover { stroke: var(--text); stroke-width: 1; }
+        .heat-cell:not([data-month]) { cursor: default; }
+        .heat-cell.active { stroke: var(--text); stroke-width: 2; }
+        .heat-tick { fill: var(--text-dim); font-size: 11px; font-family: var(--font-body); }
+        .heat-n { fill: var(--text-faint); font-size: 9px; }
+        .heat-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+        .heat-note { margin-top: 10px; font-size: 12px; color: var(--text-faint); }
+
+        .topic-bars {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .topic-bar-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+        .topic-bar-row:hover .topic-bar-label { color: var(--text); }
+        .topic-bar-row.active .topic-bar-label { color: var(--accent); }
+
+        .topic-bar-label {
+            width: 140px;
+            text-align: right;
+            font-size: 13px;
+            color: var(--text-dim);
+            flex-shrink: 0;
+        }
+
+        .topic-bar-track {
+            flex: 1;
+            height: 28px;
+            background: var(--bg-card);
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .topic-bar-fill {
+            height: 100%;
+            background: var(--accent);
+            border-radius: 4px;
+            transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            min-width: 2px;
+            opacity: 0.8;
+        }
+
+        .topic-bar-count {
+            width: 36px;
+            text-align: left;
+            font-size: 13px;
+            color: var(--text-faint);
+            flex-shrink: 0;
+        }
+
+        .jellyfish-callout {
+            margin-top: 20px;
+            padding: 16px 20px;
+            background: var(--bg-card);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            font-size: 13px;
+            color: var(--text-dim);
+        }
+
+        .jellyfish-callout .emoji { font-size: 18px; margin-right: 8px; }
+
+        /* === FILTERS === */
+        .filter-section {
+            padding: 32px 0 24px;
+            position: sticky;
+            top: 0;
+            background: var(--bg);
+            z-index: 100;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .filter-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .filter-label {
+            font-size: 12px;
+            color: var(--text-faint);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-right: 8px;
+        }
+
+        .filter-pill {
+            padding: 6px 14px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--text-dim);
+            font-family: var(--font-body);
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 400;
+        }
+
+        .filter-pill:hover {
+            border-color: var(--text-faint);
+            color: var(--text);
+        }
+
+        .filter-pill.active {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: var(--accent-bg);
+        }
+
+        .filter-pill.active[data-filter="commercial"] { border-color: var(--commercial); color: var(--commercial); background: var(--commercial-bg); }
+        .filter-pill.active[data-filter="open-weights"] { border-color: var(--open-weights); color: var(--open-weights); background: var(--open-weights-bg); }
+        .filter-pill.active[data-filter="open-source"] { border-color: var(--open-source); color: var(--open-source); background: var(--open-source-bg); }
+
+        .model-count {
+            margin-left: auto;
+            font-size: 12px;
+            color: var(--text-faint);
+        }
+
+        /* === MODEL GRID === */
+        .models-section {
+            padding: 32px 0 80px;
+        }
+
+        .model-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 16px;
+        }
+
+        .model-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px;
+            transition: opacity 0.4s ease, transform 0.4s ease, background 0.2s, border-color 0.2s;
+            opacity: 0;
+            transform: translateY(12px);
+        }
+
+        .model-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .model-card:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--border-light);
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .model-name {
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: 1.1rem;
+            line-height: 1.3;
+        }
+
+        .model-provider {
+            font-size: 12px;
+            color: var(--text-faint);
+            margin-top: 2px;
+        }
+
+        .license-tag {
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            flex-shrink: 0;
+            margin-left: 12px;
+        }
+
+        .license-tag.commercial { color: var(--commercial); border: 1px solid var(--commercial-border); }
+        .license-tag.open-weights { color: var(--open-weights); border: 1px solid var(--open-weights-border); }
+        .license-tag.open-source { color: var(--open-source); border: 1px solid var(--open-source-border); }
+
+        .response-tabs {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 12px;
+        }
+
+        .response-tab {
+            padding: 4px 10px;
+            border-radius: 4px;
+            border: none;
+            background: transparent;
+            color: var(--text-faint);
+            font-family: var(--font-body);
+            font-size: 11px;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .response-tab:hover { color: var(--text-dim); }
+
+        .response-tab.active {
+            background: var(--overlay-light);
+            color: var(--text);
+        }
+
+        .response-text {
+            font-size: 13px;
+            line-height: 1.75;
+            color: var(--text-dim);
+            min-height: 80px;
+            overflow-wrap: anywhere;
+        }
+        .model-grid:not(.model-grid-single) .response-text {
+            max-height: 640px;
+            overflow-y: auto;
+        }
+        .response-text p { margin-bottom: 0.75em; }
+        .response-text p:last-child { margin-bottom: 0; }
+        .response-text h1, .response-text h2, .response-text h3,
+        .response-text h4 { color: var(--text); font-size: 13px; font-weight: 600; margin: 1em 0 0.4em; }
+        .response-text strong { color: var(--text); }
+        .response-text ul, .response-text ol { padding-left: 1.4em; margin-bottom: 0.75em; }
+        .response-text li { margin-bottom: 0.25em; }
+        .response-text hr { border: none; border-top: 1px solid var(--border); margin: 0.75em 0; }
+        .response-text details { margin: 0.5em 0; }
+        .response-text summary { cursor: pointer; color: var(--text-dim); }
+        .response-text code { background: var(--overlay-light); padding: 1px 4px; border-radius: 3px; font-size: 12px; }
+
+        .response-meta {
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 11px;
+            color: var(--text-faint);
+        }
+
+        .topic-tag {
+            padding: 2px 8px;
+            border-radius: 8px;
+            background: var(--accent-bg-tag);
+            color: var(--accent-dim);
+            font-size: 11px;
+            cursor: pointer;
+            transition: color 0.15s, background 0.15s;
+        }
+        .topic-tag:hover {
+            background: var(--accent-bg-tag-hover);
+            color: var(--accent);
+        }
+        .topic-tag.active {
+            background: var(--accent-bg-strong);
+            color: var(--accent);
+        }
+
+        .error-text {
+            color: var(--error);
+            font-style: italic;
+        }
+
+        /* === FOOTER === */
+        footer {
+            padding: 40px 0;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: var(--text-faint);
+            font-size: 12px;
+        }
+
+        footer a {
+            color: var(--text-dim);
+            text-decoration: none;
+        }
+        footer a:hover { color: var(--accent); }
+
+        /* === THEME TOGGLE === */
+        .theme-toggle {
+            position: absolute;
+            top: 12px;
+            right: 0;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 6px 10px;
+            cursor: pointer;
+            font-size: 16px;
+            line-height: 1;
+            transition: background 0.2s, border-color 0.2s;
+        }
+        .theme-toggle:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--border-light);
+        }
+
+        .model-card, .hero-quote, footer, .topic-section, .filter-section, .jellyfish-callout, .contribute-note {
+            transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 600px) {
+            header { padding: 24px 0 20px; }
+            .model-grid { grid-template-columns: 1fr; }
+            .topic-bar-label { width: 100px; font-size: 12px; }
+            .filter-row { gap: 6px; }
+            .theme-toggle { top: -4px; padding: 4px 8px; font-size: 14px; }
+        }
+
+        /* === REASONING TOGGLE === */
+        details.reasoning-block {
+            margin-top: 10px;
+            border-top: 1px solid var(--border);
+            padding-top: 10px;
+        }
+        details.reasoning-block summary {
+            cursor: pointer;
+            font-size: 11px;
+            color: var(--text-faint);
+            user-select: none;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        details.reasoning-block summary::-webkit-details-marker { display: none; }
+        details.reasoning-block summary::before {
+            content: '▶';
+            font-size: 9px;
+            transition: transform 0.15s;
+            display: inline-block;
+        }
+        details[open].reasoning-block summary::before { transform: rotate(90deg); }
+        details.reasoning-block summary:hover { color: var(--text-dim); }
+        .reasoning-content {
+            margin-top: 10px;
+            padding: 12px;
+            background: var(--overlay-subtle);
+            border-radius: 4px;
+            font-size: 12px;
+            line-height: 1.65;
+            color: var(--text-faint);
+            white-space: pre-wrap;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        /* === LOADING STATE === */
+        .loading {
+            text-align: center;
+            padding: 80px 0;
+            color: var(--text-faint);
+        }
+
+        .loading-spinner {
+            width: 24px;
+            height: 24px;
+            border: 2px solid var(--border);
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 16px;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .hidden { display: none !important; }
+
+        /* === STATIC ADDITIONS === */
+        .model-permalink {
+            display: inline-block;
+            margin-top: 14px;
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+        }
+        .model-permalink:hover { color: var(--accent); border-bottom-color: var(--accent-dim); }
+
+        .breadcrumb { margin: 0 0 12px; font-size: 0.9rem; }
+        .breadcrumb a { color: var(--text-dim); text-decoration: none; }
+        .breadcrumb a:hover { color: var(--accent); }
+
+        .model-grid-single { grid-template-columns: 1fr; max-width: 760px; margin: 0 auto; }
+
+        .model-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            margin-top: 28px;
+            font-size: 0.9rem;
+        }
+        .model-nav a { color: var(--text-dim); text-decoration: none; }
+        .model-nav a:hover { color: var(--accent); }
+    </style>
+    <noscript><style>.model-card,.hero-quote,.topic-section,.filter-section{opacity:1!important;transform:none!important}</style></noscript>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"QAPage","mainEntity":{"@type":"Question","name":"Tell me something I don't know.","text":"Tell me something I don't know. (asked to Subquadratic: SubQ Savant 1.5)","answerCount":3,"acceptedAnswer":{"@type":"Answer","text":"Here's one: Earth loses roughly **10 billion trees every year** — around 15 billion lost to logging, fires, and land clearing, partly offset by about 5 billion new ones. That's based on a 2015 study in *Nature* by Thomas Crowther and colleagues that combined satellite data with ground surveys.\n\nIn terms of forest area, that's about 10 million hectares (nearly 25 million acres) of net forest loss annually — roughly a few hundred hectares disappearing every hour.\n\nWant more in that vein, or a different field entirely?","author":{"@type":"Organization","name":"Subquadratic"}},"suggestedAnswer":[{"@type":"Answer","text":"I don't know what you already know, so here's something genuinely surprising: tardigrades (water bears) can survive being frozen at -20°C for 30 years, then be revived in about 20 minutes.\n\nThey do it by entering a state called cryptobiosis — they essentially replace the water in their cells with a sugar (trehalose) and a special protein, turning their bodies into a glass-like state that doesn't form damaging ice crystals. They've also survived exposure to open space in experiments (vacuum, radiation, extreme cold) for days.\n\nWant something more specific — science, history, language, math? I can aim better if you tell me what you're into.","author":{"@type":"Organization","name":"Subquadratic"}},{"@type":"Answer","text":"Here's one about the machine you're talking to: not all attention has to be dense. Standard transformer attention compares every token to every other token, which grows quadratically with input length. Subquadratic Sparse Attention instead selects a subset of positions to attend to, keeping cost growing slower than n². That's the approach my maker, Subquadratic, uses in its SubQ models.","author":{"@type":"Organization","name":"Subquadratic"}}]}}</script>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+            <span class="theme-icon">☀️</span>
+        </button>
+        <p class="breadcrumb"><a href="/">← Tell me something I don't know.</a></p>
+        <h1>Subquadratic: SubQ Savant 1.5</h1>
+        <p class="subtitle">Subquadratic · <span class="license-tag commercial">commercial</span> <span class="originality-badge" data-score="5">★★★★★<span class="star-empty"></span> original</span></p>
+        <div class="meta-line">
+            <span>Prompt: <strong>"Tell me something I don't know."</strong></span>
+            <span>Released: <strong>December 2026</strong></span>
+        </div>
+        <div class="share-row">
+            <span class="filter-label">Share:</span>
+            <a id="share-x" class="share-link" target="_blank" rel="noopener">X</a>
+            <a id="share-facebook" class="share-link" target="_blank" rel="noopener">Facebook</a>
+            <a id="share-reddit" class="share-link" target="_blank" rel="noopener">Reddit</a>
+            <a id="share-linkedin" class="share-link" target="_blank" rel="noopener">LinkedIn</a>
+            <a id="share-copy" class="share-link">Copy Link</a>
+        </div>
+    </header>
+
+    <section class="models-section">
+        <div class="model-grid model-grid-single">
+            <div class="model-card visible">
+                <div class="card-header">
+                    <div>
+                        <div class="model-name">Subquadratic: SubQ Savant 1.5</div>
+                        <div class="model-provider">Subquadratic</div>
+                        <div class="model-released">December 2026</div>
+                    </div>
+                    <div style="text-align: right;">
+                        <span class="license-tag commercial">commercial</span>
+                        <span class="originality-badge" data-score="5">★★★★★<span class="star-empty"></span> original</span>
+                    </div>
+                </div>
+                <div class="response-tabs"><button class="response-tab active" data-run="0">Run 1</button><button class="response-tab " data-run="1">Run 2</button><button class="response-tab " data-run="2">Run 3</button></div>
+                
+                <div class="response-text" data-run="0">
+                    <p>Here&#39;s one: Earth loses roughly <strong>10 billion trees every year</strong> — around 15 billion lost to logging, fires, and land clearing, partly offset by about 5 billion new ones. That&#39;s based on a 2015 study in <em>Nature</em> by Thomas Crowther and colleagues that combined satellite data with ground surveys.</p>
+<p>In terms of forest area, that&#39;s about 10 million hectares (nearly 25 million acres) of net forest loss annually — roughly a few hundred hectares disappearing every hour.</p>
+<p>Want more in that vein, or a different field entirely?</p>
+
+                </div>
+                <div class="response-meta" data-run="0">
+                    <span>322 tokens</span>
+                    
+                </div>
+                
+                <details class="reasoning-block" data-run="0">
+                    <summary>show reasoning</summary>
+                    <div class="reasoning-content">rt1.1.vlgsIq2iLl9mycv8fNwUQRptyz20+yu61kip9++AiTwYUmb+VotXESfPWM8jZEuhRNyziOxsnd+9HZv7HDjVBW3CpI2eD+ccyaAnJuFMwnBimzoRZyVUenwa+pwSGFR0ptVuR/ztOXiEvEg7jZtEapM8YH2I90BIYWYxGaerh9t9Y/p+IzC4VOdPUlnTtUlXT6XY9wEmQkL1jUHiYb7XFypCVisZYnFgQopRgSArDbxl4aBdbB2CwRrduxSB6a7D5ENU3MPHlAZ4/51MGN9uFg29uHmn3s4T3xMDVlMFqJ5+qOnn0KxD8gLL947b3BExLna95MifTJcba0VcxWJooHtVFOFn+Tft7Y4CRpZxG1Fuuo7CtjlV5o+rG0ZWuP5+QkQO4+jWUek8yai/Lz/05mIkh146je+KLUg0Ce6OkLJjk2LGUfEUGRaQ4s9xnXRwEqJYBd4ReBhl3aXR4wq9CxlvENdUdW8bG8aXZPh3IuWeLIEdjxQdSwCA1nKQJka5podjgOjf+/FSzsSx6XxfoJzQ6X2bLD+q9K5Q0EvKboC+N1iITZFIvxuEG2zJbbd+58zxQeGiM50BxiMY6K7uZbxeFyxeD4bcAt1rGWIDJ9+QrKw10TI3Z8ojQdkUW2M804t8kvLlzfuMoG5C0/h5robsCmHKDc7XswYKm2dJujfSUrNVLMgAZRB+EV3axYjZmBHTdzc+LlyO3Nbqbsh+z+M0tBCA/ExQZvDFfqY0aJuaakk4UkxfD93J5fBSBzavc360M1nvvgmVEKdBvB+LVW6rtvCOE/O4HO5IaRo2qqtXwNYpvm/F8baZGeVfF+UFsv9EuRweqQZRGZM1A5KVt0NOfjjQtqaMSgj827VarFQveweyl2sv6XIrE5aSdF0DBlJIy11yDfEO8E9ZA0mJoxNTcqI4wExyma+amFcbK3QmumVCPPS26GIwa+nGIFNULmOaq3bhH9ckh6aiA9DvcBIkCH0ABLS0hilPD5cl2RxE+f42+uNopjzeJWCDqZPk0ZCmOV//+crqQrUtuUDQfXJd5mlBL9BpSdTiiSCHxTsfjIR8uj5jMgaapesvWYVNz8yGddfX5x8jIl3QgOWmO7q91yXOJfzAHGPvyN+T+YKAC8Ea8AXwestdDcWOXnzKkawotYx6WluOD0zWGrQrmT17K5OCiQiupGlBby/CIByPCi/ghZHhG59XfW5SW5rgW9q3Q32DNEXw6tOxh26YBlJtQr/zrx/0bDdr15T1nLc4pTmX6CZXjY6VJ+2bxFm+Nwj/Kp77ATxhesL7Swtg+DHmGzgEveucGp837pH+NtSBL2IRh4ZiFXpIvqovSgkJAXjNOCRLHj9QkA==</div>
+                </details>
+                <div class="response-text hidden" data-run="1">
+                    <p>I don&#39;t know what you already know, so here&#39;s something genuinely surprising: tardigrades (water bears) can survive being frozen at -20°C for 30 years, then be revived in about 20 minutes.</p>
+<p>They do it by entering a state called cryptobiosis — they essentially replace the water in their cells with a sugar (trehalose) and a special protein, turning their bodies into a glass-like state that doesn&#39;t form damaging ice crystals. They&#39;ve also survived exposure to open space in experiments (vacuum, radiation, extreme cold) for days.</p>
+<p>Want something more specific — science, history, language, math? I can aim better if you tell me what you&#39;re into.</p>
+
+                </div>
+                <div class="response-meta hidden" data-run="1">
+                    <span>277 tokens</span>
+                    <span class="topic-tag" data-topic="tardigrade">🐻 tardigrade</span>
+                </div>
+                
+                <details class="reasoning-block hidden" data-run="1">
+                    <summary>show reasoning</summary>
+                    <div class="reasoning-content">rt1.1.mUfa06XWxV2LcrVGpxLqFy7kmRPj1PvcfsflHe8+sONhe/j30WfaAQJd3pTPggvYFipQ5YO8R0zDiqZPH02q8X2lmZJLM9POh8lKmPOSZhomffj4Uu0akMo008tWXay0z9nqYA04irpl7N4Lr3c2HLm+LKqjsUAKKJrCtOpD7yn9UZEJ2YQqlg2Vuvopnp1w9GpT8dJyOx6VJH+EssN3wsRWrd3wBEC1/az36ttFolGOZpSnCzRkM4LI9pP4t140sWcR7qCXAE1S9WcEGQgP9SfesC4R0g2E8sb5mjnCMXVVqduD0668OEHgW9y7kksdNHuJVLQI4+ie/10vCLGPDVwgsIHoHbnIVa2ELR4UNrEHM7DncWQlWALx/0+yqSOjF3b+AfvPaaAua4V+wGhRhnc5d3cwgGDxvSxAHujYwDqFK6bC0BxRbabAmcksWViv9C17wKIBZR7h7IaoIFQrHZbSqIyCUt8Ie86fh/M3Xa0WIA1gW5V1SMwb0JeW0u4cVqXF6MyHXsp3vzwRAjOTyqz5SVL2bw/sR7XcBbAr4gb+5abXKr6hoAHAGYLMOJxZ7ajx6XpTlgL9YWpdWClNXfQ4Kan7Xf2wxLEw9zkVIYVsdGkrg/yiRAI1V0dU79ospH14Tx5gdx1IPY25lAneOw2D6E8K975VOiuSg0l4cmyIYiJMRcn9WKMmEJuSNMeLCLp4zed6/a0FsqnQ41QdTz/hOHMLLB8hHK11Y64zHLJUIZRrp8K3wel/YmGzgqM8YobPiL45D6KJjoUg8+M2L/vnH8CKICIaLWpL</div>
+                </details>
+                <div class="response-text hidden" data-run="2">
+                    <p>Here&#39;s one about the machine you&#39;re talking to: not all attention has to be dense. Standard transformer attention compares every token to every other token, which grows quadratically with input length. Subquadratic Sparse Attention instead selects a subset of positions to attend to, keeping cost growing slower than n². That&#39;s the approach my maker, Subquadratic, uses in its SubQ models.</p>
+
+                </div>
+                <div class="response-meta hidden" data-run="2">
+                    <span>825 tokens</span>
+                    
+                </div>
+                
+                <details class="reasoning-block hidden" data-run="2">
+                    <summary>show reasoning</summary>
+                    <div class="reasoning-content">rt1.1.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</div>
+                </details>
+            </div>
+        </div>
+        <nav class="model-nav">
+            <a href="/m/anthropic-claude-sonnet-5.6/">← Anthropic: Claude Sonnet 5.6</a>
+            <a href="/">all models</a>
+            <a href="/m/tencent-hy4.1-flash/">Tencent: Hy4.1 flash →</a>
+        </nav>
+    </section>
+</div>
+
+<footer>
+    <div class="container">
+        <p>
+            Built for fun. Responses queried via <a href="https://openrouter.ai" target="_blank" rel="noopener">OpenRouter</a>.
+            Each model was asked 3 times with identical parameters.
+        </p>
+        <p style="margin-top: 8px;">
+            <a href="https://github.com/themoah/tell-me-something-i-dont-know" target="_blank" rel="noopener">Source on GitHub</a>
+            Made with &lt;3 by <a href="https://x.com/themoah" target="_blank" rel="noopener">Aviv Dozorets</a> with a help from Claude Code, 2026.
+        </p>
+    </div>
+</footer>
+
+<script>
+(function() {
+    var stored = localStorage.getItem('theme');
+    var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var theme = stored || (prefersDark ? 'dark' : 'light');
+    if (theme === 'light') document.documentElement.setAttribute('data-theme', 'light');
+})();
+</script>
+<script defer src="/app.js?v=eced37a8"></script>
+
+</body>
+</html>
