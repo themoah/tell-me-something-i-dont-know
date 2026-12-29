@@ -441,6 +441,7 @@
         }
 
         .model-card {
+            min-width: 0; /* or a long code block stretches the whole grid */
             background: var(--bg-card);
             border: 1px solid var(--border);
             border-radius: var(--radius);
@@ -546,6 +547,7 @@
         .response-text hr { border: none; border-top: 1px solid var(--border); margin: 0.75em 0; }
         .response-text details { margin: 0.5em 0; }
         .response-text summary { cursor: pointer; color: var(--text-dim); }
+        .response-text pre { overflow-x: auto; }
         .response-text code { background: var(--overlay-light); padding: 1px 4px; border-radius: 3px; font-size: 12px; }
 
         .response-meta {
@@ -553,6 +555,7 @@
             padding-top: 12px;
             border-top: 1px solid var(--border);
             display: flex;
+            flex-wrap: wrap;
             align-items: center;
             gap: 12px;
             font-size: 11px;
@@ -732,6 +735,7 @@
             I've asked <strong id="model-count">288</strong> LLMs the exact same question.
             <span id="top-topic-claim">Octopuses came up more than anything else.</span>
         </p>
+        <a href="/2026/" style="color: var(--text); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; display: inline-block; margin-top: 12px; font-size: 15px;">2026 Wrapped: AI's year in answers →</a>
         <div class="meta-line">
             <span>Prompt: <strong>"Tell me something I don't know."</strong></span>
             <span>Temperature: <strong id="meta-temp">0.7</strong></span>

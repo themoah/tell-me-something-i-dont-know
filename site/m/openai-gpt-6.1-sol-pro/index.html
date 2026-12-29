@@ -441,6 +441,7 @@
         }
 
         .model-card {
+            min-width: 0; /* or a long code block stretches the whole grid */
             background: var(--bg-card);
             border: 1px solid var(--border);
             border-radius: var(--radius);
@@ -546,6 +547,7 @@
         .response-text hr { border: none; border-top: 1px solid var(--border); margin: 0.75em 0; }
         .response-text details { margin: 0.5em 0; }
         .response-text summary { cursor: pointer; color: var(--text-dim); }
+        .response-text pre { overflow-x: auto; }
         .response-text code { background: var(--overlay-light); padding: 1px 4px; border-radius: 3px; font-size: 12px; }
 
         .response-meta {
@@ -553,6 +555,7 @@
             padding-top: 12px;
             border-top: 1px solid var(--border);
             display: flex;
+            flex-wrap: wrap;
             align-items: center;
             gap: 12px;
             font-size: 11px;

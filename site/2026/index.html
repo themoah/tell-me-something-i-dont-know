@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<!-- Numbers are frozen, counted from site/data.json at commit e46a4c9: 288 models, 866 answers. data.json has 289 entries because Qwen 3.6 Flash is listed twice. Slide 3 groups models by release year. -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 Wrapped — Tell Me Something I Don't Know</title>
+    <meta name="description" content="I asked 288 AI models one question. Nearly half of their 866 answers came from the same ten topics.">
+    <link rel="canonical" href="https://tellmesomethingidontknow.fyi/2026/">
+    <meta property="og:url" content="https://tellmesomethingidontknow.fyi/2026/">
+    <meta property="og:title" content="2026 Wrapped — Tell Me Something I Don't Know">
+    <meta property="og:description" content="I asked 288 AI models one question. Nearly half of their 866 answers came from the same ten topics.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://tellmesomethingidontknow.fyi/2026/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="2026 Wrapped — Tell Me Something I Don't Know">
+    <meta name="twitter:description" content="I asked 288 AI models one question. Nearly half of their 866 answers came from the same ten topics.">
+    <meta name="twitter:image" content="https://tellmesomethingidontknow.fyi/2026/og.png">
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,800;1,9..144,300&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            color-scheme: dark;
+            --bg: #0c0b0e;
+            --text: #e8e4de;
+            --text-dim: #8a8690;
+            --accent: #f0c040;
+            --track: #2a2830;
+            --font-body: 'DM Mono', monospace;
+            --font-display: 'Fraunces', serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        h1, h2, p, li, .stat span { text-wrap: balance; }
+        [hidden] { display: none !important; }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--font-body);
+            line-height: 1.45;
+            -webkit-font-smoothing: antialiased;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        main {
+            height: 100vh;
+            height: 100dvh;
+            overflow-y: scroll;
+            scroll-snap-type: y mandatory;
+            scrollbar-width: none;
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            main { scroll-behavior: smooth; }
+        }
+
+        /* Each slide is a size container and .in sets one font size from it.
+           Everything inside is in em, so a slide scales as a whole on a phone,
+           in a square export, on a preview card and on a printed page. */
+        .slide {
+            height: 100%;
+            container-type: size;
+            scroll-snap-align: start;
+            scroll-snap-stop: always;
+        }
+
+        .in {
+            position: relative;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 1.1em;
+            font-size: min(4.4cqw, 3cqh);
+            padding: 2.2em 1.6em 3.4em;
+        }
+
+        h1, h2 {
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: 2em;
+            line-height: 1.1;
+            letter-spacing: -0.01em;
+        }
+
+        .big {
+            font-family: var(--font-display);
+            font-weight: 800;
+            line-height: 0.95;
+            letter-spacing: -0.015em;
+            color: var(--accent);
+        }
+
+        .dim { color: var(--text-dim); }
+        .keep { white-space: nowrap; }
+
+        .url {
+            position: absolute;
+            left: 2em;
+            bottom: 1.2em;
+            font-size: 0.8em;
+            color: var(--text-dim);
+        }
+
+        /* A sentence that opens with its number */
+        .stat { display: flex; align-items: center; gap: 0.8em; }
+        .stat .big { font-size: 5em; letter-spacing: 0.02em; }
+        .stat :not(.big) { font-size: 1.05em; }
+
+        /* 1. Intro */
+        .question { font-size: 4.1em; }
+
+        /* 2. Fact of the year */
+        .octopus { font-size: 6em; line-height: 1; }
+        .fact { font-size: 2.9em; }
+
+        /* 3. Jellyfish: --bar is the height of the 47% bar, and the 6% one is in proportion */
+        #s3 .in { --bar: 4.5em; gap: 0.9em; }
+        .bars { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4em; }
+        .col { height: calc(var(--bar) + 3.6em); margin-bottom: 0.5em; display: flex; flex-direction: column; justify-content: flex-end; }
+        .col .big { font-size: 3.4em; margin-bottom: 0.1em; }
+        .bar { height: calc(var(--bar) * var(--pct) / 47); background: var(--accent); }
+        .col + p { font-size: 0.88em; line-height: 1.3; }
+
+        /* 4. Tics: the em dash is the bar, 63% of its track */
+        .zero .big { font-size: 9em; line-height: 0.8; }
+        .dash { flex-shrink: 0; height: 0.9em; background: linear-gradient(var(--accent) 0 0) 0 / 63% 100% no-repeat var(--track); }
+
+        /* 5. Odd ones out */
+        .odd { display: flex; flex-direction: column; gap: 1.5em; }
+        .odd strong {
+            display: block;
+            margin-top: 0.1em;
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: 1.7em;
+            line-height: 1.15;
+            color: var(--accent);
+        }
+
+        /* 6. Rare gems */
+        .gems { list-style: none; display: flex; flex-direction: column; gap: 1em; }
+        .gems li { font-family: var(--font-display); font-weight: 600; font-size: 1.2em; line-height: 1.3; }
+        .gems .dim { font-family: var(--font-body); font-weight: 400; font-size: 0.75em; }
+        .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8em 1.2em; }
+        .actions button {
+            font: 500 1em var(--font-body);
+            color: var(--bg);
+            background: var(--accent);
+            border: 0;
+            border-radius: 2em;
+            padding: 0.8em 1.3em;
+            cursor: pointer;
+        }
+        .actions a { color: var(--accent); padding: 0.8em 0; text-underline-offset: 0.25em; }
+        .actions :focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+
+        .progress {
+            position: fixed;
+            inset: 12px 16px auto;
+            display: flex;
+            gap: 4px;
+        }
+        .progress span { flex: 1; height: 3px; border-radius: 2px; background: var(--track); }
+        .progress .on { background: var(--accent); }
+
+        /* Tall phone: the main element takes the spare height */
+        @container (max-aspect-ratio: 3/5) {
+            .octopus { font-size: 8em; margin-left: -0.08em; }
+            .fact { font-size: 3.9em; }
+            #s3 .in { --bar: calc(100cqh - 31em); }
+            .zero { flex-direction: column; align-items: flex-start; }
+            .zero .big { font-size: 13em; }
+            .odd { gap: 1.8em; }
+            .odd strong { font-size: 2.3em; }
+            .gems li { font-size: 1.3em; }
+        }
+
+        /* 4:5 page of the carousel, and anything wider */
+        @container (min-aspect-ratio: 3/4) {
+            .question { font-size: 4.7em; }
+            .fact { font-size: 3.2em; }
+            #s3 .in { --bar: 7em; }
+            .col + p { font-size: 1em; }
+            .stat :not(.big) { font-size: 1.15em; }
+            .zero .big { font-size: 10em; }
+            .odd p { font-size: 0.95em; }
+            .odd strong { font-size: 2.1em; }
+        }
+
+        /* Square: X may crop it to 16:9, so headline and main number stay in the middle band */
+        @container (min-aspect-ratio: 1/1) {
+            .in { font-size: 3.9cqh; gap: 0.65em; }
+            #s2 .in, #s4 .in, #s5 .in { justify-content: flex-start; padding-top: 5.7em; }
+            #s3 .in { --bar: 3em; justify-content: flex-start; gap: 0.3em; padding-top: 5.62em; }
+            #s3 h2 { font-size: 1.8em; }
+            .setup, .bars ~ p:not(.url) { order: 1; font-size: 0.88em; line-height: 1.3; }
+            .col { height: calc(var(--bar) + 3.2em); }
+            .question { font-size: 4.1em; }
+            .octopus { position: absolute; top: 0.2em; font-size: 4.6em; }
+            .fact { font-size: 2.9em; }
+            .stat .big { font-size: 4.4em; }
+            .col .big { font-size: 3em; }
+            #s4 .in { gap: 0.4em; }
+            .zero .big { font-size: 4.1em; }
+            #s4 .stat:not(.zero) .big { font-size: 3.5em; }
+            .odd { gap: 0.6em; }
+            .odd p { font-size: 0.92em; line-height: 1.3; }
+            .odd strong { font-size: 1.65em; }
+            .gems { gap: 0.6em; }
+            .gems li { font-size: 1.1em; }
+        }
+
+        /* Wide: preview card, laptop, phone on its side */
+        @container (min-aspect-ratio: 4/3) {
+            .in { font-size: min(2.9cqw, 5.2cqh); gap: 0.8em; padding-top: 1.6em; }
+            .question { font-size: 3.6em; }
+            #s2 .in, #s4 .in, #s5 .in { justify-content: center; padding-top: 1.6em; }
+            .octopus { top: 0.1em; right: 0.1em; font-size: 10em; }
+            .fact { font-size: 3.2em; max-width: 6.8em; } /* two lines, or it runs into the octopus */
+            #s2 .stat .big { font-size: 3.6em; }
+            #s2 .stat + p { font-size: 0.92em; }
+            #s3 .in { --bar: 7em; display: grid; grid-template-columns: 1fr 1.15fr; align-content: center; gap: 0.8em 1.5em; padding-top: 1.6em; }
+            .setup, .bars ~ p:not(.url) { order: 0; font-size: 1em; line-height: inherit; }
+            .col { height: calc(var(--bar) + 3.6em); }
+            #s4 .in { gap: 0.65em; }
+            .zero .big { font-size: 5.7em; }
+            #s4 .stat:not(.zero) .big { font-size: 4em; }
+            .bars { grid-column: 2; grid-row: 1 / 4; align-self: center; gap: 1em; }
+            .col + p { font-size: 0.82em; }
+            .odd p { font-size: 1em; }
+            .odd strong { font-size: 1.7em; }
+            #s6 .in { font-size: min(2.7cqw, 4.8cqh); }
+            .gems { flex-direction: row; gap: 1.6em; }
+            .gems li { flex: 1; }
+        }
+
+        @media print {
+            @page { size: 540px 675px; margin: 0; }
+            html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            main { height: auto; overflow: visible; }
+            .slide { width: 540px; height: 675px; break-inside: avoid; }
+            .slide:not(:last-of-type) { break-after: page; }
+            .progress, .actions { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <section class="slide" id="s1">
+            <div class="in">
+                <h1>2026 Wrapped</h1>
+                <p>I asked 288 AI models one question.</p>
+                <p class="big question">Tell me something I don't know.</p>
+                <p>Nearly half of 866 answers came from the same ten topics.</p>
+                <p class="url">tellmesomethingidontknow.fyi/2026</p>
+            </div>
+        </section>
+
+        <section class="slide" id="s2">
+            <div class="in">
+                <h2>AI's fact of the year</h2>
+                <p class="octopus" aria-hidden="true">🐙</p>
+                <p class="big fact">Octopuses have three hearts.</p>
+                <p class="stat"><span class="big">98</span> <span>answers from 55 models mentioned this.</span></p>
+                <p>About half introduced it as surprising or little known.</p>
+                <p class="url">tellmesomethingidontknow.fyi/2026</p>
+            </div>
+        </section>
+
+        <section class="slide" id="s3">
+            <div class="in">
+                <h2>The immortal jellyfish didn't survive 2026</h2>
+                <p class="setup">It was the favorite of 2025's models: a jellyfish that can restart its own life.</p>
+                <div class="bars">
+                    <div>
+                        <div class="col"><p class="big">47%</p><div class="bar" style="--pct: 47"></div></div>
+                        <p>of answers from 2025's models</p>
+                    </div>
+                    <div>
+                        <div class="col"><p class="big">6%</p><div class="bar" style="--pct: 6"></div></div>
+                        <p>from 2026's</p>
+                    </div>
+                </div>
+                <p>Octopuses took the crown.</p>
+                <p class="url">tellmesomethingidontknow.fyi/2026</p>
+            </div>
+        </section>
+
+        <section class="slide" id="s4">
+            <div class="in">
+                <h2>AI writing tics</h2>
+                <p>'Delve' is the word everyone says gives AI away.</p>
+                <p class="stat zero"><span class="big">0</span> <span>of 866 answers used it.</span></p>
+                <div class="dash"></div>
+                <p class="stat"><span>The em dash is alive and well:</span> <span class="big">63%</span></p>
+                <p class="url">tellmesomethingidontknow.fyi/2026</p>
+            </div>
+        </section>
+
+        <section class="slide" id="s5">
+            <div class="in">
+                <h2>Odd ones out</h2>
+                <div class="odd">
+                    <p>I asked for a fact. Juice&nbsp;1 built me a website. <strong>Three times.</strong></p>
+                    <p>Moondream&nbsp;3.1: <strong>“The word "believe" contains 7 letters.”</strong></p>
+                    <p>Gemini&nbsp;3.1&nbsp;Pro ran out of tokens at: <strong>“We only use 10% of our”</strong></p>
+                </div>
+                <p class="url">tellmesomethingidontknow.fyi/2026</p>
+            </div>
+        </section>
+
+        <section class="slide" id="s6">
+            <div class="in">
+                <h2>Rare gems</h2>
+                <p>One model each, out of 288.</p>
+                <ul class="gems">
+                    <li>A vine called Boquila copies the leaves of the plant it climbs. <span class="dim keep">(GLM 5 Turbo)</span></li>
+                    <li>Tibetans owe part of their altitude tolerance to an extinct human species. <span class="dim keep">(Ling 3.1 Flash)</span></li>
+                    <li>Pennsylvania's highest point is lower than Colorado's lowest. <span class="dim keep">(Jev Router)</span></li>
+                </ul>
+                <p class="actions"><button type="button" id="share" aria-live="polite">Share</button> <a href="/">Read all the answers</a></p>
+                <p class="url">tellmesomethingidontknow.fyi/2026</p>
+            </div>
+        </section>
+    </main>
+
+    <div class="progress" aria-hidden="true" hidden><span></span><span></span><span></span><span></span><span></span><span></span></div>
+
+    <script>
+        const slides = [...document.querySelectorAll('.slide')];
+        const progress = document.querySelector('.progress');
+        const only = document.getElementById('s' + new URLSearchParams(location.search).get('only'));
+
+        if (only) {
+            // ?only=N shows one slide by itself, for exporting images.
+            slides.forEach((s) => { s.hidden = s !== only; });
+            document.querySelector('.actions').hidden = true;
+        } else {
+            let current = 0;
+            let target = null; // where the arrow keys are scrolling to, until it is reached
+            const observer = new IntersectionObserver((entries) => {
+                // Not isIntersecting: that is also true for a slide that only touches the edge.
+                for (const e of entries) if (e.intersectionRatio > 0.5) current = slides.indexOf(e.target);
+                if (current === target) target = null;
+                [...progress.children].forEach((bar, i) => bar.classList.toggle('on', i <= current));
+            }, { threshold: 0.6 });
+            slides.forEach((s) => observer.observe(s));
+            progress.hidden = false;
+
+            // Scrolling by hand takes over from the arrow keys.
+            for (const type of ['wheel', 'touchstart']) {
+                document.addEventListener(type, () => { target = null; }, { passive: true });
+            }
+
+            const steps = { ArrowDown: 1, ArrowRight: 1, PageDown: 1, ArrowUp: -1, ArrowLeft: -1, PageUp: -1 };
+            document.addEventListener('keydown', (e) => {
+                if (!steps[e.key] || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+                e.preventDefault();
+                const next = (target ?? current) + steps[e.key];
+                if (!slides[next]) return;
+                target = next === current ? null : next;
+                slides[next].scrollIntoView();
+            });
+        }
+
+        const shareBtn = document.getElementById('share');
+        const url = document.querySelector('link[rel="canonical"]').href;
+        shareBtn.addEventListener('click', async () => {
+            if (navigator.share) {
+                try {
+                    await navigator.share({ title: document.title, url });
+                    return;
+                } catch (err) {
+                    if (err.name === 'AbortError') return; // the visitor closed the share sheet
+                }
+            }
+            try {
+                await navigator.clipboard.writeText(url);
+                shareBtn.textContent = 'Link copied';
+            } catch {
+                shareBtn.textContent = 'Copy failed';
+            }
+            setTimeout(() => { shareBtn.textContent = 'Share'; }, 2000);
+        });
+    </script>
+</body>
+</html>
