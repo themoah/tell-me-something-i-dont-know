@@ -622,7 +622,7 @@ function buildModelLdJson(model: Model): string {
     return `<script type="application/ld+json">${serializeForScriptTag(qaPage)}</script>`;
 }
 
-function buildSitemap(data: Data): string {
+export function buildSitemap(data: Data): string {
     const date = data.meta.generated_at.split('T')[0];
     const urls = [
         `${SITE_URL}/`,
@@ -633,9 +633,13 @@ function buildSitemap(data: Data): string {
     <lastmod>${date}</lastmod>
     <changefreq>weekly</changefreq>
   </url>`).join('\n');
+    // The Wrapped page is frozen, so it does not get the weekly data date
     return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${body}
+  <url>
+    <loc>${SITE_URL}/2026/</loc>
+  </url>
 </urlset>
 `;
 }

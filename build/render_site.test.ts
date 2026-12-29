@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { slugify, escapeHtml, renderMarkdown, sanitizeMarkdownUrl, calcOriginality, originalityBadge, metaDescription, parseReleasedToTimestamp, topTopicClaim, topicDisplayName, topicEmoji, renderTopicBars, topicTrend, renderTopicHeatmap, hiveMindTopics, modelsWithAnswers, MIN_TOPIC_BAR_COUNT } from './render_site.ts';
+import fs from 'node:fs';
+import { slugify, escapeHtml, renderMarkdown, sanitizeMarkdownUrl, calcOriginality, originalityBadge, metaDescription, parseReleasedToTimestamp, topTopicClaim, topicDisplayName, topicEmoji, renderTopicBars, topicTrend, renderTopicHeatmap, hiveMindTopics, modelsWithAnswers, MIN_TOPIC_BAR_COUNT, buildSitemap } from './render_site.ts';
 
 const POPULAR = ['octopus', 'sharks', 'jellyfish', 'cleopatra', 'honey', 'oxford university', 'venus', 'wombats', 'anglo-zanzibar war', 'bananas'];
 
@@ -323,4 +324,15 @@ test('calcOriginality: a decimal point does not end the claim', () => {
         'The average cloud weighs about 1.5 grams per cubic meter of water droplets.',
     ]);
     assert.equal(calcOriginality(m, POPULAR), 2);
+});
+
+test('buildSitemap lists the frozen 2026 Wrapped page without the weekly data date', () => {
+    const xml = buildSitemap({ meta: { generated_at: '2027-01-04T00:00:00Z' }, models: [] } as any);
+    assert.match(xml, /<url>\s*<loc>https:\/\/tellmesomethingidontknow\.fyi\/2026\/<\/loc>\s*<\/url>/);
+    assert.match(xml, /fyi\/<\/loc>\s*<lastmod>2027-01-04<\/lastmod>/);
+});
+
+test('homepage template links to the 2026 Wrapped page', () => {
+    const tpl = fs.readFileSync(new URL('../site/index.template.html', import.meta.url), 'utf-8');
+    assert.ok(tpl.includes('href="/2026/"'));
 });
